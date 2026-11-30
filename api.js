@@ -176,6 +176,10 @@ export function bookCard(work) {
     const author = element("p", "book__author", authorLabel(work.author));
     link.append(isAnonymous(work.author) ? author : inLang(author, work.language));
   }
+  /* Only Scrollia opens/downloads (API `reads`); hide zeros and never show Gutenberg counts. */
+  if (work.reads > 0) {
+    link.append(element("p", "book__reads", plural("work.reads", work.reads)));
+  }
   return link;
 }
 

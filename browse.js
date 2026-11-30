@@ -90,6 +90,7 @@ function toWork(result) {
     author: result.authors[0] ? displayName(result.authors[0].name) : "",
     language: edition.languages[0],
     cover: result.formats["image/jpeg"],
+    reads: result.reads ?? 0,
   };
 }
 

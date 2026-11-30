@@ -210,9 +210,11 @@ function renderHead() {
   authorLine.hidden = !work.author;
 
   const pages = edition.page_count ?? work.page_count;
+  const reads = edition.reads ?? work.reads ?? 0;
   metaLine.replaceChildren(joined([
     work.year != null && year(work.year),
     pages && plural("work.pages", pages),
+    reads > 0 && plural("work.reads", reads),
   ]));
 
   renderPicker(edition);

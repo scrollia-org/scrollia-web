@@ -585,6 +585,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   color: var(--ink-soft);
 }
 
+.book__reads {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  margin-top: var(--space-xs);
+}
+
 .book--placeholder .cover-placeholder { margin-bottom: var(--space-md); }
 
 .catalog__count {

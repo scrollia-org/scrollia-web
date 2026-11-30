@@ -419,6 +419,9 @@ async function load() {
   renderState();
   if (!book) return;
 
+  /* Anonymous open count for the catalog's "most read" ranking (no cookies). */
+  fetch(`${API}/reads/${editionId}`).catch(() => {});
+
   article.lang = book.language;
   article.dir = book.dir;
   article.replaceChildren(...book.sections.map((_, i) => renderSection(book, i, (img, src) => {
