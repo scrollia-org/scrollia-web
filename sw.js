@@ -104,7 +104,7 @@ async function epubRange(request) {
 async function networkFirst(request, cacheName, ignoreSearch) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (response.ok) await cache.put(ignoreSearch ? request.url.split("?")[0] : request, response.clone());
     return response;
   } catch (error) {
@@ -136,7 +136,8 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/download/") && request.headers.has("Range")) {
     event.respondWith(epubRange(request));
   } else if (/\/(covers\/\d+|works\/\d+\/cover)\.jpg$/.test(url.pathname)) {
-    event.respondWith(cacheFirst(request));
+    /* Online: fresh covers after a rebuild. Offline: last good image. */
+    event.respondWith(networkFirst(request, DATA, false));
   } else if (/^\/(site|books|works\/\d+)$/.test(url.pathname)) {
     event.respondWith(networkFirst(request, DATA, false));
   }
