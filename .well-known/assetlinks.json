@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.scrollia.app",
+      "sha256_cert_fingerprints": [
+        "98669947A75584101DBB09142529FD3882D555B8C924EDFFD276FC39B51C143C"
+      ]
+    }
+  }
+]
