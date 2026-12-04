@@ -99,7 +99,8 @@
     "legal": "Los libros son de dominio público en sus jurisdicciones correspondientes.",
     "privacy": "Privacidad",
     "faq": "Preguntas frecuentes",
-    "code": "Código"
+    "code": "Código",
+    "support": "Apoyo"
   },
   "work": {
     "back": "Volver al catálogo",
@@ -220,7 +221,7 @@
     "sourceTitle": "¿De dónde salen los textos?",
     "source": "Del corpus de <a href=\"https://www.gutenberg.org\" rel=\"noopener\">Project Gutenberg</a> y, si hay edición cuidada libre, de <a href=\"https://standardebooks.org\" rel=\"noopener\">Standard Ebooks</a>, <a href=\"https://www.liberliber.it\" rel=\"noopener\">Liber Liber</a> y otras fuentes abiertas. En Scrollia revisamos, unificamos metadatos y, si hace falta, traducimos. Cada ficha dice de dónde sale; las sinopsis suelen venir de Wikipedia (CC BY-SA 4.0).",
     "adsTitle": "¿Por qué no hay anuncios ni cuentas?",
-    "ads": "Lo que me importa de verdad es que cualquiera pueda leer. Empecé sin cuentas, sin anuncios y en abierto porque me parecía bien: los clásicos no deberían estar detrás de un paywall ni de un perfil. Hay quien ha dicho que cuentas o una comunidad irían genial; se puede añadir después si hace falta. Scrollia es de la gente que la usa: si piden cambios, se hacen. El servidor y el trabajo editorial los pago yo; si algún día hay una página de apoyo, será voluntaria y aparte.",
+    "ads": "Lo que me importa de verdad es que cualquiera pueda leer. Empecé sin cuentas, sin anuncios y en abierto porque me parecía bien: los clásicos no deberían estar detrás de un paywall ni de un perfil. Hay quien ha dicho que cuentas o una comunidad irían genial; se puede añadir después si hace falta. Scrollia es de la gente que la usa: si piden cambios, se hacen. El servidor y el trabajo editorial los pago yo; el apoyo es <a href=\"../support/\">voluntario y aparte</a>.",
     "typoTitle": "¿Cómo aviso de una errata?",
     "typo": "En la app Android: menú ⋮ del lector («Avisar de una errata») o selecciona el texto y «Avisar errata»; el correo se rellena con la obra y el capítulo. También puedes escribir a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "progressTitle": "¿Cómo funciona el progreso y «Seguir leyendo»?",
@@ -233,5 +234,17 @@
     "free": "Sí: leer es gratis y sin anuncios. La app está en <a href=\"https://play.google.com/store/apps/details?id=org.scrollia.app&pcampaignid=web_share\" rel=\"noopener\">Google Play</a> y como APK en <a href=\"https://github.com/scrollia-org/scrollia-android/releases/latest\" rel=\"noopener\">GitHub</a>. El código de la <a href=\"https://github.com/scrollia-org/scrollia-web\" rel=\"noopener\">web</a> y de la <a href=\"https://github.com/scrollia-org/scrollia-android\" rel=\"noopener\">app</a> está en <a href=\"https://github.com/scrollia-org\" rel=\"noopener\">scrollia-org</a>.",
     "iosTitle": "¿Por qué no hay app para iOS?",
     "ios": "Porque no conozco bien iOS: no tengo dispositivos Apple ni cuenta de desarrollador para publicar ahí. La web sí va en iPhone y iPad desde el navegador. Si alguien puede y quiere ayudar con una app nativa para Apple, estoy abierto: escríbeme a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
+  },
+  "support": {
+    "docTitle": "Apoyar Scrollia",
+    "description": "Cómo sostener Scrollia: gratis, sin anuncios, open source.",
+    "navLabel": "Apoyo",
+    "caption": "Apoyo",
+    "heading": "Apoyar Scrollia",
+    "intro": "La app y la web son gratis, sin anuncios y de código abierto. Quien quiera sostener el proyecto puede hacerlo aquí, de forma voluntaria y aparte.",
+    "whyTitle": "¿A qué va el apoyo?",
+    "why": "Al servidor, al tiempo editorial (revisar textos, portadas, derechos) y a las traducciones cuando no hay una histórica libre. No hay paywall ni recompensas dentro de la app: el catálogo sigue igual para todo el mundo.",
+    "howTitle": "Cómo ayudar",
+    "how": "Todavía no hay un canal de pago fijo (p. ej. GitHub Sponsors). Si quieres ayudar ahora, escríbeme a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a> y te indico la forma más sencilla. Cuando existan enlaces públicos, estarán en esta página."
   }
 }

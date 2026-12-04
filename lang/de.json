@@ -99,7 +99,8 @@
     "legal": "Die Bücher sind in ihren jeweiligen Rechtsordnungen gemeinfrei.",
     "privacy": "Datenschutz",
     "faq": "FAQ",
-    "code": "Quellcode"
+    "code": "Quellcode",
+    "support": "Unterstützung"
   },
   "work": {
     "back": "Zurück zum Katalog",
@@ -219,7 +220,7 @@
     "sourceTitle": "Woher kommen die Texte?",
     "source": "Aus dem Corpus von <a href=\"https://www.gutenberg.org\" rel=\"noopener\">Project Gutenberg</a> und, wenn es eine sorgfältige freie Ausgabe gibt, von <a href=\"https://standardebooks.org\" rel=\"noopener\">Standard Ebooks</a>, <a href=\"https://www.liberliber.it\" rel=\"noopener\">Liber Liber</a> und anderen offenen Quellen. Bei Scrollia prüfen wir Texte, räumen Metadaten auf und übersetzen bei Bedarf. Jede Werkseite sagt, woher es kommt; Synopsen stammen oft aus Wikipedia (CC BY-SA 4.0).",
     "adsTitle": "Warum keine Werbung und keine Konten?",
-    "ads": "Mir geht es vor allem darum, dass jede:r lesen kann. Ich habe ohne Konten, ohne Werbung und open source angefangen, weil das richtig wirkte: Klassiker gehören nicht hinter eine Bezahlschranke oder ein Profil. Manche fanden Konten oder eine Community toll; das kann später kommen, wenn es nötig ist. Scrollia ist für die Leute, die es nutzen: wenn sie Änderungen wollen, machen wir sie. Server und Redaktion zahle ich; falls es irgendwann eine Unterstützungsseite gibt, ist sie freiwillig und getrennt.",
+    "ads": "Mir geht es vor allem darum, dass jede:r lesen kann. Ich habe ohne Konten, ohne Werbung und open source angefangen, weil das richtig wirkte: Klassiker gehören nicht hinter eine Bezahlschranke oder ein Profil. Manche fanden Konten oder eine Community toll; das kann später kommen, wenn es nötig ist. Scrollia ist für die Leute, die es nutzen: wenn sie Änderungen wollen, machen wir sie. Server und Redaktion zahle ich; Unterstützung ist <a href=\"../support/\">freiwillig und getrennt</a>.",
     "typoTitle": "Wie melde ich einen Fehler?",
     "typo": "In der Android-App: ⋮-Menü im Leser («Tippfehler melden») oder Text markieren und «Tippfehler melden»; die Mail wird mit Werk und Kapitel vorausgefüllt. Du kannst auch an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a> schreiben.",
     "progressTitle": "Wie funktionieren Fortschritt und „Weiterlesen“?",
@@ -232,5 +233,17 @@
     "free": "Ja: Lesen ist gratis und ohne Werbung. Die App gibt es bei <a href=\"https://play.google.com/store/apps/details?id=org.scrollia.app&pcampaignid=web_share\" rel=\"noopener\">Google Play</a> und als APK von <a href=\"https://github.com/scrollia-org/scrollia-android/releases/latest\" rel=\"noopener\">GitHub</a>. Der Code von <a href=\"https://github.com/scrollia-org/scrollia-web\" rel=\"noopener\">Web</a> und <a href=\"https://github.com/scrollia-org/scrollia-android\" rel=\"noopener\">App</a> liegt unter <a href=\"https://github.com/scrollia-org\" rel=\"noopener\">scrollia-org</a>.",
     "iosTitle": "Warum gibt es keine iOS-App?",
     "ios": "Weil ich iOS nicht gut kenne: Ich habe keine Apple-Geräte und kein Entwicklerkonto, um dort zu veröffentlichen. Die Website geht auf iPhone und iPad im Browser. Wenn jemand kann und will, bei einer nativen Apple-App zu helfen, bin ich offen: schreib an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
+  },
+  "support": {
+    "docTitle": "Scrollia unterstützen",
+    "description": "Wie man Scrollia unterstützt: kostenlos, ohne Werbung, open source.",
+    "navLabel": "Unterstützung",
+    "caption": "Unterstützung",
+    "heading": "Scrollia unterstützen",
+    "intro": "App und Website sind kostenlos, werbefrei und open source. Wer das Projekt tragen möchte, kann das hier freiwillig und getrennt tun.",
+    "whyTitle": "Wofür geht die Unterstützung?",
+    "why": "Für den Server, redaktionelle Zeit (Texte, Cover, Rechte) und Übersetzungen, wenn es keine freie historische Ausgabe gibt. Kein Paywall und keine Belohnungen in der App: der Katalog bleibt für alle gleich.",
+    "howTitle": "Wie helfen",
+    "how": "Es gibt noch keinen festen Zahlungskanal (z. B. GitHub Sponsors). Wer jetzt helfen möchte, schreibt an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a> — ich nenne den einfachsten Weg. Öffentliche Links erscheinen hier, sobald sie existieren."
   }
 }

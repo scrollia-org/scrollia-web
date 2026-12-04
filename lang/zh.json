@@ -98,7 +98,8 @@
     "legal": "这些书籍在其所属司法管辖区内属于公有领域。",
     "privacy": "隐私",
     "faq": "常见问题",
-    "code": "源码"
+    "code": "源码",
+    "support": "支持"
   },
   "work": {
     "back": "返回书目",
@@ -217,7 +218,7 @@
     "sourceTitle": "文本从哪里来？",
     "source": "来自 <a href=\"https://www.gutenberg.org\" rel=\"noopener\">Project Gutenberg</a> 语料，以及在有精校自由版本时来自 <a href=\"https://standardebooks.org\" rel=\"noopener\">Standard Ebooks</a>、<a href=\"https://www.liberliber.it\" rel=\"noopener\">Liber Liber</a> 等开放来源。Scrollia 会检查文本、整理元数据，必要时再翻译。每部作品的页面会写明来源；简介多来自维基百科（CC BY-SA 4.0）。",
     "adsTitle": "为什么没有广告也没有账户？",
-    "ads": "我真正在意的是：任何人都能阅读。我一开始就没有账户、没有广告、并开源，因为我觉得这样才对：经典不该被付费墙或个人资料挡住。有人觉得账户或社区功能会很好；如果有需要，以后可以加。Scrollia 是给使用者的：大家要改，就改。服务器和编辑成本目前由我承担；若将来有支持页，也会是自愿且独立的。",
+    "ads": "我真正在意的是：任何人都能阅读。我一开始就没有账户、没有广告、并开源，因为我觉得这样才对：经典不该被付费墙或个人资料挡住。有人觉得账户或社区功能会很好；如果有需要，以后可以加。Scrollia 是给使用者的：大家要改，就改。服务器和编辑成本目前由我承担；支持是<a href=\"../support/\">自愿且独立</a>的。",
     "typoTitle": "如何报告错字？",
     "typo": "在 Android 应用中：阅读器 ⋮ 菜单（「报告错字」）或选中文字后点「报告错字」；邮件会预填书名与章节。也可以发信至 <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>。",
     "progressTitle": "阅读进度和「继续阅读」如何工作？",
@@ -230,5 +231,17 @@
     "free": "是的：阅读免费且无广告。应用可在 <a href=\"https://play.google.com/store/apps/details?id=org.scrollia.app&pcampaignid=web_share\" rel=\"noopener\">Google Play</a> 获取，也可从 <a href=\"https://github.com/scrollia-org/scrollia-android/releases/latest\" rel=\"noopener\">GitHub</a> 下载 APK。<a href=\"https://github.com/scrollia-org/scrollia-web\" rel=\"noopener\">网页</a>与<a href=\"https://github.com/scrollia-org/scrollia-android\" rel=\"noopener\">应用</a>代码在 <a href=\"https://github.com/scrollia-org\" rel=\"noopener\">scrollia-org</a> 下。",
     "iosTitle": "为什么没有 iOS 应用？",
     "ios": "因为我不熟 iOS：没有苹果设备，也没有开发者账号可以上架。网站可以在 iPhone 和 iPad 的浏览器里用。如果有人能够并愿意帮忙做原生苹果应用，我很乐意：请发信至 <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>。"
+  },
+  "support": {
+    "docTitle": "支持 Scrollia",
+    "description": "如何支持 Scrollia：免费、无广告、开源。",
+    "navLabel": "支持",
+    "caption": "支持",
+    "heading": "支持 Scrollia",
+    "intro": "应用与网站免费、无广告且开源。若想支持本项目，可在此自愿、单独进行。",
+    "whyTitle": "支持用在何处？",
+    "why": "用于服务器、编辑时间（校对文本、封面、版权）以及在没有自由历史译本时的翻译。没有付费墙，也没有应用内奖励：目录对所有人一视同仁。",
+    "howTitle": "如何帮助",
+    "how": "尚无固定付款渠道（例如 GitHub Sponsors）。若现在想帮忙，请来信 <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>，我会告知最简便的方式。公开链接就绪后会出现在本页。"
   }
 }

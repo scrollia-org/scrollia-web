@@ -100,7 +100,8 @@
     "legal": "Os livros estão em domínio público em suas respectivas jurisdições.",
     "privacy": "Privacidade",
     "faq": "Perguntas frequentes",
-    "code": "Código"
+    "code": "Código",
+    "support": "Apoio"
   },
   "work": {
     "back": "Voltar ao catálogo",
@@ -221,7 +222,7 @@
     "sourceTitle": "De onde vêm os textos?",
     "source": "Do corpus do <a href=\"https://www.gutenberg.org\" rel=\"noopener\">Project Gutenberg</a> e, quando há edição cuidada livre, de <a href=\"https://standardebooks.org\" rel=\"noopener\">Standard Ebooks</a>, <a href=\"https://www.liberliber.it\" rel=\"noopener\">Liber Liber</a> e outras fontes abertas. Na Scrollia revemos, unificamos metadados e, se for preciso, traduzimos. Cada ficha diz de onde vem; as sinopses costumam vir da Wikipédia (CC BY-SA 4.0).",
     "adsTitle": "Porque não há anúncios nem contas?",
-    "ads": "O que me importa de verdade é que qualquer pessoa possa ler. Comecei sem contas, sem anúncios e em aberto porque me parecia bem: os clássicos não deveriam estar atrás de um paywall nem de um perfil. Há quem tenha dito que contas ou uma comunidade ficariam ótimas; pode acrescentar-se depois se fizer falta. A Scrollia é de quem a usa: se pedirem mudanças, fazem-se. O servidor e o trabalho editorial pago eu; se um dia houver uma página de apoio, será voluntária e à parte.",
+    "ads": "O que me importa de verdade é que qualquer pessoa possa ler. Comecei sem contas, sem anúncios e em aberto porque me parecia bem: os clássicos não deveriam estar atrás de um paywall nem de um perfil. Há quem tenha dito que contas ou uma comunidade ficariam ótimas; pode acrescentar-se depois se fizer falta. A Scrollia é de quem a usa: se pedirem mudanças, fazem-se. O servidor e o trabalho editorial pago eu; o apoio é <a href=\"../support/\">voluntário e à parte</a>.",
     "typoTitle": "Como aviso um erro?",
     "typo": "Na app Android: menu ⋮ do leitor («Reportar uma gralha») ou seleciona o texto e «Reportar gralha»; o e-mail vem com a obra e o capítulo. Também podes escrever para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "progressTitle": "Como funcionam o progresso e «Continuar a ler»?",
@@ -234,5 +235,17 @@
     "free": "Sim: ler é grátis e sem anúncios. A app está no <a href=\"https://play.google.com/store/apps/details?id=org.scrollia.app&pcampaignid=web_share\" rel=\"noopener\">Google Play</a> e como APK no <a href=\"https://github.com/scrollia-org/scrollia-android/releases/latest\" rel=\"noopener\">GitHub</a>. O código da <a href=\"https://github.com/scrollia-org/scrollia-web\" rel=\"noopener\">web</a> e da <a href=\"https://github.com/scrollia-org/scrollia-android\" rel=\"noopener\">app</a> está em <a href=\"https://github.com/scrollia-org\" rel=\"noopener\">scrollia-org</a>.",
     "iosTitle": "Porque não há app para iOS?",
     "ios": "Porque não conheço bem o iOS: não tenho dispositivos Apple nem conta de programador para publicar lá. O site funciona em iPhone e iPad no navegador. Se alguém puder e quiser ajudar com uma app nativa para Apple, estou aberto: escreve para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
+  },
+  "support": {
+    "docTitle": "Apoiar a Scrollia",
+    "description": "Como sustentar a Scrollia: grátis, sem anúncios, open source.",
+    "navLabel": "Apoio",
+    "caption": "Apoio",
+    "heading": "Apoiar a Scrollia",
+    "intro": "A app e o site são grátis, sem anúncios e de código aberto. Quem quiser sustentar o projeto pode fazê-lo aqui, de forma voluntária e à parte.",
+    "whyTitle": "Para que serve o apoio?",
+    "why": "Para o servidor, o tempo editorial (rever textos, capas, direitos) e as traduções quando não há uma edição histórica livre. Não há paywall nem recompensas na app: o catálogo continua igual para toda a gente.",
+    "howTitle": "Como ajudar",
+    "how": "Ainda não há um canal de pagamento fixo (p. ex. GitHub Sponsors). Se quiseres ajudar agora, escreve para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a> e indico o caminho mais simples. Quando existirem ligações públicas, estarão nesta página."
   }
 }

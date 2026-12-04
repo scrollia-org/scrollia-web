@@ -54,6 +54,7 @@ const parts = [
   urlEntry(`${site}/`, { changefreq: "weekly", priority: "1.0" }),
   urlEntry(`${site}/catalog.html`, { changefreq: "daily", priority: "0.9" }),
   urlEntry(`${site}/faq/`, { changefreq: "monthly", priority: "0.5" }),
+  urlEntry(`${site}/support/`, { changefreq: "monthly", priority: "0.4" }),
   urlEntry(`${site}/privacy/`, { changefreq: "monthly", priority: "0.3" }),
   urlEntry(`${site}/llms.txt`, { changefreq: "monthly", priority: "0.2" }),
   ...ids.map((id) => urlEntry(`${site}/book.html?id=${id}`, { changefreq: "weekly", priority: "0.8" })),

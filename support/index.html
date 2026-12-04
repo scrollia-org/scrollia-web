@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-base="../lang" data-i18n-title="support.docTitle" data-i18n-description="support.description">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apoyar Scrollia</title>
+  <meta name="description" content="Cómo sostener Scrollia: gratis, sin anuncios, open source.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var pref;
+      try { pref = localStorage.getItem("scrollia-theme"); } catch (_) {}
+      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
+        pref = "auto";
+      }
+      var theme = pref === "auto"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../tokens.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=17">
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
+  <header class="nav">
+    <a class="nav__logo" href="../" aria-label="Scrollia">
+      <img src="../assets/icons/favicon.svg" alt="" width="32" height="32">
+      <span aria-hidden="true">crollia</span>
+    </a>
+    <nav class="nav__links" aria-label="Apoyo" data-i18n-aria="support.navLabel">
+      <a href="../catalog.html" data-i18n="nav.catalog">Catálogo</a>
+    </nav>
+    <div class="nav__tools">
+      <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
+        <option value="es" lang="es">Español</option>
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pt" lang="pt">Português</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="zh" lang="zh-Hans">中文</option>
+      </select>
+      <div class="theme-picker">
+        <button type="button" class="nav__theme" aria-label="Tema" data-i18n-aria="nav.theme"
+          aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="icon icon--auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.25"/><path class="icon__fill" d="M12 4.75a7.25 7.25 0 0 0 0 14.5z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2M12 19.25v2M4.75 12h-2M21.25 12h-2M6.9 6.9 5.5 5.5M18.5 18.5l-1.4-1.4M6.9 17.1l-1.4 1.4M18.5 5.5l-1.4 1.4"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon icon--amoled" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.25"/><circle class="icon__fill" cx="12" cy="12" r="4.5"/></svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="listbox" hidden>
+          <button type="button" class="theme-menu__option" role="option" data-theme-option="auto" aria-selected="false">
+            <span class="theme-menu__swatch theme-menu__swatch--auto" aria-hidden="true"></span>
+            <span data-i18n="nav.themeAuto">Automático</span>
+          </button>
+          <button type="button" class="theme-menu__option" role="option" data-theme-option="light" aria-selected="false">
+            <span class="theme-menu__swatch theme-menu__swatch--light" aria-hidden="true"></span>
+            <span data-i18n="nav.themeLight">Claro</span>
+          </button>
+          <button type="button" class="theme-menu__option" role="option" data-theme-option="dark" aria-selected="false">
+            <span class="theme-menu__swatch theme-menu__swatch--dark" aria-hidden="true"></span>
+            <span data-i18n="nav.themeDark">Oscuro</span>
+          </button>
+          <button type="button" class="theme-menu__option" role="option" data-theme-option="amoled" aria-selected="false">
+            <span class="theme-menu__swatch theme-menu__swatch--amoled" aria-hidden="true"></span>
+            <span data-i18n="nav.themeAmoled">AMOLED</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="section legal">
+    <p class="caption" data-i18n="support.caption">Apoyo</p>
+    <h1 data-i18n="support.heading">Apoyar Scrollia</h1>
+    <p class="legal__meta" data-i18n="support.intro">La app y la web son gratis, sin anuncios y de código abierto. Quien quiera sostener el proyecto puede hacerlo aquí, de forma voluntaria y aparte.</p>
+
+    <section>
+      <h2 data-i18n="support.whyTitle">¿A qué va el apoyo?</h2>
+      <p data-i18n="support.why">Al servidor, al tiempo editorial (revisar textos, portadas, derechos) y a las traducciones cuando no hay una histórica libre. No hay paywall ni recompensas dentro de la app: el catálogo sigue igual para todo el mundo.</p>
+
+      <h2 data-i18n="support.howTitle">Cómo ayudar</h2>
+      <p data-i18n="support.how">Todavía no hay un canal de pago fijo (p. ej. GitHub Sponsors). Si quieres ayudar ahora, escríbeme a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a> y te indico la forma más sencilla. Cuando existan enlaces públicos, estarán en esta página.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer__brand" href="../" aria-label="Scrollia"><img src="../assets/icons/favicon.svg" alt="" width="28" height="28"><span aria-hidden="true">crollia</span></a>
+    <p class="footer__text"><a href="../faq/" data-i18n="footer.faq">Preguntas frecuentes</a> · <a href="https://github.com/scrollia-org" rel="noopener" data-i18n="footer.code">Código</a> · <a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

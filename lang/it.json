@@ -99,7 +99,8 @@
     "legal": "I libri sono di pubblico dominio nelle rispettive giurisdizioni.",
     "privacy": "Privacy",
     "faq": "Domande frequenti",
-    "code": "Codice"
+    "code": "Codice",
+    "support": "Sostegno"
   },
   "work": {
     "back": "Torna al catalogo",
@@ -219,7 +220,7 @@
     "sourceTitle": "Da dove arrivano i testi?",
     "source": "Dal corpus di <a href=\"https://www.gutenberg.org\" rel=\"noopener\">Project Gutenberg</a> e, se c’è un’edizione curata libera, da <a href=\"https://standardebooks.org\" rel=\"noopener\">Standard Ebooks</a>, <a href=\"https://www.liberliber.it\" rel=\"noopener\">Liber Liber</a> e altre fonti aperte. In Scrollia controlliamo i testi, unifichiamo i metadati e, se serve, traduciamo. Ogni scheda dice da dove viene; le sinossi spesso vengono da Wikipedia (CC BY-SA 4.0).",
     "adsTitle": "Perché non ci sono annunci né account?",
-    "ads": "Quello che mi importa davvero è che chiunque possa leggere. Ho iniziato senza account, senza annunci e open source perché mi sembrava giusto: i classici non dovrebbero stare dietro a un paywall né a un profilo. Qualcuno ha detto che account o una comunità andrebbero benissimo; si può aggiungere dopo se serve. Scrollia è di chi la usa: se chiedono cambiamenti, si fanno. Server e lavoro editoriale li pago io; se un giorno ci sarà una pagina di sostegno, sarà volontaria e a parte.",
+    "ads": "Quello che mi importa davvero è che chiunque possa leggere. Ho iniziato senza account, senza annunci e open source perché mi sembrava giusto: i classici non dovrebbero stare dietro a un paywall né a un profilo. Qualcuno ha detto che account o una comunità andrebbero benissimo; si può aggiungere dopo se serve. Scrollia è di chi la usa: se chiedono cambiamenti, si fanno. Server e lavoro editoriale li pago io; il sostegno è <a href=\"../support/\">volontario e a parte</a>.",
     "typoTitle": "Come segnalo un refuso?",
     "typo": "Nell’app Android: menu ⋮ del lettore («Segnala un refuso») o seleziona il testo e «Segnala refuso»; l’e-mail si compila con opera e capitolo. Puoi anche scrivere a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "progressTitle": "Come funzionano i progressi e «Continua a leggere»?",
@@ -232,5 +233,17 @@
     "free": "Sì: leggere è gratis e senza annunci. L’app è su <a href=\"https://play.google.com/store/apps/details?id=org.scrollia.app&pcampaignid=web_share\" rel=\"noopener\">Google Play</a> e come APK da <a href=\"https://github.com/scrollia-org/scrollia-android/releases/latest\" rel=\"noopener\">GitHub</a>. Il codice del <a href=\"https://github.com/scrollia-org/scrollia-web\" rel=\"noopener\">web</a> e dell’<a href=\"https://github.com/scrollia-org/scrollia-android\" rel=\"noopener\">app</a> è sotto <a href=\"https://github.com/scrollia-org\" rel=\"noopener\">scrollia-org</a>.",
     "iosTitle": "Perché non c’è un’app per iOS?",
     "ios": "Perché non conosco bene iOS: non ho dispositivi Apple né un account sviluppatore per pubblicare lì. Il sito funziona su iPhone e iPad nel browser. Se qualcuno può e vuole aiutare con un’app nativa Apple, sono aperto: scrivimi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
+  },
+  "support": {
+    "docTitle": "Sostenere Scrollia",
+    "description": "Come sostenere Scrollia: gratis, senza annunci, open source.",
+    "navLabel": "Sostegno",
+    "caption": "Sostegno",
+    "heading": "Sostenere Scrollia",
+    "intro": "App e sito sono gratis, senza annunci e open source. Chi vuole sostenere il progetto può farlo qui, in modo volontario e a parte.",
+    "whyTitle": "A che serve il sostegno?",
+    "why": "Al server, al tempo editoriale (testi, copertine, diritti) e alle traduzioni quando non c’è un’edizione storica libera. Niente paywall né ricompense in-app: il catalogo resta uguale per tutti.",
+    "howTitle": "Come aiutare",
+    "how": "Non c’è ancora un canale di pagamento fisso (p. es. GitHub Sponsors). Per aiutare ora, scrivi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a> e ti indico il modo più semplice. I link pubblici compariranno qui quando esisteranno."
   }
 }
