@@ -187,12 +187,15 @@ function renderHead() {
   const primary = work.editions[0];
   const edition = selectedEdition();
   const title = displayTitle();
-  // Scrollia's own editions have their own cover: the work's art with the
-  // edition's title, so it changes with the book language.
+  // One cover on the ficha: the selected edition's JPEG (Scrollia art with that
+  // language's title, or Gutenberg/SE art). work.cover is only a fallback; the
+  // API also resolves /works/{id}/cover.jpg to edition art when the DB still
+  // points at a typographic plate.
   const own = Boolean(edition.origin);
+  const editionCover = edition.formats?.["image/jpeg"];
   const cover = bookCover({
-    cover: own ? edition.formats["image/jpeg"] : work.cover,
-    originalCover: own ? work.cover : primary.formats["image/jpeg"],
+    cover: editionCover || work.cover,
+    originalCover: editionCover ? work.cover : undefined,
     title: own ? edition.title : title.text,
     author: work.author,
     language: own ? edition.language : title.lang,
