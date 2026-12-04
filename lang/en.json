@@ -111,7 +111,6 @@
     "attribution": "Text from {source}, licensed under {license}.",
     "translatedBy": "Translated by {names}",
     "aiTranslation": "AI translation",
-    "aiUnreviewed": "AI translation, not yet reviewed by a person",
     "aiShort": "AI",
     "synopsisAi": "Synopsis written with AI",
     "pages": {

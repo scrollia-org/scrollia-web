@@ -110,7 +110,6 @@
     "attribution": "文字来自 {source}，采用 {license} 许可协议。",
     "translatedBy": "译者：{names}",
     "aiTranslation": "AI 翻译",
-    "aiUnreviewed": "AI 翻译，尚未经过人工审校",
     "aiShort": "AI",
     "synopsisAi": "简介由 AI 撰写",
     "pages": {

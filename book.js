@@ -308,7 +308,6 @@ function shareButton(edition) {
 }
 
 const aiTranslated = (edition) => Boolean(edition.process) && edition.process !== "human";
-const unreviewedAi = (edition) => aiTranslated(edition) && !edition.human_reviewed;
 
 function sourceName(edition) {
   if (SOURCES[edition.source]) return SOURCES[edition.source];
@@ -359,8 +358,7 @@ function renderSynopsis() {
 function editionCredit(edition) {
   const translators = edition.translators.map((p) => displayName(p.name));
   const source = sourceName(edition);
-  const ai = unreviewedAi(edition) ? t("work.aiUnreviewed", "Traducción con IA, aún sin revisión humana")
-    : aiTranslated(edition) ? t("work.aiTranslation", "Traducción con IA") : null;
+  const ai = aiTranslated(edition) ? t("work.aiTranslation", "Traducción con IA") : null;
   const credit = joined([
     ai ?? (translators.length && t("work.translatedBy", "{names}").replace(
       "{names}", new Intl.ListFormat(uiLang(), { type: "conjunction" }).format(translators))),

@@ -111,7 +111,6 @@
     "attribution": "Texto de {source}, con licencia {license}.",
     "translatedBy": "Traducción de {names}",
     "aiTranslation": "Traducción con IA",
-    "aiUnreviewed": "Traducción con IA, aún sin revisión humana",
     "aiShort": "IA",
     "synopsisAi": "Sinopsis redactada con IA",
     "pages": {
