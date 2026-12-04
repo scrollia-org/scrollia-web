@@ -57,7 +57,8 @@
     "sortAuthor": "Autor A–Z",
     "allLanguages": "Todos los idiomas",
     "allGenres": "Todos los géneros",
-    "sortAdded": "Recién llegados"
+    "sortAdded": "Recién llegados",
+    "sortPopular7": "Más leídos (7 días)"
   },
   "feat": {
     "free": {

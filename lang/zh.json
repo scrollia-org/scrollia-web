@@ -56,7 +56,8 @@
     "sortAuthor": "作者 A–Z",
     "allLanguages": "全部语言",
     "allGenres": "全部类型",
-    "sortAdded": "新上架"
+    "sortAdded": "新上架",
+    "sortPopular7": "最多阅读（7 天）"
   },
   "feat": {
     "free": {

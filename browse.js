@@ -27,10 +27,11 @@ let query = params.get("q") ?? "";
 let langs = new Set(initialLang && initialLang !== "all" ? initialLang.split(",").filter(Boolean).slice(0, 1) : []);
 let followUi = initialLang === null;
 let availableLangs = [];
+let languageCounts = {};
 let initialized = false;
 let page = pageFrom(params);
 let genre = params.get("genre") ?? "";
-const SORTS = ["popular", "title", "author", "added"];
+const SORTS = ["popular", "popular7", "title", "author", "added"];
 let sort = SORTS.includes(params.get("sort")) ? params.get("sort") : "popular";
 let total = null;
 let controller = null;
@@ -258,7 +259,7 @@ function option(value, label, lang) {
 function renderLanguages() {
   langSelect.replaceChildren(
     option("", t("browse.allLanguages", "Todos los idiomas")),
-    ...availableLangs.map((code) => option(code, endonym(code), code)),
+    ...availableLangs.map((code) => option(code, `${endonym(code)} (${languageCounts[code]})`, code)),
   );
   syncChecks();
 }
@@ -267,7 +268,9 @@ async function loadLanguages() {
   try {
     const res = await fetch(`${API}/site?limit=1`);
     if (!res.ok) return;
-    availableLangs = Object.keys((await res.json()).languages ?? {});
+    const site = await res.json();
+    languageCounts = site.languages ?? {};
+    availableLangs = Object.keys(languageCounts);
     if (availableLangs.length < 2) return;
     renderLanguages();
     langSelect.hidden = false;
