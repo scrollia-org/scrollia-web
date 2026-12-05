@@ -445,6 +445,7 @@
       const palette = [
         "var(--donation-action)", "var(--donation-accent)", "var(--parchment, #EAD9B8)",
         "color-mix(in srgb, var(--donation-action) 55%, var(--donation-accent))",
+        "color-mix(in srgb, var(--donation-action) 35%, var(--parchment, #EAD9B8))",
       ];
       let cursor = 0;
       const segments = cascadeShares.map((value, index) => {
