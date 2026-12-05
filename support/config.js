@@ -14,9 +14,13 @@ window.DONATIONS_CONFIG = {
     { icon: "globe", titleKey: "support.impactTranslationTitle", textKey: "support.impactTranslationText" },
   ],
 
+  /* Preview configuration. Production balance and donation intents must come
+     from the payment ledger; current is not a live data source. */
   cascade: {
     currency: "USD",
-    defaultAmount: 20,
+    threshold: 100,
+    current: 0,
+    defaultShare: 20,
     recipients: [
       {
         id: "gutenberg",
