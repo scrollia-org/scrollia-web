@@ -92,7 +92,7 @@
     </div>
   </header>
 
-  <!-- Work page: all content comes from GET /works/{id} -->
+  <!-- Work metadata: GET /works/{id}; ratings: /works/{id}/rating -->
   <main id="contenido" class="section work" aria-busy="true">
     <a class="work__back" href="catalog.html" data-i18n="work.back">Volver al catálogo</a>
     <p class="shelf__message work__loading" data-i18n="reader.loading">Abriendo el libro…</p>
@@ -110,6 +110,25 @@
         </p>
         <div class="work__actions"></div>
         <p class="work__edition"></p>
+
+        <section class="work__rating" aria-labelledby="valoracion" hidden>
+          <div class="work__heading">
+            <h2 id="valoracion" data-i18n="work.rating">Valoración</h2>
+          </div>
+          <p class="work__rating-summary" aria-live="polite"></p>
+          <fieldset class="work__rating-field">
+            <legend data-i18n="work.yourRating">Tu valoración</legend>
+            <div class="work__rating-stars">
+              <label><input type="radio" name="work-rating" value="1"><span aria-hidden="true">☆</span><span class="visually-hidden">1 estrella</span></label>
+              <label><input type="radio" name="work-rating" value="2"><span aria-hidden="true">☆</span><span class="visually-hidden">2 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="3"><span aria-hidden="true">☆</span><span class="visually-hidden">3 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="4"><span aria-hidden="true">☆</span><span class="visually-hidden">4 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="5"><span aria-hidden="true">☆</span><span class="visually-hidden">5 estrellas</span></label>
+            </div>
+          </fieldset>
+          <p class="work__rating-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn--secondary work__rating-remove" data-i18n="work.ratingRemove" hidden>Quitar mi valoración</button>
+        </section>
 
         <section class="work__synopsis" aria-labelledby="sinopsis" hidden>
           <div class="work__heading">

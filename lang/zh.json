@@ -113,6 +113,17 @@
     "aiTranslation": "AI 翻译",
     "aiShort": "AI",
     "synopsisAi": "简介由 AI 撰写",
+    "rating": "评分",
+    "yourRating": "我的评分",
+    "ratingLoading": "正在加载评分…",
+    "ratingNone": "暂无评分。",
+    "ratings": { "other": "{n} 条评分" },
+    "stars": { "other": "{n} 颗星" },
+    "ratingRemove": "删除我的评分",
+    "ratingSaving": "正在保存…",
+    "ratingLoadError": "无法加载评分。",
+    "ratingSaveError": "无法保存你的评分，请重试。",
+    "ratingUnsupported": "此浏览器无法保存你的评分。",
     "pages": {
       "other": "约 {n} 页"
     },

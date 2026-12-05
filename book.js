@@ -1,5 +1,5 @@
 /* Scrollia · work page. Cover, metadata, synopsis and editions come from
-   the API (GET /works/{id}); the page has no hardcoded book data.
+   GET /works/{id}; public ratings use /works/{id}/rating. No hardcoded books.
    It shows one edition in the reader's language, with a selector to change it. */
 
 import {
@@ -33,6 +33,11 @@ const picker = main.querySelector(".work__pick");
 const select = picker.querySelector("select");
 const actions = main.querySelector(".work__actions");
 const editionLine = main.querySelector(".work__edition");
+const ratingSection = main.querySelector(".work__rating");
+const ratingSummary = main.querySelector(".work__rating-summary");
+const ratingInputs = [...main.querySelectorAll('input[name="work-rating"]')];
+const ratingStatus = main.querySelector(".work__rating-status");
+const ratingRemove = main.querySelector(".work__rating-remove");
 const synopsis = main.querySelector(".work__synopsis");
 const synopsisMark = main.querySelector(".work__mark");
 const note = main.querySelector(".work__note");
@@ -50,6 +55,10 @@ let linkedId = null; // An edition id in ?id= opens its work with that edition
 let work = null;
 let chosenId = null; // Edition selected manually in the language selector
 let failure = null; // "notFound" | "error"
+let rating = null;
+let ratingLoading = false;
+let ratingBusy = false;
+let ratingError = null;
 
 const baseLang = (tag) => tag.split("-")[0];
 
@@ -370,6 +379,148 @@ function editionCredit(edition) {
   return credit;
 }
 
+const RATING_TOKEN_KEY = "scrollia-rating-token";
+const RATING_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+
+function storedRatingToken() {
+  try {
+    const token = localStorage.getItem(RATING_TOKEN_KEY);
+    return RATING_TOKEN.test(token ?? "") ? token : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function ratingToken() {
+  const existing = storedRatingToken();
+  if (existing) return existing;
+  try {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const token = btoa(String.fromCharCode(...bytes))
+      .replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+    localStorage.setItem(RATING_TOKEN_KEY, token);
+    return token;
+  } catch (_) {
+    return null;
+  }
+}
+
+function renderRating() {
+  ratingSection.hidden = !work;
+  if (!work) return;
+  ratingSummary.replaceChildren();
+  if (ratingLoading && !rating) {
+    ratingSummary.textContent = t("work.ratingLoading", "Cargando valoraciones…");
+  } else if (rating?.count > 0) {
+    const rounded = Math.round(rating.average);
+    const stars = element("span", "work__rating-average", "★".repeat(rounded) + "☆".repeat(5 - rounded));
+    stars.setAttribute("aria-hidden", "true");
+    const average = new Intl.NumberFormat(uiLang(), { maximumFractionDigits: 1 }).format(rating.average);
+    ratingSummary.append(stars, document.createTextNode(`${average} / 5 · ${plural("work.ratings", rating.count)}`));
+  } else if (rating) {
+    ratingSummary.textContent = t("work.ratingNone", "Aún no hay valoraciones.");
+  }
+  const own = rating?.my_rating ?? 0;
+  ratingInputs.forEach((input) => {
+    const value = Number(input.value);
+    input.checked = value === own;
+    input.disabled = ratingBusy || ratingLoading;
+    const label = input.closest("label");
+    label.querySelector('[aria-hidden="true"]').textContent = value <= own ? "★" : "☆";
+    label.querySelector(".visually-hidden").textContent = plural("work.stars", value);
+  });
+  ratingRemove.hidden = !own;
+  ratingRemove.disabled = ratingBusy || ratingLoading;
+  ratingStatus.textContent = ratingBusy
+    ? t("work.ratingSaving", "Guardando…")
+    : ratingError === "load"
+      ? t("work.ratingLoadError", "No pudimos cargar las valoraciones.")
+      : ratingError === "unsupported"
+        ? t("work.ratingUnsupported", "Este navegador no puede guardar tu valoración.")
+        : ratingError
+          ? t("work.ratingSaveError", "No pudimos guardar tu valoración. Inténtalo de nuevo.")
+          : "";
+}
+
+async function loadRating() {
+  if (!work) return;
+  const workId = work.id;
+  ratingLoading = true;
+  ratingError = null;
+  renderRating();
+  try {
+    const token = storedRatingToken();
+    const res = await fetch(`${API}/works/${workId}/rating`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const result = await res.json();
+    if (work?.id === workId) rating = result;
+  } catch (_) {
+    ratingError = "load";
+  } finally {
+    if (work?.id === workId) ratingLoading = false;
+  }
+  renderRating();
+}
+
+async function saveRating(stars) {
+  if (ratingBusy || !work) return;
+  const token = ratingToken();
+  if (!token) {
+    ratingError = "unsupported";
+    renderRating();
+    return;
+  }
+  ratingBusy = true;
+  ratingError = null;
+  renderRating();
+  try {
+    const res = await fetch(`${API}/works/${work.id}/rating`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ stars }),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    rating = await res.json();
+  } catch (_) {
+    ratingError = "save";
+  } finally {
+    ratingBusy = false;
+  }
+  renderRating();
+}
+
+async function removeRating() {
+  if (ratingBusy || !work) return;
+  const token = storedRatingToken();
+  if (!token) return;
+  ratingBusy = true;
+  ratingError = null;
+  renderRating();
+  try {
+    const res = await fetch(`${API}/works/${work.id}/rating`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    rating = await res.json();
+  } catch (_) {
+    ratingError = "remove";
+  } finally {
+    ratingBusy = false;
+  }
+  renderRating();
+}
+
+ratingInputs.forEach((input) => {
+  input.addEventListener("change", () => saveRating(Number(input.value)));
+});
+ratingRemove.addEventListener("click", removeRating);
+
 function renderMeta() {
   const title = displayTitle().text;
   document.title = work.author ? `${title} — ${authorLabel(work.author)} · Scrollia` : `${title} · Scrollia`;
@@ -398,6 +549,7 @@ function render() {
   state.hidden = true;
   head.hidden = false;
   renderHead();
+  renderRating();
   renderSynopsis();
   renderMeta();
 }
@@ -425,6 +577,7 @@ async function load() {
   }
   main.setAttribute("aria-busy", "false");
   render();
+  if (work && !failure) void loadRating();
 }
 
 retry.addEventListener("click", load);

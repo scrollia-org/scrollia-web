@@ -114,6 +114,17 @@
     "aiTranslation": "AI translation",
     "aiShort": "AI",
     "synopsisAi": "Synopsis written with AI",
+    "rating": "Rating",
+    "yourRating": "Your rating",
+    "ratingLoading": "Loading ratings…",
+    "ratingNone": "No ratings yet.",
+    "ratings": { "one": "{n} rating", "other": "{n} ratings" },
+    "stars": { "one": "{n} star", "other": "{n} stars" },
+    "ratingRemove": "Remove my rating",
+    "ratingSaving": "Saving…",
+    "ratingLoadError": "We could not load the ratings.",
+    "ratingSaveError": "We could not save your rating. Please try again.",
+    "ratingUnsupported": "This browser cannot save your rating.",
     "pages": {
       "one": "{n} page",
       "other": "about {n} pages"

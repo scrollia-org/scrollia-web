@@ -944,6 +944,95 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
   margin-top: var(--space-md);
 }
 
+.work__rating {
+  max-width: 65ch;
+  margin-top: var(--space-lg);
+}
+
+.work__rating-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.work__rating-average {
+  color: var(--gold);
+  font-size: var(--text-body-lg);
+  letter-spacing: var(--space-xs);
+}
+
+.work__rating-field {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.work__rating-field legend {
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.work__rating-stars {
+  display: flex;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.work__rating-stars label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.work__rating-stars label:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+
+.work__rating-stars input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.work__rating-stars label > span[aria-hidden="true"] {
+  color: var(--gold);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.work__rating-stars input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.work__rating-stars input:disabled + span,
+.work__rating-remove:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.work__rating-status {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.work__rating-remove {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-small);
+}
+
 .work__synopsis {
   max-width: 65ch;
   margin-top: var(--space-lg);

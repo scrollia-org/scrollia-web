@@ -114,6 +114,17 @@
     "aiTranslation": "Traduzione con IA",
     "aiShort": "IA",
     "synopsisAi": "Sinossi redatta con IA",
+    "rating": "Valutazione",
+    "yourRating": "La tua valutazione",
+    "ratingLoading": "Caricamento delle valutazioni…",
+    "ratingNone": "Non ci sono ancora valutazioni.",
+    "ratings": { "one": "{n} valutazione", "other": "{n} valutazioni" },
+    "stars": { "one": "{n} stella", "other": "{n} stelle" },
+    "ratingRemove": "Rimuovi la mia valutazione",
+    "ratingSaving": "Salvataggio…",
+    "ratingLoadError": "Non è stato possibile caricare le valutazioni.",
+    "ratingSaveError": "Non è stato possibile salvare la tua valutazione. Riprova.",
+    "ratingUnsupported": "Questo browser non può salvare la tua valutazione.",
     "pages": {
       "one": "{n} pagina",
       "other": "circa {n} pagine"

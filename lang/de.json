@@ -114,6 +114,17 @@
     "aiTranslation": "KI-Übersetzung",
     "aiShort": "KI",
     "synopsisAi": "Inhaltsangabe mit KI verfasst",
+    "rating": "Bewertung",
+    "yourRating": "Deine Bewertung",
+    "ratingLoading": "Bewertungen werden geladen…",
+    "ratingNone": "Noch keine Bewertungen.",
+    "ratings": { "one": "{n} Bewertung", "other": "{n} Bewertungen" },
+    "stars": { "one": "{n} Stern", "other": "{n} Sterne" },
+    "ratingRemove": "Meine Bewertung entfernen",
+    "ratingSaving": "Wird gespeichert…",
+    "ratingLoadError": "Bewertungen konnten nicht geladen werden.",
+    "ratingSaveError": "Deine Bewertung konnte nicht gespeichert werden. Versuche es erneut.",
+    "ratingUnsupported": "Dieser Browser kann deine Bewertung nicht speichern.",
     "pages": {
       "one": "{n} Seite",
       "other": "etwa {n} Seiten"
