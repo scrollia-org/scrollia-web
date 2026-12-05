@@ -14,6 +14,45 @@ window.DONATIONS_CONFIG = {
     { icon: "globe", titleKey: "support.impactTranslationTitle", textKey: "support.impactTranslationText" },
   ],
 
+  cascade: {
+    currency: "USD",
+    defaultAmount: 20,
+    recipients: [
+      {
+        id: "gutenberg",
+        name: "Project Gutenberg",
+        icon: "book",
+        url: "https://www.gutenberg.org/donate/",
+        share: 25,
+        descriptionKey: "support.cascadeGutenberg",
+      },
+      {
+        id: "standard-ebooks",
+        name: "Standard Ebooks",
+        icon: "edit",
+        url: "https://standardebooks.org/donate",
+        share: 25,
+        descriptionKey: "support.cascadeStandard",
+      },
+      {
+        id: "liberliber",
+        name: "Liber Liber",
+        icon: "heart",
+        url: "https://liberliber.it/aiuta/donazione/",
+        share: 25,
+        descriptionKey: "support.cascadeLiber",
+      },
+      {
+        id: "wikimedia",
+        name: "Wikimedia",
+        icon: "globe",
+        url: "https://wikimediafoundation.org/give/",
+        share: 25,
+        descriptionKey: "support.cascadeWikimedia",
+      },
+    ],
+  },
+
   paymentLinks: [
     {
       id: "github",

@@ -7,6 +7,8 @@
   const safety = document.querySelector("#donation-safety");
   let method = null;
   let selectedCrypto = 0;
+  let cascadeAmount = Number(config.cascade?.defaultAmount) > 0 ? Number(config.cascade.defaultAmount) : 20;
+  let cascadeShares = null;
 
   const t = (key, fallback) => window.scrolliaI18n?.t(key) ?? fallback;
   const text = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
@@ -21,6 +23,8 @@
 
   const ICONS = {
     heart: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"],
+    book: ["M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"],
+    cascade: ["M12 3v5 M12 8l-6 4 M12 8l6 4 M6 12v4 M18 12v4 M3 20h6 M15 20h6 M3 16h6 M15 16h6"],
     card: ["M3 5.5h18v13H3z M3 9.5h18 M6 15h4"],
     coins: ["M12 3c4.97 0 9 1.34 9 3s-4.03 3-9 3-9-1.34-9-3 4.03-3 9-3z M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6 M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4 M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"],
     server: ["M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01 M12 7h5 M12 17h5"],
@@ -94,6 +98,36 @@
       channel && typeof channel.name === "string" && typeof channel.symbol === "string"
       && typeof channel.network === "string" && typeof channel.address === "string"
       && /^[A-Za-z0-9]{20,160}$/.test(channel.address.trim()));
+  }
+
+  function cascadeRecipients() {
+    return (Array.isArray(config.cascade?.recipients) ? config.cascade.recipients : [])
+      .filter((item) => item && typeof item.name === "string" && paymentUrl(item.url))
+      .map((item) => ({ ...item, url: paymentUrl(item.url) }));
+  }
+
+  function proportionalIntegers(total, weights) {
+    const safe = weights.map((value) => Math.max(0, Number(value) || 0));
+    const sum = safe.reduce((acc, value) => acc + value, 0);
+    const values = sum > 0 ? safe : safe.map(() => 1);
+    const divisor = sum > 0 ? sum : safe.length;
+    const raw = values.map((value) => value * total / divisor);
+    const result = raw.map(Math.floor);
+    let remaining = total - result.reduce((acc, value) => acc + value, 0);
+    const order = raw.map((value, index) => ({ index, fraction: value - result[index] }))
+      .sort((a, b) => b.fraction - a.fraction);
+    for (let index = 0; index < remaining; index++) result[order[index % order.length].index]++;
+    return result;
+  }
+
+  function cascadeMoney(value) {
+    const currency = /^[A-Z]{3}$/.test(config.cascade?.currency) ? config.cascade.currency : "USD";
+    const lang = window.scrolliaI18n?.lang() ?? "en";
+    try {
+      return new Intl.NumberFormat(lang, { style: "currency", currency }).format(value);
+    } catch (_) {
+      return `${currency} ${Number(value).toFixed(2)}`;
+    }
   }
 
   function paymentUri(channel) {
@@ -181,14 +215,20 @@
     button.setAttribute("aria-controls", "donation-method-panel");
     button.classList.toggle("is-selected", selected);
     const online = value === "online";
+    const cascade = value === "cascade";
     const mark = element("span", "donation-method__mark");
-    mark.append(icon(online ? "card" : "coins"));
+    mark.append(icon(online ? "card" : cascade ? "cascade" : "coins"));
     button.append(
       mark,
-      element("strong", null, t(online ? "support.online" : "support.crypto", online ? "Pago online" : "Cripto")),
+      element("strong", null, t(
+        online ? "support.online" : cascade ? "support.cascade" : "support.crypto",
+        online ? "Pago online" : cascade ? "Donación en cascada" : "Cripto",
+      )),
       element("span", "donation-method__detail", text(
-        t(online ? "support.onlineDetail" : "support.cryptoDetail",
-          online ? "Tarjeta o servicio de pago" : "{count} opciones disponibles"),
+        t(
+          online ? "support.onlineDetail" : cascade ? "support.cascadeDetail" : "support.cryptoDetail",
+          online ? "Tarjeta o servicio de pago" : cascade ? "Reparte entre las fuentes" : "{count} opciones disponibles",
+        ),
         { count: available },
       )),
     );
@@ -230,6 +270,153 @@
   function onlinePanel(items) {
     const panel = element("div", "donation-provider-grid");
     items.forEach((item) => panel.append(providerCard(item)));
+    return panel;
+  }
+
+  function cascadePanel(items) {
+    if (!cascadeShares || cascadeShares.length !== items.length) {
+      cascadeShares = proportionalIntegers(100, items.map((item) => Number(item.share) > 0 ? item.share : 1));
+    }
+    const panel = element("div", "donation-cascade");
+    panel.append(element("p", "donation-cascade__intro", t("support.cascadeIntro",
+      "Reparte una aportación entre los proyectos que hacen posible esta biblioteca.")));
+
+    const amountRow = element("div", "donation-cascade__amount-row");
+    const amountLabel = element("label", null, t("support.cascadeAmount", "Importe orientativo"));
+    amountLabel.htmlFor = "donation-cascade-amount";
+    const amount = element("input", "donation-cascade-amount");
+    amount.id = "donation-cascade-amount";
+    amount.type = "number";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.inputMode = "decimal";
+    amount.value = String(cascadeAmount);
+    const currency = element("span", "donation-cascade__currency", config.cascade?.currency ?? "USD");
+    amountRow.append(amountLabel, amount, currency);
+    panel.append(amountRow);
+
+    const tools = element("div", "donation-actions donation-cascade__tools");
+    const equal = element("button", "btn btn--secondary");
+    equal.type = "button";
+    equal.append(icon("repeat"), element("span", null, t("support.cascadeEqual", "Reparto equitativo")));
+    const normalize = element("button", "btn btn--secondary");
+    normalize.type = "button";
+    normalize.append(icon("cascade"), element("span", null, t("support.cascadeNormalize", "Ajustar a 100 %")));
+    tools.append(equal, normalize);
+    panel.append(tools);
+
+    const bar = element("div", "donation-cascade__bar");
+    bar.setAttribute("aria-hidden", "true");
+    const segments = items.map(() => {
+      const segment = element("span");
+      bar.append(segment);
+      return segment;
+    });
+    panel.append(bar);
+
+    const list = element("div", "donation-cascade__list");
+    const sliders = [];
+    const outputs = [];
+    const amounts = [];
+    const links = [];
+    items.forEach((item, index) => {
+      const card = element("article", "donation-cascade-card");
+      const heading = element("div", "donation-cascade-card__heading");
+      const mark = element("span", "donation-cascade-card__icon");
+      mark.append(icon(item.icon ?? "heart"));
+      heading.append(mark, element("h3", null, item.name));
+      card.append(heading);
+      const description = localized(item.description) || (item.descriptionKey ? t(item.descriptionKey, "") : "");
+      if (description) card.append(element("p", "donation-cascade-card__description", description));
+
+      const shareLabel = element("label");
+      const sliderId = `donation-cascade-share-${index}`;
+      shareLabel.htmlFor = sliderId;
+      shareLabel.append(element("span", null, t("support.cascadeShare", "Porcentaje")));
+      const output = element("output", "donation-cascade-card__share");
+      output.htmlFor = sliderId;
+      shareLabel.append(output);
+      const slider = element("input", "donation-cascade-card__slider");
+      slider.id = sliderId;
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "100";
+      slider.step = "1";
+      slider.value = String(cascadeShares[index]);
+      slider.setAttribute("aria-label", `${item.name} — ${t("support.cascadeShare", "Porcentaje")}`);
+      card.append(shareLabel, slider);
+
+      const footer = element("div", "donation-cascade-card__footer");
+      const allocated = element("strong", "donation-cascade-card__amount");
+      const link = element("a", "btn btn--secondary");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(icon("arrow"), element("span", null, text(t("support.cascadeDonate", "Donar a {name}"), { name: item.name })));
+      link.addEventListener("click", (event) => {
+        if (link.getAttribute("aria-disabled") === "true") event.preventDefault();
+      });
+      footer.append(allocated, link);
+      card.append(footer);
+      list.append(card);
+      sliders.push(slider);
+      outputs.push(output);
+      amounts.push(allocated);
+      links.push(link);
+      slider.addEventListener("input", () => {
+        cascadeShares[index] = Number(slider.value);
+        update();
+      });
+    });
+    panel.append(list);
+
+    const status = element("p", "donation-cascade__status");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    const small = element("p", "donation-cascade__small", t("support.cascadeSmall",
+      "Con importes pequeños, las comisiones y mínimos pueden superar el reparto. Considera elegir menos proyectos."));
+    const note = element("p", "donation-cascade__note", t("support.cascadeNote",
+      "No es un cobro automático: completarás cada donación en la web oficial. Los importes no incluyen comisiones ni cambios de divisa."));
+    panel.append(status, small, note);
+
+    function update() {
+      const sum = cascadeShares.reduce((acc, value) => acc + value, 0);
+      const cents = Math.max(0, Math.round(cascadeAmount * 100));
+      const allocations = sum === 100
+        ? proportionalIntegers(cents, cascadeShares).map((value) => value / 100)
+        : cascadeShares.map((value) => cascadeAmount * value / 100);
+      sliders.forEach((slider, index) => {
+        const share = cascadeShares[index];
+        slider.value = String(share);
+        outputs[index].textContent = `${share} %`;
+        amounts[index].textContent = cascadeMoney(allocations[index]);
+        segments[index].style.width = `${share}%`;
+        const disabled = cascadeAmount <= 0 || share <= 0;
+        links[index].setAttribute("aria-disabled", String(disabled));
+        links[index].tabIndex = disabled ? -1 : 0;
+      });
+      status.classList.toggle("is-error", sum !== 100);
+      status.textContent = sum === 100
+        ? text(t("support.cascadeTotal", "Reparto: {total} · {percent} %"), {
+          total: cascadeMoney(cascadeAmount), percent: sum,
+        })
+        : text(t("support.cascadeInvalid", "El reparto suma {percent} %. Debe sumar 100 %."), { percent: sum });
+      small.hidden = !(cascadeAmount > 0 && cascadeAmount < 5);
+    }
+
+    equal.addEventListener("click", () => {
+      cascadeShares = proportionalIntegers(100, items.map(() => 1));
+      update();
+    });
+    normalize.addEventListener("click", () => {
+      cascadeShares = proportionalIntegers(100, cascadeShares);
+      update();
+    });
+    amount.addEventListener("input", () => {
+      cascadeAmount = Math.max(0, Number(amount.value) || 0);
+      update();
+    });
+    update();
     return panel;
   }
 
@@ -401,27 +588,32 @@
   function render() {
     renderIdentity();
     const links = paymentLinks();
+    const cascade = cascadeRecipients();
     const crypto = channels();
     app.replaceChildren();
     empty.replaceChildren();
     appendTemplate(empty, t("support.empty", "Todavía no hay un canal de pago fijo. Si quieres ayudar ahora, escribe a {contact}."), {
       contact: contactLink(),
     });
-    app.hidden = links.length + crypto.length === 0;
+    app.hidden = links.length + cascade.length + crypto.length === 0;
     empty.hidden = !app.hidden;
     safety.hidden = crypto.length === 0;
     if (app.hidden) return;
 
     if (method === "online" && !links.length) method = null;
+    if (method === "cascade" && !cascade.length) method = null;
     if (method === "crypto" && !crypto.length) method = null;
-    method ??= links.length ? "online" : "crypto";
+    method ??= links.length ? "online" : cascade.length ? "cascade" : "crypto";
     selectedCrypto = Math.min(selectedCrypto, crypto.length - 1);
 
-    if (links.length && crypto.length) {
+    const availableMethods = [links.length > 0, cascade.length > 0, crypto.length > 0].filter(Boolean).length;
+    if (availableMethods > 1) {
       const methods = element("div", "donation-methods");
       methods.setAttribute("role", "group");
       methods.setAttribute("aria-label", t("support.howTitle", "Cómo ayudar"));
-      methods.append(methodButton("online", links.length), methodButton("crypto", crypto.length));
+      if (links.length) methods.append(methodButton("online", links.length));
+      if (cascade.length) methods.append(methodButton("cascade", cascade.length));
+      if (crypto.length) methods.append(methodButton("crypto", crypto.length));
       app.append(methods);
     }
 
@@ -439,8 +631,9 @@
 
     const panel = element("section", "donation-method-panel");
     panel.id = "donation-method-panel";
-    panel.setAttribute("aria-label", t(method === "online" ? "support.online" : "support.crypto", ""));
-    panel.append(method === "online" ? onlinePanel(links) : cryptoPanel(crypto));
+    const methodKey = method === "online" ? "support.online" : method === "cascade" ? "support.cascade" : "support.crypto";
+    panel.setAttribute("aria-label", t(methodKey, ""));
+    panel.append(method === "online" ? onlinePanel(links) : method === "cascade" ? cascadePanel(cascade) : cryptoPanel(crypto));
     app.append(panel);
   }
 
