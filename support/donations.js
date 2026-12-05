@@ -9,6 +9,7 @@
   let selectedCrypto = 0;
   let cascadeOptIn = false;
   let cascadeShare = Number(config.cascade?.defaultShare) > 0 ? Number(config.cascade.defaultShare) : 20;
+  let cascadeShares = null;
 
   const t = (key, fallback) => window.scrolliaI18n?.t(key) ?? fallback;
   const text = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
@@ -136,6 +137,21 @@
     return (Array.isArray(config.cascade?.recipients) ? config.cascade.recipients : [])
       .filter((item) => item && typeof item.name === "string" && paymentUrl(item.url))
       .map((item) => ({ ...item, url: paymentUrl(item.url) }));
+  }
+
+  function normalizedPercents(weights) {
+    const safe = weights.map((value) => Math.max(0, Number(value) || 0));
+    const sum = safe.reduce((acc, value) => acc + value, 0);
+    const values = sum > 0 ? safe : safe.map(() => 1);
+    const divisor = sum > 0 ? sum : safe.length;
+    const raw = values.map((value) => value * 100 / divisor);
+    const result = raw.map(Math.floor);
+    const remainder = 100 - result.reduce((acc, value) => acc + value, 0);
+    raw.map((value, index) => ({ index, fraction: value - result[index] }))
+      .sort((a, b) => b.fraction - a.fraction)
+      .slice(0, remainder)
+      .forEach(({ index }) => { result[index]++; });
+    return result;
   }
 
   function cascadeMoney(value) {
@@ -295,6 +311,9 @@
     const disabled = element("span");
     disabled.hidden = true;
     if (config.cascade?.enabled === false || !recipients.length || !(threshold > 0)) return disabled;
+    if (!cascadeShares || cascadeShares.length !== recipients.length) {
+      cascadeShares = normalizedPercents(recipients.map((item) => Number(item.share) > 0 ? item.share : 1));
+    }
 
     const section = element("section", "donation-cascade-option");
     const toggleLabel = element("label", "donation-cascade-option__toggle");
@@ -316,6 +335,8 @@
 
     const details = element("div", "donation-cascade-option__details");
     details.hidden = !cascadeOptIn;
+    const top = element("div", "donation-cascade-option__top");
+    const shareBox = element("div", "donation-cascade-share-box");
     const shareLabel = element("label", "donation-cascade-option__share-label");
     shareLabel.htmlFor = "donation-cascade-share";
     shareLabel.append(element("span", null, t("support.cascadePart", "Parte destinada al fondo")));
@@ -330,7 +351,7 @@
     slider.step = "1";
     slider.value = String(cascadeShare);
     slider.setAttribute("aria-label", t("support.cascadePart", "Parte destinada al fondo"));
-    details.append(shareLabel, slider);
+    shareBox.append(shareLabel, slider);
 
     const current = Math.max(0, Number(config.cascade?.current) || 0);
     const progress = element("div", "donation-cascade-fund");
@@ -344,30 +365,106 @@
     fill.style.width = `${Math.min(100, current * 100 / threshold)}%`;
     track.append(fill);
     progress.append(progressText, track);
-    details.append(progress);
+    top.append(shareBox, progress);
+    details.append(top);
 
-    details.append(element("p", "donation-cascade-option__distribution-title",
-      t("support.cascadeDistribution", "Reparto previsto cuando se liquide el fondo")));
+    const distributionHeading = element("div", "donation-cascade-distribution__heading");
+    const headingText = element("div");
+    headingText.append(
+      element("h4", null, t("support.cascadeDistribution", "Reparto previsto cuando se liquide el fondo")),
+      element("p", null, t("support.cascadeEditHint", "Ajusta los porcentajes; el reparto debe sumar 100 %.")),
+    );
+    const tools = element("div", "donation-cascade-distribution__tools");
+    const equal = element("button", "btn btn--secondary");
+    equal.type = "button";
+    equal.append(icon("repeat"), element("span", null, t("support.cascadeEqual", "Igualar")));
+    const normalize = element("button", "btn btn--secondary");
+    normalize.type = "button";
+    normalize.append(icon("check"), element("span", null, t("support.cascadeNormalize", "Ajustar a 100 %")));
+    tools.append(equal, normalize);
+    distributionHeading.append(headingText, tools);
+    details.append(distributionHeading);
+
+    const workspace = element("div", "donation-cascade-distribution__workspace");
+    const chart = element("div", "donation-cascade-chart");
+    chart.setAttribute("role", "img");
+    const chartTotal = element("strong", null, "100 %");
+    chart.append(chartTotal);
     const distribution = element("div", "donation-cascade-option__distribution");
-    recipients.forEach((item) => {
+    const controls = recipients.map((item, index) => {
       const recipient = element("div", "donation-cascade-recipient");
+      const heading = element("div", "donation-cascade-recipient__heading");
       const recipientMark = element("span", "donation-cascade-recipient__icon");
       const brand = brandIcon(item.icon);
       recipientMark.append(brand ?? icon(item.icon ?? "heart"));
       recipientMark.classList.toggle("has-brand", Boolean(brand));
-      recipient.append(
-        recipientMark,
-        element("span", null, item.name),
-        element("strong", null, `${Number(item.share) || 0}%`),
-      );
+      heading.append(recipientMark, element("span", null, item.name));
+      const number = element("input", "donation-cascade-recipient__number");
+      number.type = "number";
+      number.min = "0";
+      number.max = "100";
+      number.step = "1";
+      number.value = String(cascadeShares[index]);
+      number.setAttribute("aria-label", `${item.name} — ${t("support.cascadePart", "Porcentaje")}`);
+      const percent = element("span", null, "%");
+      const numberBox = element("label", "donation-cascade-recipient__number-box");
+      numberBox.append(number, percent);
+      heading.append(numberBox);
+      const range = element("input", "donation-cascade-recipient__slider");
+      range.type = "range";
+      range.min = "0";
+      range.max = "100";
+      range.step = "1";
+      range.value = String(cascadeShares[index]);
+      range.setAttribute("aria-label", `${item.name} — ${t("support.cascadePart", "Porcentaje")}`);
+      recipient.append(heading, range);
       distribution.append(recipient);
+      const change = (value) => {
+        cascadeShares[index] = Math.max(0, Math.min(100, Number(value) || 0));
+        updateDistribution();
+      };
+      number.addEventListener("input", () => change(number.value));
+      range.addEventListener("input", () => change(range.value));
+      return { number, range };
     });
-    details.append(distribution);
+    workspace.append(chart, distribution);
+    details.append(workspace);
+
+    const totalStatus = element("p", "donation-cascade-distribution__status");
+    totalStatus.setAttribute("role", "status");
+    totalStatus.setAttribute("aria-live", "polite");
+    details.append(totalStatus);
     details.append(element("p", "donation-cascade-option__note", t("support.cascadeHeld",
       "Scrollia recibe la donación y reserva temporalmente esta parte. No sale directamente de tu cartera hacia las fuentes.")));
     details.append(element("p", "donation-cascade-option__note", t("support.cascadeNoExtra",
       "No es un cargo adicional ni cambia el total de tu donación. Los envíos y sus comprobantes se publicarán.")));
     section.append(details);
+
+    function updateDistribution() {
+      const sum = cascadeShares.reduce((acc, value) => acc + value, 0);
+      const palette = [
+        "var(--donation-action)", "var(--donation-accent)", "var(--parchment, #EAD9B8)",
+        "color-mix(in srgb, var(--donation-action) 55%, var(--donation-accent))",
+      ];
+      let cursor = 0;
+      const segments = cascadeShares.map((value, index) => {
+        const start = cursor;
+        cursor += sum > 0 ? value * 100 / sum : 100 / cascadeShares.length;
+        return `${palette[index % palette.length]} ${start}% ${cursor}%`;
+      });
+      chart.style.background = `conic-gradient(${segments.join(",")})`;
+      chart.setAttribute("aria-label", recipients.map((item, index) => `${item.name} ${cascadeShares[index]}%`).join(", "));
+      chartTotal.textContent = `${sum} %`;
+      chart.classList.toggle("is-error", sum !== 100);
+      totalStatus.classList.toggle("is-error", sum !== 100);
+      totalStatus.textContent = sum === 100
+        ? text(t("support.cascadeDistributionTotal", "Reparto del fondo: {total} %"), { total: sum })
+        : text(t("support.cascadeInvalid", "El reparto suma {total} %. Ajusta los porcentajes hasta 100 %."), { total: sum });
+      controls.forEach((control, index) => {
+        control.number.value = String(cascadeShares[index]);
+        control.range.value = String(cascadeShares[index]);
+      });
+    }
 
     toggle.addEventListener("change", () => {
       cascadeOptIn = toggle.checked;
@@ -377,6 +474,15 @@
       cascadeShare = Number(slider.value);
       output.textContent = `${cascadeShare} %`;
     });
+    equal.addEventListener("click", () => {
+      cascadeShares = normalizedPercents(recipients.map(() => 1));
+      updateDistribution();
+    });
+    normalize.addEventListener("click", () => {
+      cascadeShares = normalizedPercents(cascadeShares);
+      updateDistribution();
+    });
+    updateDistribution();
     return section;
   }
 
