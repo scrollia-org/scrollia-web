@@ -19,6 +19,38 @@
     return typeof selected === "string" ? selected.trim() : "";
   }
 
+  const ICONS = {
+    heart: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"],
+    card: ["M3 5.5h18v13H3z M3 9.5h18 M6 15h4"],
+    coins: ["M12 3c4.97 0 9 1.34 9 3s-4.03 3-9 3-9-1.34-9-3 4.03-3 9-3z M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6 M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4 M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"],
+    server: ["M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01 M12 7h5 M12 17h5"],
+    edit: ["M4 20l4.5-1 10-10a2.12 2.12 0 0 0-3-3l-10 10L4 20z M13.5 8l3 3"],
+    globe: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3.6 3 14.4 0 18 M12 3c-3 3.6-3 14.4 0 18"],
+    copy: ["M9 9h11v11H9z M4 15V4h11"],
+    wallet: ["M3 6h16a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V6z M3 6V4h13 M16 12h5v5h-5a2.5 2.5 0 0 1 0-5z"],
+    external: ["M14 4h6v6 M20 4l-9 9 M18 13v7H4V6h7"],
+    qr: ["M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 14h2v6h-6v-2"],
+    shield: ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.2 2.2 4.8-5"],
+    check: ["M5 12l4 4L19 6"],
+    arrow: ["M5 12h14 M13 6l6 6-6 6"],
+    coffee: ["M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z M16 10h2a2.5 2.5 0 0 1 0 5h-2 M7 22h8"],
+    repeat: ["M17 2l4 4-4 4 M3 11V9a3 3 0 0 1 3-3h15 M7 22l-4-4 4-4 M21 13v2a3 3 0 0 1-3 3H3"],
+    code: ["M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"],
+  };
+
+  function icon(name, className = "") {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", `donation-icon ${className}`.trim());
+    svg.setAttribute("aria-hidden", "true");
+    (ICONS[name] ?? ICONS.heart).forEach((path) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      node.setAttribute("d", path);
+      svg.append(node);
+    });
+    return svg;
+  }
+
   function element(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -130,10 +162,12 @@
     status.textContent = t("support.copied", "Copiado. Comprueba el valor antes de enviar.");
   }
 
-  function copyButton(value, status, memo = false) {
-    const button = element("button", "btn btn--secondary",
-      t(memo ? "support.copyMemo" : "support.copyAddress", memo ? "Copiar memo" : "Copiar dirección"));
+  function copyButton(value, status, kind = "address") {
+    const key = { memo: "support.copyMemo", contract: "support.copyContract" }[kind] ?? "support.copyAddress";
+    const fallback = { memo: "Copiar memo", contract: "Copiar contrato" }[kind] ?? "Copiar dirección";
+    const button = element("button", "btn btn--secondary");
     button.type = "button";
+    button.append(icon("copy"), element("span", null, t(key, fallback)));
     button.addEventListener("click", () => copyText(value, status));
     return button;
   }
@@ -147,8 +181,10 @@
     button.setAttribute("aria-controls", "donation-method-panel");
     button.classList.toggle("is-selected", selected);
     const online = value === "online";
+    const mark = element("span", "donation-method__mark");
+    mark.append(icon(online ? "card" : "coins"));
     button.append(
-      element("span", "donation-method__mark", online ? "↗" : "₿"),
+      mark,
       element("strong", null, t(online ? "support.online" : "support.crypto", online ? "Pago online" : "Cripto")),
       element("span", "donation-method__detail", text(
         t(online ? "support.onlineDetail" : "support.cryptoDetail",
@@ -167,7 +203,9 @@
   function providerCard(item) {
     const card = element("article", "donation-provider");
     const top = element("div", "donation-provider__top");
-    top.append(element("span", "donation-provider__mark", item.name.slice(0, 1).toUpperCase()));
+    const mark = element("span", "donation-provider__mark");
+    mark.append(icon(item.icon ?? "heart"));
+    top.append(mark);
     if (item.recommended) {
       top.append(element("span", "donation-badge donation-badge--recommended",
         t("support.recommended", "Recomendado")));
@@ -178,9 +216,9 @@
     if (kindKey) card.append(element("p", "donation-provider__kind", t(kindKey, "")));
     const note = localized(item.note) || (item.noteKey ? t(item.noteKey, "") : "");
     if (note) card.append(element("p", "donation-provider__note", note));
-    const action = element("a", "btn btn--primary", text(t("support.continueWith", "Continuar con {provider}"), {
-      provider: item.name,
-    }));
+    const action = element("a", "btn btn--primary");
+    action.append(icon("arrow"), element("span", null,
+      text(t("support.continueWith", "Continuar con {provider}"), { provider: item.name })));
     action.href = item.url;
     action.target = "_blank";
     action.rel = "noopener noreferrer";
@@ -205,12 +243,19 @@
       asset: channel.symbol, network: channel.network,
     }));
     if (hasQr) {
-      visual.append(qr, element("p", "donation-crypto-visual__caption", t("support.scan", "Escanea con tu cartera")));
+      const caption = element("p", "donation-crypto-visual__caption");
+      caption.append(icon("qr"), element("span", null, t("support.scan", "Escanea con tu cartera")));
+      visual.append(qr, caption);
       detail.append(visual);
     }
 
     const content = element("div", "donation-crypto-content");
-    content.append(element("h3", null, `${channel.name} · ${channel.symbol}`));
+    const title = element("div", "donation-crypto-title");
+    title.append(
+      element("span", "donation-crypto-title__mark", channel.mark || channel.symbol),
+      element("h3", null, `${channel.name} · ${channel.symbol}`),
+    );
+    content.append(title);
     content.append(element("p", "donation-crypto-network", text(t("support.network", "Red: {network}"), {
       network: channel.network,
     })));
@@ -222,8 +267,9 @@
     const actions = element("div", "donation-actions");
     actions.append(copyButton(address, status));
     if (uri) {
-      const wallet = element("a", "btn btn--secondary", t("support.openWallet", "Abrir cartera"));
+      const wallet = element("a", "btn btn--secondary");
       wallet.href = uri;
+      wallet.append(icon("wallet"), element("span", null, t("support.openWallet", "Abrir cartera")));
       actions.append(wallet);
     }
     content.append(actions);
@@ -235,8 +281,36 @@
       content.append(element("p", "donation-memo__label", label));
       content.append(element("code", "donation-address", memo));
       const memoActions = element("div", "donation-actions");
-      memoActions.append(copyButton(memo, status, true));
+      memoActions.append(copyButton(memo, status, "memo"));
       content.append(memoActions);
+    }
+
+    if (channel.tokenContract) {
+      content.append(element("p", "donation-token-note", text(
+        t("support.tokenQrNote", "El QR contiene la dirección. Selecciona {asset} en tu cartera."),
+        { asset: channel.symbol },
+      )));
+      const token = element("details", "donation-token");
+      const summary = element("summary");
+      summary.append(icon("shield"), element("span", null, t("support.contractTitle", "Contrato del token")));
+      token.append(summary);
+      token.append(element("p", "donation-token__standard", text(
+        t("support.contractLabel", "{standard} · contrato"), { standard: channel.tokenStandard ?? "Token" },
+      )));
+      token.append(element("code", "donation-address", channel.tokenContract));
+      const contractActions = element("div", "donation-actions");
+      contractActions.append(copyButton(channel.tokenContract, status, "contract"));
+      const explorer = paymentUrl(channel.contractUrl);
+      if (explorer) {
+        const link = element("a", "btn btn--secondary");
+        link.href = explorer;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(icon("external"), element("span", null, t("support.viewContract", "Ver en el explorador")));
+        contractActions.append(link);
+      }
+      token.append(contractActions);
+      content.append(token);
     }
 
     content.append(element("p", "donation-warning", text(
@@ -279,6 +353,24 @@
     return panel;
   }
 
+  function renderImpact() {
+    const root = document.querySelector("[data-donation-impact]");
+    root.replaceChildren();
+    const items = Array.isArray(config.impact) ? config.impact : [];
+    items.forEach((item) => {
+      if (!item) return;
+      const title = localized(item.title) || (item.titleKey ? t(item.titleKey, "") : "");
+      const body = localized(item.text) || (item.textKey ? t(item.textKey, "") : "");
+      if (!title && !body) return;
+      const card = element("article", "donation-impact__card");
+      const mark = element("span", "donation-impact__icon");
+      mark.append(icon(item.icon ?? "heart"));
+      card.append(mark, element("h3", null, title), element("p", null, body));
+      root.append(card);
+    });
+    root.hidden = !root.children.length;
+  }
+
   function renderIdentity() {
     document.title = text(t("support.docTitle", "Apoyar {project}"), { project });
     document.querySelector('meta[name="description"]').content = text(
@@ -297,6 +389,13 @@
     if (typeof config.accent === "string" && config.accent.trim() && CSS.supports("color", config.accent.trim())) {
       document.querySelector(".donation-page").style.setProperty("--donation-accent", config.accent.trim());
     }
+    document.querySelector("[data-donation-art]").replaceChildren(icon("heart"));
+    renderImpact();
+    const safetyIcons = ["shield", "check", "globe"];
+    document.querySelectorAll("#donation-safety li").forEach((item, index) => {
+      const value = item.textContent;
+      item.replaceChildren(icon(safetyIcons[index] ?? "check"), element("span", null, value));
+    });
   }
 
   function render() {
@@ -325,6 +424,18 @@
       methods.append(methodButton("online", links.length), methodButton("crypto", crypto.length));
       app.append(methods);
     }
+
+    const steps = element("ol", "donation-steps");
+    [
+      t("support.stepChoose", "Elige cómo ayudar"),
+      t("support.stepDetails", "Selecciona el canal"),
+      t("support.stepConfirm", "Confirma en el sitio o cartera"),
+    ].forEach((label, index) => {
+      const step = element("li");
+      step.append(element("span", "donation-steps__number", String(index + 1)), element("span", null, label));
+      steps.append(step);
+    });
+    app.append(steps);
 
     const panel = element("section", "donation-method-panel");
     panel.id = "donation-method-panel";

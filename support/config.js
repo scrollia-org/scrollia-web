@@ -1,6 +1,6 @@
 /* Reuse the template by editing this file only. Empty channels are not shown.
-   purpose and payment-link notes accept text or an object keyed by language.
-   Verify every address and network in the receiving wallet before publishing. */
+   purpose, impact and payment-link notes accept text or objects by language.
+   Verify every address, network and token contract before publishing. */
 window.DONATIONS_CONFIG = {
   projectName: "Scrollia",
   mark: "S",
@@ -8,10 +8,17 @@ window.DONATIONS_CONFIG = {
   purpose: "",
   accent: "",
 
+  impact: [
+    { icon: "server", titleKey: "support.impactServerTitle", textKey: "support.impactServerText" },
+    { icon: "edit", titleKey: "support.impactEditorialTitle", textKey: "support.impactEditorialText" },
+    { icon: "globe", titleKey: "support.impactTranslationTitle", textKey: "support.impactTranslationText" },
+  ],
+
   paymentLinks: [
     {
       id: "github",
       name: "GitHub Sponsors",
+      icon: "code",
       url: "",
       kind: "both",
       noteKey: "support.githubNote",
@@ -20,6 +27,7 @@ window.DONATIONS_CONFIG = {
     {
       id: "kofi",
       name: "Ko-fi",
+      icon: "coffee",
       url: "",
       kind: "one-time",
       noteKey: "support.kofiNote",
@@ -27,6 +35,7 @@ window.DONATIONS_CONFIG = {
     {
       id: "liberapay",
       name: "Liberapay",
+      icon: "repeat",
       url: "",
       kind: "recurring",
       noteKey: "support.liberapayNote",
@@ -34,6 +43,7 @@ window.DONATIONS_CONFIG = {
     {
       id: "stripe",
       name: "Stripe Payment Link",
+      icon: "card",
       url: "",
       kind: "one-time",
       noteKey: "support.stripeNote",
@@ -41,6 +51,41 @@ window.DONATIONS_CONFIG = {
   ],
 
   crypto: [
+    {
+      id: "usdc-base",
+      name: "USD Coin",
+      symbol: "USDC",
+      mark: "$",
+      network: "Base",
+      address: "",
+      tokenStandard: "ERC-20",
+      tokenContract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      contractUrl: "https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      chainId: 8453,
+    },
+    {
+      id: "usdc-polygon",
+      name: "USD Coin",
+      symbol: "USDC",
+      mark: "$",
+      network: "Polygon PoS",
+      address: "",
+      tokenStandard: "ERC-20",
+      tokenContract: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      contractUrl: "https://polygonscan.com/token/0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      chainId: 137,
+    },
+    {
+      id: "usdt-tron",
+      name: "Tether",
+      symbol: "USDT",
+      mark: "₮",
+      network: "TRON",
+      address: "",
+      tokenStandard: "TRC20",
+      tokenContract: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      contractUrl: "https://tronscan.org/#/token20/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    },
     {
       id: "bitcoin",
       name: "Bitcoin",
