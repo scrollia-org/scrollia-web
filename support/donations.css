@@ -21,6 +21,30 @@
   stroke-linejoin: round;
 }
 
+.donation-brand-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.donation-provider__mark.has-brand,
+.donation-cascade-card__icon.has-brand {
+  padding: 0.35rem;
+  border: 1px solid var(--donation-border);
+  background: #FFFFFF;
+}
+
+.donation-crypto-option__mark.has-brand,
+.donation-crypto-title__mark.has-brand {
+  background: transparent;
+}
+
+.donation-crypto-option__mark .donation-brand-icon,
+.donation-crypto-title__mark .donation-brand-icon {
+  border-radius: var(--radius-full, 9999px);
+}
+
 .donation-page .btn {
   display: inline-flex;
   align-items: center;

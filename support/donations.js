@@ -55,6 +55,38 @@
     return svg;
   }
 
+  const BRAND_ICONS = {
+    usdc: "crypto/usdc",
+    usdt: "crypto/usdt",
+    btc: "crypto/btc",
+    bitcoin: "crypto/btc",
+    eth: "crypto/eth",
+    ethereum: "crypto/eth",
+    xmr: "crypto/xmr",
+    monero: "crypto/xmr",
+    github: "providers/github",
+    kofi: "providers/kofi",
+    liberapay: "providers/liberapay",
+    stripe: "providers/stripe",
+    wikimediafoundation: "providers/wikimediafoundation",
+  };
+
+  function brandIcon(name) {
+    const path = BRAND_ICONS[name];
+    if (!path) return null;
+    const image = element("img", "donation-brand-icon");
+    image.src = `icons/${path}.svg`;
+    image.alt = "";
+    image.width = 32;
+    image.height = 32;
+    image.decoding = "async";
+    return image;
+  }
+
+  function brandOrLineIcon(name) {
+    return brandIcon(name) ?? icon(name);
+  }
+
   function element(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -244,7 +276,9 @@
     const card = element("article", "donation-provider");
     const top = element("div", "donation-provider__top");
     const mark = element("span", "donation-provider__mark");
-    mark.append(icon(item.icon ?? "heart"));
+    const brand = brandIcon(item.icon);
+    mark.append(brand ?? icon(item.icon ?? "heart"));
+    mark.classList.toggle("has-brand", Boolean(brand));
     top.append(mark);
     if (item.recommended) {
       top.append(element("span", "donation-badge donation-badge--recommended",
@@ -323,7 +357,9 @@
       const card = element("article", "donation-cascade-card");
       const heading = element("div", "donation-cascade-card__heading");
       const mark = element("span", "donation-cascade-card__icon");
-      mark.append(icon(item.icon ?? "heart"));
+      const brand = brandIcon(item.icon);
+      mark.append(brand ?? icon(item.icon ?? "heart"));
+      mark.classList.toggle("has-brand", Boolean(brand));
       heading.append(mark, element("h3", null, item.name));
       card.append(heading);
       const description = localized(item.description) || (item.descriptionKey ? t(item.descriptionKey, "") : "");
@@ -438,10 +474,11 @@
 
     const content = element("div", "donation-crypto-content");
     const title = element("div", "donation-crypto-title");
-    title.append(
-      element("span", "donation-crypto-title__mark", channel.mark || channel.symbol),
-      element("h3", null, `${channel.name} · ${channel.symbol}`),
-    );
+    const titleMark = element("span", "donation-crypto-title__mark");
+    const titleBrand = brandIcon(channel.icon);
+    titleMark.append(titleBrand ?? document.createTextNode(channel.mark || channel.symbol));
+    titleMark.classList.toggle("has-brand", Boolean(titleBrand));
+    title.append(titleMark, element("h3", null, `${channel.name} · ${channel.symbol}`));
     content.append(title);
     content.append(element("p", "donation-crypto-network", text(t("support.network", "Red: {network}"), {
       network: channel.network,
@@ -524,8 +561,12 @@
       button.dataset.channel = String(index);
       button.setAttribute("aria-pressed", String(index === selectedCrypto));
       button.classList.toggle("is-selected", index === selectedCrypto);
+      const optionMark = element("span", "donation-crypto-option__mark");
+      const optionBrand = brandIcon(channel.icon);
+      optionMark.append(optionBrand ?? document.createTextNode(channel.mark || channel.symbol));
+      optionMark.classList.toggle("has-brand", Boolean(optionBrand));
       button.append(
-        element("span", "donation-crypto-option__mark", channel.mark || channel.symbol),
+        optionMark,
         element("strong", null, `${channel.name} · ${channel.symbol}`),
         element("span", null, channel.network),
       );
