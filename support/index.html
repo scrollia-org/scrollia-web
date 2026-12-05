@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-i18n-base="../lang" data-i18n-title="support.docTitle" data-i18n-description="support.description">
+<html lang="es" data-i18n-base="../lang">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../tokens.css?v=2">
   <link rel="stylesheet" href="../styles.css?v=17">
+  <link rel="stylesheet" href="donations.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
@@ -76,17 +77,35 @@
     </div>
   </header>
 
-  <main id="contenido" class="section legal">
-    <p class="caption" data-i18n="support.caption">Apoyo</p>
-    <h1 data-i18n="support.heading">Apoyar Scrollia</h1>
-    <p class="legal__meta" data-i18n="support.intro">La app y la web son gratis, sin anuncios y de código abierto. Quien quiera sostener el proyecto puede hacerlo aquí, de forma voluntaria y aparte.</p>
+  <main id="contenido" class="section legal donation-page">
+    <header class="donation-hero">
+      <span class="donation-hero__mark" data-donation-mark aria-hidden="true">S</span>
+      <div>
+        <p class="caption" data-i18n="support.caption">Apoyo</p>
+        <h1 data-donation-title>Apoyar Scrollia</h1>
+        <p class="legal__meta" data-donation-intro>Scrollia es gratis, sin anuncios y de código abierto. Quien quiera sostenerlo puede hacerlo aquí, de forma voluntaria y aparte.</p>
+      </div>
+    </header>
 
-    <section>
+    <section class="donation-purpose">
       <h2 data-i18n="support.whyTitle">¿A qué va el apoyo?</h2>
-      <p data-i18n="support.why">Al servidor, al tiempo editorial (revisar textos, portadas, derechos) y a las traducciones cuando no hay una histórica libre. No hay paywall ni recompensas dentro de la app: el catálogo sigue igual para todo el mundo.</p>
+      <p data-donation-purpose>Al servidor, al tiempo editorial (revisar textos, portadas, derechos) y a las traducciones cuando no hay una histórica libre. No hay paywall ni recompensas dentro de la app: el catálogo sigue igual para todo el mundo.</p>
+    </section>
 
-      <h2 data-i18n="support.howTitle">Cómo ayudar</h2>
-      <p data-i18n="support.how">Todavía no hay un canal de pago fijo (p. ej. GitHub Sponsors). Si quieres ayudar ahora, escríbeme a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a> y te indico la forma más sencilla. Cuando existan enlaces públicos, estarán en esta página.</p>
+    <section class="donation-shell" aria-labelledby="donation-options-title">
+      <h2 id="donation-options-title" data-i18n="support.howTitle">Cómo ayudar</h2>
+      <div id="donation-app"></div>
+      <p id="donation-empty" class="donation-empty"></p>
+      <noscript><p>Si quieres ayudar, escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p></noscript>
+    </section>
+
+    <section id="donation-safety" hidden>
+      <h2 data-i18n="support.safetyTitle">Antes de enviar criptomonedas</h2>
+      <ul class="donation-safety-list">
+        <li data-i18n="support.safetyNetwork">Comprueba el activo, la red y la dirección completa. Las transacciones confirmadas son irreversibles.</li>
+        <li data-i18n="support.safetyKeys">Nunca compartas tu clave privada o frase de recuperación. El proyecto no te la pedirá ni conectará tu cartera desde esta página.</li>
+        <li data-i18n="support.safetyPrivacy">Una dirección estática puede hacer que las donaciones sean públicas y vinculables en la cadena. No des por hecho que son anónimas.</li>
+      </ul>
     </section>
   </main>
 
@@ -97,5 +116,8 @@
 
   <script src="../i18n.js"></script>
   <script src="../app.js"></script>
+  <script src="config.js"></script>
+  <script src="vendor/qrcodegen.js"></script>
+  <script src="donations.js"></script>
 </body>
 </html>

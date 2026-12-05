@@ -58,6 +58,12 @@ the API catalog on each production deploy (`./scripts/deploy-prod.sh` →
 API=https://api.scrollia.org node tools/sitemap.mjs
 ```
 
+## Reusable donation page
+
+`support/` is a static, multilingual donation template. Edit only `support/config.js` to set the project name, monogram, contact, purpose, accent, HTTPS payment links and crypto channels. Empty channels stay hidden. Payment-link notes and the purpose accept either plain text or an object keyed by language.
+
+The page provides hosted-payment presets for GitHub Sponsors, Ko-fi, Liberapay and Stripe, plus local QR codes, full addresses, network warnings, clipboard fallbacks and optional memos. It never connects a wallet, requests a private key or sends an address to a third-party QR service. Verify each receiving address and network in the destination wallet before publishing. The QR generator is the pinned MIT-licensed Nayuki 1.8.0 ES6 build; its license and SHA-256 are in `support/vendor/`.
+
 ## Screenshots
 
 The dependency-free screenshot tool requires Node.js 22 or newer and Firefox:
