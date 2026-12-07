@@ -8,6 +8,7 @@
     "catalog": "书目",
     "app": "应用",
     "mission": "使命",
+    "donate": "捐款",
     "theme": "主题",
     "themeAuto": "自动",
     "themeLight": "浅色",
@@ -89,6 +90,8 @@
   },
   "mission": {
     "text": "我们相信，人类的文学遗产不应被付费墙挡住。Scrollia 没有墙：任何人都能用任何语言阅读它。",
+    "support": "Scrollia 免费、无广告，因为有读者在支持它。",
+    "supportCta": "支持 Scrollia",
     "contact": "有想法或发现错误？ <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>",
     "quote": "“读书破万卷，下笔如有神。”",
     "quoteCite": "—— 杜甫《奉赠韦左丞丈二十二韵》"

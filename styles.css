@@ -1244,6 +1244,18 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 
 .section--mision .section__intro { margin-bottom: var(--space-lg); }
 
+/* The ask sits under the mission it pays for: one sentence and one quiet
+   button, the same weight as "Download the app" in the hero. */
+.mission__support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+
 .mission__contact {
   font-family: var(--font-ui);
   font-size: var(--text-small);

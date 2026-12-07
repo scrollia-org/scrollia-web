@@ -8,6 +8,7 @@
     "catalog": "Catálogo",
     "app": "App",
     "mission": "Missão",
+    "donate": "Doar",
     "theme": "Tema",
     "themeAuto": "Automático",
     "themeLight": "Claro",
@@ -91,6 +92,8 @@
   },
   "mission": {
     "text": "Acreditamos que o patrimônio literário da humanidade não deve ficar atrás de um muro de pagamento. Na Scrollia não há muros: qualquer pessoa pode lê-lo, em qualquer idioma.",
+    "support": "O Scrollia é gratuito e sem anúncios porque os seus leitores o sustentam.",
+    "supportCta": "Apoiar o Scrollia",
     "contact": "Ideias ou erros? <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>",
     "quote": "“O livro é um mudo que fala, um surdo que responde, um cego que guia, um morto que vive.”",
     "quoteCite": "— Padre António Vieira, Sermão de Nossa Senhora da Penha de França"

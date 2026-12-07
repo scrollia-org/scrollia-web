@@ -8,6 +8,7 @@
     "catalog": "Catalog",
     "app": "App",
     "mission": "Mission",
+    "donate": "Donate",
     "theme": "Theme",
     "themeAuto": "Automatic",
     "themeLight": "Light",
@@ -90,6 +91,8 @@
   },
   "mission": {
     "text": "We believe humanity's literary heritage should not be behind a paywall. At Scrollia there are no walls: anyone can read it, in any language.",
+    "support": "Scrollia is free and ad-free because its readers keep it going.",
+    "supportCta": "Support Scrollia",
     "contact": "Ideas or typos? <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>",
     "quote": "“A good book is the precious life-blood of a master spirit, embalmed and treasured up on purpose to a life beyond life.”",
     "quoteCite": "— John Milton, Areopagitica"

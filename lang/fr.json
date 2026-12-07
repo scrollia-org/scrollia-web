@@ -8,6 +8,7 @@
     "catalog": "Catalogue",
     "app": "Application",
     "mission": "Mission",
+    "donate": "Faire un don",
     "theme": "Thème",
     "themeAuto": "Automatique",
     "themeLight": "Clair",
@@ -91,6 +92,8 @@
   },
   "mission": {
     "text": "Nous croyons que le patrimoine littéraire de l'humanité ne doit pas se trouver derrière un mur payant. Chez Scrollia, il n'y a pas de murs : chacun peut le lire, dans n'importe quelle langue.",
+    "support": "Scrollia est gratuit et sans publicité parce que ses lecteurs le font vivre.",
+    "supportCta": "Soutenir Scrollia",
     "contact": "Une idée, une coquille ? <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>",
     "quote": "« La lecture de tous les bons livres est comme une conversation avec les plus honnêtes gens des siècles passés. »",
     "quoteCite": "— René Descartes, Discours de la méthode"

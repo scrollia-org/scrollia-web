@@ -8,6 +8,7 @@
     "catalog": "Catálogo",
     "app": "App",
     "mission": "Misión",
+    "donate": "Donar",
     "theme": "Tema",
     "themeAuto": "Automático",
     "themeLight": "Claro",
@@ -90,6 +91,8 @@
   },
   "mission": {
     "text": "Creemos que el patrimonio literario de la humanidad no debe estar tras un muro de pago. En Scrollia no hay muros: cualquier persona puede leerlo, en cualquier idioma.",
+    "support": "Scrollia es gratis y sin anuncios porque lo sostienen sus lectores.",
+    "supportCta": "Apoyar a Scrollia",
     "contact": "¿Ideas o erratas? <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>",
     "quote": "«El que lee mucho y anda mucho, ve mucho y sabe mucho.»",
     "quoteCite": "— Miguel de Cervantes, Don Quijote"
