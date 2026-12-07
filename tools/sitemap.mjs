@@ -5,7 +5,7 @@
 //
 //   API=http://127.0.0.1:8000 node tools/sitemap.mjs
 //
-// Writes apps/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy,
+// Writes repos/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy,
 // and one URL per work id from GET /books (paginated).
 
 import { writeFileSync } from "node:fs";
