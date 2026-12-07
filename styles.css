@@ -1244,16 +1244,52 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 
 .section--mision .section__intro { margin-bottom: var(--space-lg); }
 
-/* The ask sits under the mission it pays for: one sentence and one quiet
-   button, the same weight as "Download the app" in the hero. */
+/* Ex libris under the mission: the Corot from /support/ beside one headline,
+   live figures and the only other primary button on the page. No box. */
 .mission__support {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0 var(--space-xl);
+  text-align: start;
+}
+
+.mission__art {
+  flex: none;
+  width: 7.5rem;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.mission__ask {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.mission__ask .caption { margin: 0; }
+
+.mission__support .mission__title {
+  margin: 0;
+  font-size: var(--text-h3);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.mission__facts {
+  margin: 0 0 var(--space-xs);
   font-family: var(--font-ui);
-  color: var(--ink);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .mission__support { flex-direction: column; text-align: center; gap: var(--space-md); }
+  .mission__ask { align-items: center; }
+  .mission__ask .btn { align-self: stretch; justify-content: center; }
+  .mission__support .mission__title { max-width: none; }
 }
 
 .mission__contact {

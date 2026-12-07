@@ -73,7 +73,7 @@
   <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -237,9 +237,15 @@
         <cite data-i18n="mission.quoteCite">— Miguel de Cervantes, Don Quijote</cite>
       </blockquote>
       <p class="section__intro" data-i18n="mission.text">Creemos que el patrimonio literario de la humanidad no debe estar tras un muro de pago. En Scrollia no hay muros: cualquier persona puede leerlo, en cualquier idioma.</p>
+      <!-- Ex libris: the same Corot as /support/, so the click lands somewhere familiar -->
       <div class="mission__support">
-        <p data-i18n="mission.support">Scrollia es gratis y sin anuncios porque lo sostienen sus lectores.</p>
-        <a class="btn btn--secondary" href="support/" data-i18n="mission.supportCta">Apoyar a Scrollia</a>
+        <img class="mission__art" src="support/art/corot-woman-reading.jpg" alt="" width="720" height="1056" loading="lazy" decoding="async">
+        <div class="mission__ask">
+          <p class="caption" data-i18n="mission.support">Lo sostienen sus lectores</p>
+          <h2 class="mission__title" data-i18n="support.headline">Ayuda a que los clásicos sigan libres</h2>
+          <p class="mission__facts" data-support-facts hidden></p>
+          <a class="btn btn--primary" href="support/" data-i18n="support.donate">Donar</a>
+        </div>
       </div>
       <p class="mission__contact" data-i18n="mission.contact">¿Ideas o erratas? <a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
     </section>

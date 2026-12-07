@@ -16,6 +16,19 @@ const countLine = document.querySelector(".catalog__count");
 
 let site = null;
 
+/* Mission ex libris: "{works} works · {languages} languages · no ads", live from /site;
+   the line stays hidden until the API answers, never a hand-written count. */
+function renderSupportFacts(languageCount) {
+  const line = document.querySelector("[data-support-facts]");
+  const template = t("support.facts", null);
+  if (!line || !template) return;
+  const number = new Intl.NumberFormat(uiLang());
+  line.textContent = template
+    .replace("{works}", number.format(site.works))
+    .replace("{languages}", number.format(languageCount));
+  line.hidden = false;
+}
+
 /* Alternate languages by popularity so the selection reflects catalog variety
    even when one language dominates the most-read list. */
 function interleave(works, languages) {
@@ -49,6 +62,7 @@ function renderCount() {
     .replace("{works}", plural("catalog.works", site.works))
     .replace("{languages}", languages);
   countLine.hidden = false;
+  renderSupportFacts(codes.length);
 }
 
 function showLoading() {
