@@ -3,20 +3,17 @@
    Verify every address, network and token contract before publishing. */
 window.DONATIONS_CONFIG = {
   projectName: "Scrollia",
-  mark: "S",
   contactEmail: "contact@scrollia.org",
   purpose: "",
   accent: "",
 
-  impact: [
-    { icon: "server", titleKey: "support.impactServerTitle", textKey: "support.impactServerText" },
-    { icon: "edit", titleKey: "support.impactEditorialTitle", textKey: "support.impactEditorialText" },
-    { icon: "globe", titleKey: "support.impactTranslationTitle", textKey: "support.impactTranslationText" },
-  ],
 
-  /* Preview configuration. Production balance and donation intents must come
-     from the payment ledger; current is not a live data source. */
+  /* Off until the ledger and donation intents exist (docs/BACKLOG.md,
+     «Donaciones reales»): a static address cannot tell which part a donor
+     meant for the fund. Production balance must come from the payment ledger;
+     current is not a live data source. */
   cascade: {
+    enabled: false,
     currency: "USD",
     threshold: 100,
     current: 0,
@@ -101,6 +98,10 @@ window.DONATIONS_CONFIG = {
     },
   ],
 
+  /* Scrollia's own wallet, created 2026-12-07; every address checked with a
+     second tool (infra/donations/public-addresses.json, docs/BACKLOG.md).
+     USDC on Base/Polygon and ETH share one EVM address; Monero uses
+     subaddress 1 «Scrollia web». */
   crypto: [
     {
       id: "usdc-base",
@@ -109,7 +110,7 @@ window.DONATIONS_CONFIG = {
       icon: "usdc",
       mark: "$",
       network: "Base",
-      address: "",
+      address: "0x80671F0056Bd35Af460DA0F1e92Cd84A02352439",
       tokenStandard: "ERC-20",
       tokenContract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       contractUrl: "https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -122,7 +123,7 @@ window.DONATIONS_CONFIG = {
       icon: "usdc",
       mark: "$",
       network: "Polygon PoS",
-      address: "",
+      address: "0x80671F0056Bd35Af460DA0F1e92Cd84A02352439",
       tokenStandard: "ERC-20",
       tokenContract: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
       contractUrl: "https://polygonscan.com/token/0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
@@ -135,7 +136,7 @@ window.DONATIONS_CONFIG = {
       icon: "usdt",
       mark: "₮",
       network: "TRON",
-      address: "",
+      address: "TKgmav3N8gWpKvbEwhvJFSrjyKjsRdXAFk",
       tokenStandard: "TRC20",
       tokenContract: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
       contractUrl: "https://tronscan.org/#/token20/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
@@ -147,7 +148,7 @@ window.DONATIONS_CONFIG = {
       icon: "btc",
       mark: "₿",
       network: "Bitcoin",
-      address: "",
+      address: "bc1qrdse3662q9ytkc3kll55a583my803yjg58wtn0",
       uriScheme: "bitcoin",
     },
     {
@@ -157,7 +158,7 @@ window.DONATIONS_CONFIG = {
       icon: "eth",
       mark: "Ξ",
       network: "Ethereum Mainnet",
-      address: "",
+      address: "0x80671F0056Bd35Af460DA0F1e92Cd84A02352439",
       uriScheme: "ethereum",
       chainId: 1,
     },
@@ -168,7 +169,7 @@ window.DONATIONS_CONFIG = {
       icon: "xmr",
       mark: "XMR",
       network: "Monero",
-      address: "",
+      address: "8C7WbaeNzHg8kxfCvYuY7U8e7SS6tnxQt3dYMx86wCB3HgwYcn66itxRvnNsbJz7UyhUQT14Bg8SyG3MbajuoXCc9pRDmWV",
       uriScheme: "monero",
     },
   ],

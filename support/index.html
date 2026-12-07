@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apoyar Scrollia</title>
+  <meta name="scrollia-api" content="https://api.scrollia.org">
   <meta name="description" content="Cómo sostener Scrollia: gratis, sin anuncios, open source.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
@@ -77,38 +78,50 @@
     </div>
   </header>
 
-  <main id="contenido" class="section legal donation-page">
-    <header class="donation-hero">
-      <span class="donation-hero__mark" data-donation-mark aria-hidden="true">S</span>
-      <div>
+  <main id="contenido" class="donation-page">
+    <!-- 1. Hero: same two-column composition as the landing page -->
+    <section class="section donation-hero">
+      <div class="donation-hero__text">
         <p class="caption" data-i18n="support.caption">Apoyo</p>
-        <p class="donation-hero__badge" data-i18n="support.heroBadge">Código abierto · lectura libre · sin anuncios</p>
-        <h1 data-donation-title>Apoyar Scrollia</h1>
-        <p class="legal__meta" data-donation-intro>Scrollia es gratis, sin anuncios y de código abierto. Quien quiera sostenerlo puede hacerlo aquí, de forma voluntaria y aparte.</p>
+        <h1 data-donation-title>Ayuda a que los clásicos sigan libres</h1>
+        <p class="donation-hero__lead" data-donation-intro>Scrollia es gratis, sin anuncios y de código abierto. Lo sostienen sus lectores.</p>
+        <p class="donation-hero__lead" data-donation-purpose hidden></p>
+        <div class="donation-hero__actions">
+          <a class="btn btn--primary" href="#donar" data-i18n="support.donate">Donar</a>
+          <a class="donation-hero__link" href="#cuentas" data-donation-ledger-link hidden data-i18n="support.seeAccounts">Ver las cuentas →</a>
+        </div>
+        <p class="donation-facts" data-donation-facts hidden></p>
       </div>
-      <div class="donation-hero__art" data-donation-art aria-hidden="true"></div>
-    </header>
-    <div class="donation-impact" data-donation-impact></div>
-
-    <section class="donation-purpose">
-      <h2 data-i18n="support.whyTitle">¿A qué va el apoyo?</h2>
-      <p data-donation-purpose>Al servidor, al tiempo editorial (revisar textos, portadas, derechos) y a las traducciones cuando no hay una histórica libre. No hay paywall ni recompensas dentro de la app: el catálogo sigue igual para todo el mundo.</p>
+      <figure class="donation-hero__art">
+        <img src="art/corot-woman-reading.jpg" width="720" height="1056" alt="" decoding="async">
+        <figcaption data-i18n="support.artCaption"><cite>Mujer leyendo</cite> · Camille Corot, 1869–1870</figcaption>
+      </figure>
     </section>
 
-    <section class="donation-shell" aria-labelledby="donation-options-title">
-      <h2 id="donation-options-title" data-i18n="support.howTitle">Cómo ayudar</h2>
-      <div id="donation-app"></div>
-      <p id="donation-empty" class="donation-empty"></p>
-      <noscript><p>Si quieres ayudar, escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p></noscript>
-    </section>
+    <!-- 2. What a donation does (hidden until real costs are configured) -->
+    <section class="section donation-impact" data-donation-impact aria-labelledby="donation-impact-title" hidden></section>
 
-    <section id="donation-safety" hidden>
-      <h2 data-i18n="support.safetyTitle">Antes de enviar criptomonedas</h2>
-      <ul class="donation-safety-list">
-        <li data-i18n="support.safetyNetwork">Comprueba el activo, la red y la dirección completa. Las transacciones confirmadas son irreversibles.</li>
-        <li data-i18n="support.safetyKeys">Nunca compartas tu clave privada o frase de recuperación. El proyecto no te la pedirá ni conectará tu cartera desde esta página.</li>
-        <li data-i18n="support.safetyPrivacy">Una dirección estática puede hacer que las donaciones sean públicas y vinculables en la cadena. No des por hecho que son anónimas.</li>
-      </ul>
+    <!-- 3. The only card on the page, on the landing page's green band -->
+    <div class="band donation-band" id="donar">
+      <section class="section donation-shell" aria-labelledby="donation-options-title">
+        <div class="donation-card">
+          <h2 id="donation-options-title" data-i18n="support.howTitle">Cómo ayudar</h2>
+          <div id="donation-app"></div>
+          <p id="donation-empty" class="donation-empty"></p>
+          <noscript><p>Si quieres ayudar, escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p></noscript>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Dedications right after the ask: social proof next to the decision -->
+    <section class="section donation-wall" data-donation-wall aria-labelledby="donation-wall-title" hidden></section>
+
+    <!-- 5. Open books -->
+    <section class="section donation-ledger" id="cuentas" data-donation-ledger aria-labelledby="donation-ledger-title" hidden></section>
+
+    <section class="section donation-closing">
+      <p class="donation-contact" data-i18n="support.contactLine">¿Otra forma de ayudar, o una pregunta? Escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p>
     </section>
   </main>
 

@@ -4,7 +4,6 @@
     ? config.projectName.trim() : "Scrollia";
   const app = document.querySelector("#donation-app");
   const empty = document.querySelector("#donation-empty");
-  const safety = document.querySelector("#donation-safety");
   let method = null;
   let selectedCrypto = 0;
   let cascadeOptIn = false;
@@ -155,10 +154,16 @@
   }
 
   function cascadeMoney(value) {
-    const currency = /^[A-Z]{3}$/.test(config.cascade?.currency) ? config.cascade.currency : "USD";
+    return money(value, config.cascade?.currency);
+  }
+
+  function money(value, code, whole = false) {
+    const currency = /^[A-Z]{3}$/.test(code) ? code : "USD";
     const lang = window.scrolliaI18n?.lang() ?? "en";
     try {
-      return new Intl.NumberFormat(lang, { style: "currency", currency }).format(value);
+      return new Intl.NumberFormat(lang, {
+        style: "currency", currency, maximumFractionDigits: whole ? 0 : 2, useGrouping: "always",
+      }).format(value);
     } catch (_) {
       return `${currency} ${Number(value).toFixed(2)}`;
     }
@@ -240,7 +245,7 @@
     return button;
   }
 
-  function methodButton(value, available) {
+  function methodButton(value) {
     const selected = method === value;
     const button = element("button", "donation-method");
     button.type = "button";
@@ -249,17 +254,7 @@
     button.setAttribute("aria-controls", "donation-method-panel");
     button.classList.toggle("is-selected", selected);
     const online = value === "online";
-    const mark = element("span", "donation-method__mark");
-    mark.append(icon(online ? "card" : "coins"));
-    button.append(
-      mark,
-      element("strong", null, t(online ? "support.online" : "support.crypto", online ? "Pago online" : "Cripto")),
-      element("span", "donation-method__detail", text(
-        t(online ? "support.onlineDetail" : "support.cryptoDetail",
-          online ? "Tarjeta o servicio de pago" : "{count} opciones disponibles"),
-        { count: available },
-      )),
-    );
+    button.textContent = t(online ? "support.online" : "support.crypto", online ? "Pago online" : "Cripto");
     button.addEventListener("click", () => {
       method = value;
       render();
@@ -268,40 +263,61 @@
     return button;
   }
 
-  function providerCard(item) {
-    const card = element("article", "donation-provider");
-    const top = element("div", "donation-provider__top");
-    const mark = element("span", "donation-provider__mark");
-    const brand = brandIcon(item.icon);
-    mark.append(brand ?? icon(item.icon ?? "heart"));
-    mark.classList.toggle("has-brand", Boolean(brand));
-    top.append(mark);
-    if (item.recommended) {
-      top.append(element("span", "donation-badge donation-badge--recommended",
-        t("support.recommended", "Recomendado")));
-    }
-    card.append(top);
-    card.append(element("h3", null, item.name));
-    const kindKey = { "one-time": "support.kindOneTime", recurring: "support.kindRecurring", both: "support.kindBoth" }[item.kind];
-    if (kindKey) card.append(element("p", "donation-provider__kind", t(kindKey, "")));
-    const note = localized(item.note) || (item.noteKey ? t(item.noteKey, "") : "");
-    if (note) card.append(element("p", "donation-provider__note", note));
-    const action = element("a", "btn btn--primary");
-    action.append(icon("arrow"), element("span", null,
-      text(t("support.continueWith", "Continuar con {provider}"), { provider: item.name })));
-    action.href = item.url;
-    action.target = "_blank";
-    action.rel = "noopener noreferrer";
-    card.append(action);
-    card.append(element("p", "donation-provider__external", t("support.external", "Sitio externo · pestaña nueva ↗")));
-    return card;
+  function externalLink(item, className, label) {
+    const link = element("a", className);
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(element("span", null, label), icon("external"));
+    return link;
   }
 
+  function providerNote(item) {
+    const note = localized(item.note) || (item.noteKey ? t(item.noteKey, "") : "");
+    const kindKey = { "one-time": "support.kindOneTime", recurring: "support.kindRecurring", both: "support.kindBoth" }[item.kind];
+    return note || (kindKey ? t(kindKey, "") : "");
+  }
+
+  /* One highlighted channel (the recommended one, else the first); the others are
+     a line of links, and fees live in a disclosure instead of leading the page. */
   function onlinePanel(items) {
-    const panel = element("div");
-    const grid = element("div", "donation-provider-grid");
-    items.forEach((item) => grid.append(providerCard(item)));
-    panel.append(cascadeOption(), grid);
+    const panel = element("div", "donation-online");
+    const featured = items.find((item) => item.recommended) ?? items[0];
+    const others = items.filter((item) => item !== featured);
+
+    const lead = element("div", "donation-featured");
+    const mark = element("span", "donation-featured__mark");
+    const brand = brandIcon(featured.icon);
+    mark.append(brand ?? icon(featured.icon ?? "heart"));
+    const name = element("p", "donation-featured__name", featured.name);
+    if (featured.recommended) name.append(element("span", "donation-badge", t("support.recommended", "Recomendado")));
+    const intro = element("div");
+    intro.append(name);
+    const note = providerNote(featured);
+    if (note) intro.append(element("p", "donation-featured__note", note));
+    lead.append(mark, intro);
+    panel.append(lead);
+    panel.append(externalLink(featured, "btn btn--primary donation-featured__action",
+      text(t("support.donateWith", "Donar con {provider}"), { provider: featured.name })));
+
+    if (others.length) {
+      const also = element("p", "donation-also");
+      also.append(element("span", null, t("support.alsoLabel", "También:")));
+      others.forEach((item, index) => {
+        if (index) also.append(element("span", "donation-also__sep", "·"));
+        also.append(externalLink(item, "donation-also__link", item.name));
+      });
+      panel.append(also);
+    }
+
+    const compare = element("details", "donation-disclosure");
+    compare.append(element("summary", null, t("support.whichOne", "¿Cuál me conviene?")));
+    const list = element("dl", "donation-compare");
+    items.forEach((item) => {
+      list.append(element("dt", null, item.name), element("dd", null, providerNote(item)));
+    });
+    compare.append(list, element("p", "donation-external", t("support.external", "Sitio externo · pestaña nueva ↗")));
+    panel.append(compare);
     return panel;
   }
 
@@ -316,33 +332,31 @@
     }
 
     const section = element("section", "donation-cascade-option");
-    const toggleLabel = element("label", "donation-cascade-option__toggle");
-    toggleLabel.htmlFor = "donation-cascade-toggle";
-    const mark = element("span", "donation-cascade-option__icon");
-    mark.append(icon("cascade"));
-    const toggleText = element("span", "donation-cascade-option__text");
-    toggleText.append(
-      element("strong", null, t("support.cascadeOptIn", "Aportar al fondo en cascada")),
-      element("span", null, t("support.cascadeOptional", "Opcional · parte de esta misma donación")),
-    );
-    const toggle = element("input", "donation-cascade-option__switch");
+    const check = element("label", "donation-check");
+    const toggle = element("input");
     toggle.id = "donation-cascade-toggle";
     toggle.type = "checkbox";
-    toggle.role = "switch";
     toggle.checked = cascadeOptIn;
-    toggleLabel.append(mark, toggleText, toggle);
-    section.append(toggleLabel);
+    const sentence = element("span");
+    const shareLabel = () => text(t("support.cascadeCheck", "Destinar el {share} % de esta donación al fondo en cascada"),
+      { share: cascadeShare });
+    sentence.textContent = shareLabel();
+    check.append(toggle, sentence);
+    section.append(check);
 
+    const about = element("details", "donation-disclosure");
+    about.append(element("summary", null, t("support.cascadeWhat", "¿Qué es el fondo en cascada?")));
+    about.append(element("p", "donation-cascade-option__note", t("support.cascadeHeld",
+      "Scrollia recibe la donación y reserva temporalmente esta parte. No sale directamente de tu cartera hacia las fuentes.")));
     const details = element("div", "donation-cascade-option__details");
-    details.hidden = !cascadeOptIn;
     const top = element("div", "donation-cascade-option__top");
     const shareBox = element("div", "donation-cascade-share-box");
-    const shareLabel = element("label", "donation-cascade-option__share-label");
-    shareLabel.htmlFor = "donation-cascade-share";
-    shareLabel.append(element("span", null, t("support.cascadePart", "Parte destinada al fondo")));
+    const shareText = element("label", "donation-cascade-option__share-label");
+    shareText.htmlFor = "donation-cascade-share";
+    shareText.append(element("span", null, t("support.cascadePart", "Parte destinada al fondo")));
     const output = element("output", "donation-cascade-option__share", `${cascadeShare} %`);
     output.htmlFor = "donation-cascade-share";
-    shareLabel.append(output);
+    shareText.append(output);
     const slider = element("input", "donation-cascade-option__slider");
     slider.id = "donation-cascade-share";
     slider.type = "range";
@@ -351,7 +365,7 @@
     slider.step = "1";
     slider.value = String(cascadeShare);
     slider.setAttribute("aria-label", t("support.cascadePart", "Parte destinada al fondo"));
-    shareBox.append(shareLabel, slider);
+    shareBox.append(shareText, slider);
 
     const current = Math.max(0, Number(config.cascade?.current) || 0);
     const progress = element("div", "donation-cascade-fund");
@@ -368,122 +382,41 @@
     top.append(shareBox, progress);
     details.append(top);
 
-    const distributionHeading = element("div", "donation-cascade-distribution__heading");
-    const headingText = element("div");
-    headingText.append(
+    const distribution = element("div", "donation-cascade-distribution");
+    distribution.append(
       element("h4", null, t("support.cascadeDistribution", "Reparto previsto cuando se liquide el fondo")),
-      element("p", null, t("support.cascadeEditHint", "Ajusta los porcentajes; el reparto debe sumar 100 %.")),
+      element("p", "donation-cascade-distribution__basis", t("support.cascadeBasis",
+        "Calculado según cuánto material de cada fuente usa Scrollia.")),
     );
-    const tools = element("div", "donation-cascade-distribution__tools");
-    const equal = element("button", "btn btn--secondary");
-    equal.type = "button";
-    equal.append(icon("repeat"), element("span", null, t("support.cascadeEqual", "Igualar")));
-    const normalize = element("button", "btn btn--secondary");
-    normalize.type = "button";
-    normalize.append(icon("check"), element("span", null, t("support.cascadeNormalize", "Ajustar a 100 %")));
-    tools.append(equal, normalize);
-    distributionHeading.append(headingText, tools);
-    details.append(distributionHeading);
-
-    const workspace = element("div", "donation-cascade-distribution__workspace");
-    const chart = element("div", "donation-cascade-chart");
-    chart.setAttribute("role", "img");
-    const chartTotal = element("strong", null, "100 %");
-    chart.append(chartTotal);
-    const distribution = element("div", "donation-cascade-option__distribution");
-    const controls = recipients.map((item, index) => {
-      const recipient = element("div", "donation-cascade-recipient");
-      const heading = element("div", "donation-cascade-recipient__heading");
-      const recipientMark = element("span", "donation-cascade-recipient__icon");
-      const brand = brandIcon(item.icon);
-      recipientMark.append(brand ?? icon(item.icon ?? "heart"));
-      recipientMark.classList.toggle("has-brand", Boolean(brand));
-      heading.append(recipientMark, element("span", null, item.name));
-      const number = element("input", "donation-cascade-recipient__number");
-      number.type = "number";
-      number.min = "0";
-      number.max = "100";
-      number.step = "1";
-      number.value = String(cascadeShares[index]);
-      number.setAttribute("aria-label", `${item.name} — ${t("support.cascadePart", "Porcentaje")}`);
-      const percent = element("span", null, "%");
-      const numberBox = element("label", "donation-cascade-recipient__number-box");
-      numberBox.append(number, percent);
-      heading.append(numberBox);
-      const range = element("input", "donation-cascade-recipient__slider");
-      range.type = "range";
-      range.min = "0";
-      range.max = "100";
-      range.step = "1";
-      range.value = String(cascadeShares[index]);
-      range.setAttribute("aria-label", `${item.name} — ${t("support.cascadePart", "Porcentaje")}`);
-      recipient.append(heading, range);
-      distribution.append(recipient);
-      const change = (value) => {
-        cascadeShares[index] = Math.max(0, Math.min(100, Number(value) || 0));
-        updateDistribution();
-      };
-      number.addEventListener("input", () => change(number.value));
-      range.addEventListener("input", () => change(range.value));
-      return { number, range };
+    const list = element("ul", "donation-cascade-distribution__list");
+    recipients.forEach((item, index) => {
+      const row = element("li", "donation-cascade-recipient");
+      const bar = element("span", "donation-cascade-recipient__bar");
+      bar.setAttribute("aria-hidden", "true");
+      const fill = element("span");
+      fill.style.width = `${cascadeShares[index]}%`;
+      bar.append(fill);
+      row.append(
+        element("span", "donation-cascade-recipient__name", item.name),
+        element("strong", "donation-cascade-recipient__share", `${cascadeShares[index]} %`),
+        bar,
+      );
+      list.append(row);
     });
-    workspace.append(chart, distribution);
-    details.append(workspace);
+    distribution.append(list);
+    details.append(distribution);
 
-    const totalStatus = element("p", "donation-cascade-distribution__status");
-    totalStatus.setAttribute("role", "status");
-    totalStatus.setAttribute("aria-live", "polite");
-    details.append(totalStatus);
-    details.append(element("p", "donation-cascade-option__note", t("support.cascadeHeld",
-      "Scrollia recibe la donación y reserva temporalmente esta parte. No sale directamente de tu cartera hacia las fuentes.")));
     details.append(element("p", "donation-cascade-option__note", t("support.cascadeNoExtra",
       "No es un cargo adicional ni cambia el total de tu donación. Los envíos y sus comprobantes se publicarán.")));
-    section.append(details);
+    about.append(details);
+    section.append(about);
 
-    function updateDistribution() {
-      const sum = cascadeShares.reduce((acc, value) => acc + value, 0);
-      const palette = [
-        "var(--donation-action)", "var(--donation-accent)", "var(--parchment, #EAD9B8)",
-        "color-mix(in srgb, var(--donation-action) 55%, var(--donation-accent))",
-        "color-mix(in srgb, var(--donation-action) 35%, var(--parchment, #EAD9B8))",
-      ];
-      let cursor = 0;
-      const segments = cascadeShares.map((value, index) => {
-        const start = cursor;
-        cursor += sum > 0 ? value * 100 / sum : 100 / cascadeShares.length;
-        return `${palette[index % palette.length]} ${start}% ${cursor}%`;
-      });
-      chart.style.background = `conic-gradient(${segments.join(",")})`;
-      chart.setAttribute("aria-label", recipients.map((item, index) => `${item.name} ${cascadeShares[index]}%`).join(", "));
-      chartTotal.textContent = `${sum} %`;
-      chart.classList.toggle("is-error", sum !== 100);
-      totalStatus.classList.toggle("is-error", sum !== 100);
-      totalStatus.textContent = sum === 100
-        ? text(t("support.cascadeDistributionTotal", "Reparto del fondo: {total} %"), { total: sum })
-        : text(t("support.cascadeInvalid", "El reparto suma {total} %. Ajusta los porcentajes hasta 100 %."), { total: sum });
-      controls.forEach((control, index) => {
-        control.number.value = String(cascadeShares[index]);
-        control.range.value = String(cascadeShares[index]);
-      });
-    }
-
-    toggle.addEventListener("change", () => {
-      cascadeOptIn = toggle.checked;
-      details.hidden = !cascadeOptIn;
-    });
+    toggle.addEventListener("change", () => { cascadeOptIn = toggle.checked; });
     slider.addEventListener("input", () => {
       cascadeShare = Number(slider.value);
       output.textContent = `${cascadeShare} %`;
+      sentence.textContent = shareLabel();
     });
-    equal.addEventListener("click", () => {
-      cascadeShares = normalizedPercents(recipients.map(() => 1));
-      updateDistribution();
-    });
-    normalize.addEventListener("click", () => {
-      cascadeShares = normalizedPercents(cascadeShares);
-      updateDistribution();
-    });
-    updateDistribution();
     return section;
   }
 
@@ -498,21 +431,14 @@
     }));
     if (hasQr) {
       const caption = element("p", "donation-crypto-visual__caption");
-      caption.append(icon("qr"), element("span", null, t("support.scan", "Escanea con tu cartera")));
+      caption.textContent = t("support.scan", "Escanea con tu cartera");
       visual.append(qr, caption);
       detail.append(visual);
     }
 
     const content = element("div", "donation-crypto-content");
-    const title = element("div", "donation-crypto-title");
-    const titleMark = element("span", "donation-crypto-title__mark");
-    const titleBrand = brandIcon(channel.icon);
-    titleMark.append(titleBrand ?? document.createTextNode(channel.mark || channel.symbol));
-    titleMark.classList.toggle("has-brand", Boolean(titleBrand));
-    title.append(titleMark, element("h3", null, `${channel.name} · ${channel.symbol}`));
-    content.append(title);
-    content.append(element("p", "donation-crypto-network", text(t("support.network", "Red: {network}"), {
-      network: channel.network,
+    content.append(element("p", "donation-crypto-label", text(t("support.addressFor", "Dirección {asset} · red {network}"), {
+      asset: channel.symbol, network: channel.network,
     })));
     content.append(element("code", "donation-address", address));
 
@@ -545,9 +471,9 @@
         t("support.tokenQrNote", "El QR contiene la dirección. Selecciona {asset} en tu cartera."),
         { asset: channel.symbol },
       )));
-      const token = element("details", "donation-token");
+      const token = element("details", "donation-disclosure donation-token");
       const summary = element("summary");
-      summary.append(icon("shield"), element("span", null, t("support.contractTitle", "Contrato del token")));
+      summary.textContent = t("support.contractTitle", "Contrato del token");
       token.append(summary);
       token.append(element("p", "donation-token__standard", text(
         t("support.contractLabel", "{standard} · contrato"), { standard: channel.tokenStandard ?? "Token" },
@@ -580,54 +506,275 @@
     return detail;
   }
 
+  /* One button per asset (USDC appears once even on two networks); the network
+     is a second, smaller choice shown only when the asset has more than one. */
   function cryptoPanel(items) {
     const panel = element("div");
-    panel.append(element("p", "donation-choose-crypto", t("support.chooseCrypto", "Elige el activo y la red:")));
+    const current = items[selectedCrypto];
+    const assets = [...new Set(items.map((channel) => channel.symbol))];
+    const choose = (index, selector) => {
+      selectedCrypto = index;
+      render();
+      app.querySelector(selector)?.focus();
+    };
+
     const options = element("div", "donation-crypto-options");
     options.setAttribute("role", "group");
-    options.setAttribute("aria-label", t("support.chooseCrypto", "Elige el activo y la red:"));
-    items.forEach((channel, index) => {
+    options.setAttribute("aria-label", t("support.chooseCrypto", "Elige la moneda"));
+    assets.forEach((symbol) => {
+      const first = items.findIndex((channel) => channel.symbol === symbol);
+      const channel = items[first];
+      const selected = current.symbol === symbol;
       const button = element("button", "donation-crypto-option");
       button.type = "button";
-      button.dataset.channel = String(index);
-      button.setAttribute("aria-pressed", String(index === selectedCrypto));
-      button.classList.toggle("is-selected", index === selectedCrypto);
-      const optionMark = element("span", "donation-crypto-option__mark");
-      const optionBrand = brandIcon(channel.icon);
-      optionMark.append(optionBrand ?? document.createTextNode(channel.mark || channel.symbol));
-      optionMark.classList.toggle("has-brand", Boolean(optionBrand));
-      button.append(
-        optionMark,
-        element("strong", null, `${channel.name} · ${channel.symbol}`),
-        element("span", null, channel.network),
-      );
+      button.dataset.asset = symbol;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("is-selected", selected);
+      const mark = element("span", "donation-crypto-option__mark");
+      const brand = brandIcon(channel.icon);
+      mark.append(brand ?? document.createTextNode(channel.mark || symbol));
+      button.append(mark, element("strong", null, symbol));
+      button.title = channel.name;
       button.addEventListener("click", () => {
-        selectedCrypto = index;
-        render();
-        app.querySelector(`[data-channel="${index}"]`)?.focus();
+        if (!selected) choose(first, `[data-asset="${symbol}"]`);
       });
       options.append(button);
     });
-    panel.append(options, cryptoDetail(items[selectedCrypto]), cascadeOption());
+    panel.append(options);
+
+    const networks = items.map((channel, index) => ({ channel, index })).filter(({ channel }) => channel.symbol === current.symbol);
+    if (networks.length > 1) {
+      const row = element("div", "donation-networks");
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", t("support.chooseNetwork", "Red"));
+      row.append(element("span", null, t("support.chooseNetwork", "Red")));
+      networks.forEach(({ channel, index }) => {
+        const button = element("button", "donation-network", channel.network);
+        button.type = "button";
+        button.dataset.channel = String(index);
+        button.setAttribute("aria-pressed", String(index === selectedCrypto));
+        button.classList.toggle("is-selected", index === selectedCrypto);
+        button.addEventListener("click", () => choose(index, `[data-channel="${index}"]`));
+        row.append(button);
+      });
+      panel.append(row);
+    }
+    panel.append(cryptoDetail(current));
     return panel;
   }
 
+  /* «What your support does»: concrete costs in big numbers. Only real figures
+     belong here (config.impactExamples); the section hides without them. */
   function renderImpact() {
     const root = document.querySelector("[data-donation-impact]");
     root.replaceChildren();
-    const items = Array.isArray(config.impact) ? config.impact : [];
-    items.forEach((item) => {
-      if (!item) return;
-      const title = localized(item.title) || (item.titleKey ? t(item.titleKey, "") : "");
-      const body = localized(item.text) || (item.textKey ? t(item.textKey, "") : "");
-      if (!title && !body) return;
-      const card = element("article", "donation-impact__card");
-      const mark = element("span", "donation-impact__icon");
-      mark.append(icon(item.icon ?? "heart"));
-      card.append(mark, element("h3", null, title), element("p", null, body));
-      root.append(card);
+    const items = (Array.isArray(config.impactExamples) ? config.impactExamples : [])
+      .filter((item) => item && (localized(item.text) || item.textKey));
+    root.hidden = !items.length;
+    if (root.hidden) return;
+    root.append(element("h2", null, t("support.impactTitle", "Qué hace tu apoyo")));
+    root.lastChild.id = "donation-impact-title";
+    const list = element("ul", "donation-impact__list");
+    items.slice(0, 3).forEach((item) => {
+      const entry = element("li");
+      const figure = typeof item.amount === "number" ? money(item.amount, item.currency, true) : localized(item.figure);
+      entry.append(element("strong", null, figure), element("span", null, localized(item.text) || t(item.textKey, "")));
+      list.append(entry);
     });
-    root.hidden = !root.children.length;
+    root.append(list);
+  }
+
+  /* Real catalog figures from GET /site, the same source as the landing page. */
+  let site = null;
+  function renderFacts() {
+    const root = document.querySelector("[data-donation-facts]");
+    if (!site) { root.hidden = true; return; }
+    const lang = window.scrolliaI18n?.lang() ?? "en";
+    const number = (n) => new Intl.NumberFormat(lang).format(n);
+    root.textContent = text(t("support.facts", "{works} obras · {languages} idiomas · sin anuncios"), {
+      works: number(site.works), languages: number(Object.keys(site.languages ?? {}).length),
+    });
+    root.hidden = false;
+  }
+
+  async function loadSite() {
+    const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+    const base = local ? "http://127.0.0.1:8000" : document.querySelector('meta[name="scrollia-api"]')?.content;
+    if (!base) return;
+    try {
+      const res = await fetch(`${base}/site?limit=1`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Number.isFinite(data.works) && data.languages) site = data;
+      renderFacts();
+    } catch (_) {}
+  }
+
+  /* Public accounts. The data must come from the ledger (GET /donations/fund,
+     docs/BACKLOG.md); config.ledger only feeds the design preview. Aggregates
+     and receipts only: nothing here identifies a donor. */
+  function formatDate(value, options) {
+    const date = new Date(`${value}${value.length === 7 ? "-01" : ""}T12:00:00Z`);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat(window.scrolliaI18n?.lang() ?? "en", { timeZone: "UTC", ...options }).format(date);
+  }
+
+  function renderLedger() {
+    const root = document.querySelector("[data-donation-ledger]");
+    const ledger = config.ledger;
+    root.replaceChildren();
+    root.hidden = !ledger || !ledger.totals;
+    document.querySelector("[data-donation-ledger-link]").hidden = root.hidden;
+    if (root.hidden) return;
+    const cur = ledger.currency;
+
+    root.append(element("h2", null, t("support.ledgerTitle", "Cuentas claras")));
+    root.lastChild.id = "donation-ledger-title";
+    root.append(element("p", "donation-section-intro", t("support.ledgerIntro",
+      "Todo lo que entra y sale, con sus comprobantes. Nunca se publica quién dona ni cuánto da cada persona.")));
+
+    const stats = element("dl", "donation-stats");
+    [
+      ["support.ledgerReceived", "Recibido", ledger.totals.received],
+      ["support.ledgerSpent", "Gastado en Scrollia", ledger.totals.spent],
+      ["support.ledgerSources", "Enviado a las fuentes", ledger.totals.toSources],
+    ].forEach(([key, fallback, value]) => {
+      if (typeof value !== "number") return;
+      const item = element("div");
+      item.append(element("dt", null, t(key, fallback)), element("dd", null, money(value, cur, true)));
+      stats.append(item);
+    });
+    root.append(stats);
+    if (ledger.since) {
+      root.append(element("p", "donation-ledger__since", text(t("support.ledgerSince", "Desde {date}, después de comisiones."), {
+        date: formatDate(ledger.since, { month: "long", year: "numeric" }),
+      })));
+    }
+
+    const months = Array.isArray(ledger.months) ? ledger.months.slice(-12) : [];
+    if (months.length) {
+      const heading = element("div", "donation-ledger__heading");
+      const legend = element("p", "donation-legend");
+      const legendIn = element("span", "donation-legend__in", t("support.ledgerIn", "Entradas"));
+      const legendOut = element("span", "donation-legend__out", t("support.ledgerOut", "Salidas"));
+      legend.append(legendIn, legendOut);
+      heading.append(element("h3", null, t("support.ledgerMonths", "Mes a mes")), legend);
+      root.append(heading);
+      const max = Math.max(1, ...months.flatMap((m) => [m.in || 0, m.out || 0]));
+      const scale = element("p", "donation-months__max", money(max, cur, true));
+      scale.setAttribute("aria-hidden", "true");
+      root.append(scale);
+      const chart = element("ol", "donation-months");
+      months.forEach((m) => {
+        const label = formatDate(m.month, { month: "short" });
+        const col = element("li");
+        col.setAttribute("aria-label", `${formatDate(m.month, { month: "long", year: "numeric" })}: `
+          + `${t("support.ledgerIn", "Entradas")} ${money(m.in || 0, cur, true)}, `
+          + `${t("support.ledgerOut", "Salidas")} ${money(m.out || 0, cur, true)}`);
+        const bars = element("span", "donation-months__bars");
+        bars.setAttribute("aria-hidden", "true");
+        [["in", m.in], ["out", m.out]].forEach(([kind, value]) => {
+          const bar = element("span", `donation-months__bar donation-months__bar--${kind}`);
+          bar.style.height = `${Math.max(2, (value || 0) * 100 / max)}%`;
+          bar.title = money(value || 0, cur, true);
+          bars.append(bar);
+        });
+        const name = element("span", "donation-months__label", label);
+        name.setAttribute("aria-hidden", "true");
+        col.append(bars, name);
+        chart.append(col);
+      });
+      root.append(chart);
+    }
+
+    const moves = Array.isArray(ledger.movements) ? ledger.movements : [];
+    if (moves.length) {
+      const disclosure = element("details", "donation-disclosure donation-moves-box");
+      disclosure.append(element("summary", null, text(t("support.ledgerShowMoves", "Ver los movimientos ({count})"),
+        { count: moves.length })));
+      const list = element("ul", "donation-moves");
+      moves.forEach((move) => {
+        const row = element("li");
+        row.append(element("time", "donation-moves__date", formatDate(move.date, { day: "numeric", month: "short" })));
+        row.lastChild.dateTime = move.date;
+        const what = element("span", "donation-moves__what");
+        what.append(element("span", null, localized(move.label)));
+        const tag = { server: "support.ledgerTagServer", payout: "support.ledgerTagPayout", editorial: "support.ledgerTagEditorial",
+          fees: "support.ledgerTagFees" }[move.kind];
+        if (tag) what.append(element("span", "donation-moves__tag", t(tag, "")));
+        row.append(what, element("span", "donation-moves__amount", `−${money(move.amount, cur)}`));
+        const receipt = paymentUrl(move.receipt);
+        if (receipt) {
+          const link = element("a", "donation-moves__receipt");
+          link.href = receipt;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.append(element("span", null, t("support.ledgerReceipt", "Comprobante")), icon("external"));
+          row.append(link);
+        } else {
+          row.append(element("span"));
+        }
+        list.append(row);
+      });
+      disclosure.append(list);
+      root.append(disclosure);
+    }
+
+    const foot = element("p", "donation-ledger__foot");
+    if (ledger.updated) {
+      foot.append(document.createTextNode(text(t("support.ledgerUpdated", "Actualizado el {date}."), {
+        date: formatDate(ledger.updated, { day: "numeric", month: "long", year: "numeric" }),
+      })));
+    }
+    const csv = paymentUrl(ledger.csv);
+    if (csv) {
+      const link = element("a", null, t("support.ledgerCsv", "Descargar el libro completo (CSV)"));
+      link.href = csv;
+      foot.append(document.createTextNode(" "), link);
+    }
+    if (foot.childNodes.length) root.append(foot);
+  }
+
+  /* Recognition wall (docs/BACKLOG.md, «Muro y motivación»): opt-in after the
+     payment settles, name or pseudonym and an optional dedication. No amounts,
+     no ranking: newest first. Data from GET /donations/contributors. */
+  function renderWall() {
+    const root = document.querySelector("[data-donation-wall]");
+    const wall = config.wall;
+    const entries = Array.isArray(wall?.entries) ? wall.entries.filter((e) => e && typeof e.name === "string") : [];
+    root.replaceChildren();
+    root.hidden = !entries.length;
+    if (root.hidden) return;
+
+    root.append(element("p", "caption", t("support.wallTitle", "Quienes sostienen Scrollia")));
+    root.lastChild.id = "donation-wall-title";
+
+    const dedications = entries.filter((e) => localized(e.message));
+    if (dedications.length) {
+      const grid = element("div", "donation-dedications");
+      dedications.slice(0, 2).forEach((entry) => {
+        const quote = element("figure", "donation-dedication");
+        quote.append(element("blockquote", null, localized(entry.message)), element("figcaption", null, entry.name));
+        grid.append(quote);
+      });
+      root.append(grid);
+    }
+
+    const names = element("p", "donation-names");
+    entries.forEach((entry, index) => {
+      if (index) names.append(element("span", "donation-names__sep", " · "));
+      names.append(element("span", null, entry.name));
+    });
+    root.append(names);
+    root.append(element("p", "donation-section-intro", t("support.wallIntro",
+      "Personas que donaron y quisieron aparecer, de la más reciente a la más antigua. Sin importes ni rankings.")));
+    if (Number(wall.anonymous) > 0) {
+      root.append(element("p", "donation-wall__anonymous", text(
+        t("support.wallAnonymous", "Y {count} personas más que prefirieron no aparecer."), { count: wall.anonymous },
+      )));
+    }
+    root.append(element("p", "donation-wall__how", t("support.wallHow",
+      "Después de donar puedes elegir aparecer aquí, con tu nombre o un seudónimo y, si quieres, una dedicatoria. Puedes cambiarlo o retirarte cuando quieras.")));
   }
 
   function renderIdentity() {
@@ -636,29 +783,26 @@
       t("support.description", "Cómo apoyar {project}: gratis, sin anuncios, open source."), { project },
     );
     document.querySelector("[data-donation-title]").textContent = text(
-      t("support.heading", "Apoyar {project}"), { project },
+      t("support.headline", "Ayuda a que los clásicos sigan libres"), { project },
     );
     document.querySelector("[data-donation-intro]").textContent = text(
-      t("support.intro", "{project} es gratis, sin anuncios y de código abierto. Quien quiera sostenerlo puede hacerlo aquí, de forma voluntaria y aparte."),
+      t("support.intro", "{project} es gratis, sin anuncios y de código abierto. Lo sostienen sus lectores."),
       { project },
     );
-    document.querySelector("[data-donation-purpose]").textContent = localized(config.purpose) || t("support.why", "");
-    document.querySelector("[data-donation-mark]").textContent = typeof config.mark === "string" && config.mark.trim()
-      ? config.mark.trim() : project.slice(0, 1).toUpperCase();
+    const purpose = document.querySelector("[data-donation-purpose]");
+    purpose.textContent = localized(config.purpose);
+    purpose.hidden = !purpose.textContent;
     if (typeof config.accent === "string" && config.accent.trim() && CSS.supports("color", config.accent.trim())) {
       document.querySelector(".donation-page").style.setProperty("--donation-accent", config.accent.trim());
     }
-    document.querySelector("[data-donation-art]").replaceChildren(icon("heart"));
     renderImpact();
-    const safetyIcons = ["shield", "check", "globe"];
-    document.querySelectorAll("#donation-safety li").forEach((item, index) => {
-      const value = item.textContent;
-      item.replaceChildren(icon(safetyIcons[index] ?? "check"), element("span", null, value));
-    });
+    renderFacts();
   }
 
   function render() {
     renderIdentity();
+    renderLedger();
+    renderWall();
     const links = paymentLinks();
     const crypto = channels();
     app.replaceChildren();
@@ -668,7 +812,6 @@
     });
     app.hidden = links.length + crypto.length === 0;
     empty.hidden = !app.hidden;
-    safety.hidden = crypto.length === 0;
     if (app.hidden) return;
 
     if (method === "online" && !links.length) method = null;
@@ -680,29 +823,18 @@
       const methods = element("div", "donation-methods");
       methods.setAttribute("role", "group");
       methods.setAttribute("aria-label", t("support.howTitle", "Cómo ayudar"));
-      methods.append(methodButton("online", links.length), methodButton("crypto", crypto.length));
+      methods.append(methodButton("online"), methodButton("crypto"));
       app.append(methods);
     }
-
-    const steps = element("ol", "donation-steps");
-    [
-      t("support.stepChoose", "Elige cómo ayudar"),
-      t("support.stepDetails", "Selecciona el canal"),
-      t("support.stepConfirm", "Confirma en el sitio o cartera"),
-    ].forEach((label, index) => {
-      const step = element("li");
-      step.append(element("span", "donation-steps__number", String(index + 1)), element("span", null, label));
-      steps.append(step);
-    });
-    app.append(steps);
 
     const panel = element("section", "donation-method-panel");
     panel.id = "donation-method-panel";
     panel.setAttribute("aria-label", t(method === "online" ? "support.online" : "support.crypto", ""));
     panel.append(method === "online" ? onlinePanel(links) : cryptoPanel(crypto));
-    app.append(panel);
+    app.append(panel, cascadeOption());
   }
 
   document.addEventListener("scrollia:lang", render);
   render();
+  loadSite();
 })();
