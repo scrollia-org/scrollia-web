@@ -211,7 +211,7 @@
     }
   }
 
-  async function copyText(value, status) {
+  async function copyText(value, status, button) {
     try {
       if (!navigator.clipboard) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(value);
@@ -233,6 +233,19 @@
       }
     }
     status.textContent = t("support.copied", "Copiado. Comprueba el valor antes de enviar.");
+    if (button) showCopied(button);
+  }
+
+  /* The button itself confirms the copy for two seconds: soft tint and a
+     check that draws itself; the label stays. A grey line under it was easy to miss. */
+  function showCopied(button) {
+    clearTimeout(Number(button.dataset.timer));
+    button.classList.add("is-copied");
+    button.querySelector("svg").replaceWith(icon("check"));
+    button.dataset.timer = String(setTimeout(() => {
+      button.classList.remove("is-copied");
+      button.querySelector("svg").replaceWith(icon("copy"));
+    }, 2000));
   }
 
   function copyButton(value, status, kind = "address") {
@@ -241,7 +254,7 @@
     const button = element("button", "btn btn--secondary");
     button.type = "button";
     button.append(icon("copy"), element("span", null, t(key, fallback)));
-    button.addEventListener("click", () => copyText(value, status));
+    button.addEventListener("click", () => copyText(value, status, button));
     return button;
   }
 
@@ -446,13 +459,9 @@
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     const actions = element("div", "donation-actions");
+    // No "Open wallet" link: on desktop it usually does nothing, and copying or
+    // scanning is the path every wallet supports (docs/DESIGN.md §26.9).
     actions.append(copyButton(address, status));
-    if (uri) {
-      const wallet = element("a", "btn btn--secondary");
-      wallet.href = uri;
-      wallet.append(icon("wallet"), element("span", null, t("support.openWallet", "Abrir cartera")));
-      actions.append(wallet);
-    }
     content.append(actions);
 
     if (typeof channel.memo === "string" && channel.memo.trim()) {
@@ -597,9 +606,13 @@
     root.hidden = false;
   }
 
-  async function loadSite() {
+  function apiBase() {
     const local = ["localhost", "127.0.0.1"].includes(location.hostname);
-    const base = local ? "http://127.0.0.1:8000" : document.querySelector('meta[name="scrollia-api"]')?.content;
+    return local ? "http://127.0.0.1:8000" : document.querySelector('meta[name="scrollia-api"]')?.content;
+  }
+
+  async function loadSite() {
+    const base = apiBase();
     if (!base) return;
     try {
       const res = await fetch(`${base}/site?limit=1`);
@@ -610,18 +623,35 @@
     } catch (_) {}
   }
 
-  /* Public accounts. The data must come from the ledger (GET /donations/fund,
-     docs/BACKLOG.md); config.ledger only feeds the design preview. Aggregates
-     and receipts only: nothing here identifies a donor. */
+  /* Public accounts from the donation watcher (GET /donations/fund): balance per
+     wallet and monthly USD received, never single donations. config.ledger only
+     feeds the design preview and wins when present. Hidden until something has
+     arrived, and whenever the API is unreachable. */
+  let fund = null;
+
+  async function loadFund() {
+    const base = apiBase();
+    if (!base) return;
+    try {
+      const res = await fetch(`${base}/donations/fund`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.assets) || !data.totals) return;
+      const arrived = data.assets.some((a) => Number(a.received) > 0 || a.pending_count > 0);
+      fund = arrived ? data : null;
+      renderLedger();
+    } catch (_) {}
+  }
+
   function formatDate(value, options) {
-    const date = new Date(`${value}${value.length === 7 ? "-01" : ""}T12:00:00Z`);
+    const date = new Date(value.includes("T") ? value : `${value}${value.length === 7 ? "-01" : ""}T12:00:00Z`);
     if (Number.isNaN(date.getTime())) return value;
     return new Intl.DateTimeFormat(window.scrolliaI18n?.lang() ?? "en", { timeZone: "UTC", ...options }).format(date);
   }
 
   function renderLedger() {
     const root = document.querySelector("[data-donation-ledger]");
-    const ledger = config.ledger;
+    const ledger = config.ledger ?? fund;
     root.replaceChildren();
     root.hidden = !ledger || !ledger.totals;
     document.querySelector("[data-donation-ledger-link]").hidden = root.hidden;
@@ -641,7 +671,8 @@
     ].forEach(([key, fallback, value]) => {
       if (typeof value !== "number") return;
       const item = element("div");
-      item.append(element("dt", null, t(key, fallback)), element("dd", null, money(value, cur, true)));
+      // Cents while amounts are small: $1.50 must not read as $2.
+      item.append(element("dt", null, t(key, fallback)), element("dd", null, money(value, cur, value >= 100)));
       stats.append(item);
     });
     root.append(stats);
@@ -651,13 +682,16 @@
       })));
     }
 
+    renderWallets(root, ledger);
+
     const months = Array.isArray(ledger.months) ? ledger.months.slice(-12) : [];
     if (months.length) {
       const heading = element("div", "donation-ledger__heading");
       const legend = element("p", "donation-legend");
       const legendIn = element("span", "donation-legend__in", t("support.ledgerIn", "Entradas"));
       const legendOut = element("span", "donation-legend__out", t("support.ledgerOut", "Salidas"));
-      legend.append(legendIn, legendOut);
+      legend.append(legendIn);
+      if (months.some((m) => typeof m.out === "number")) legend.append(legendOut);
       heading.append(element("h3", null, t("support.ledgerMonths", "Mes a mes")), legend);
       root.append(heading);
       const max = Math.max(1, ...months.flatMap((m) => [m.in || 0, m.out || 0]));
@@ -673,7 +707,8 @@
           + `${t("support.ledgerOut", "Salidas")} ${money(m.out || 0, cur, true)}`);
         const bars = element("span", "donation-months__bars");
         bars.setAttribute("aria-hidden", "true");
-        [["in", m.in], ["out", m.out]].forEach(([kind, value]) => {
+        [["in", m.in], ["out", m.out]].filter(([kind, value]) => kind === "in" || typeof value === "number")
+          .forEach(([kind, value]) => {
           const bar = element("span", `donation-months__bar donation-months__bar--${kind}`);
           bar.style.height = `${Math.max(2, (value || 0) * 100 / max)}%`;
           bar.title = money(value || 0, cur, true);
@@ -722,8 +757,9 @@
 
     const foot = element("p", "donation-ledger__foot");
     if (ledger.updated) {
+      const withTime = ledger.updated.includes("T") ? { hour: "2-digit", minute: "2-digit", timeZone: undefined } : {};
       foot.append(document.createTextNode(text(t("support.ledgerUpdated", "Actualizado el {date}."), {
-        date: formatDate(ledger.updated, { day: "numeric", month: "long", year: "numeric" }),
+        date: formatDate(ledger.updated, { day: "numeric", month: "long", year: "numeric", ...withTime }),
       })));
     }
     const csv = paymentUrl(ledger.csv);
@@ -733,6 +769,58 @@
       foot.append(document.createTextNode(" "), link);
     }
     if (foot.childNodes.length) root.append(foot);
+  }
+
+  /* What each wallet holds now, with a link to check it on a public explorer.
+     Pending transfers are announced only as a count: the chain shows them anyway,
+     and the donor who just sent one sees it arrive. */
+  function renderWallets(root, ledger) {
+    const wallets = Array.isArray(ledger.assets) ? ledger.assets : [];
+    const shown = wallets.filter((w) => Number(w.balance) > 0 || Number(w.received) > 0 || w.pending_count > 0);
+    if (!shown.length) return;
+    root.append(element("h3", "donation-wallets__title", t("support.ledgerWallets", "En la cartera")));
+    const lang = window.scrolliaI18n?.lang() ?? "en";
+    const list = element("ul", "donation-wallets");
+    shown.forEach((w) => {
+      const row = element("li");
+      const digits = w.symbol === "BTC" ? 8 : w.symbol === "ETH" ? 6 : 2;
+      const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
+        .format(Number(w.incoming_only ? w.received : w.balance));
+      const held = element("span", "donation-wallets__amount", `${amount} ${w.symbol}`);
+      if (Number(w.pending) > 0) {
+        const incoming = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
+          .format(Number(w.pending));
+        held.append(element("span", "donation-wallets__incoming", text(t("support.ledgerIncoming",
+          "+{amount} confirmándose"), { amount: incoming })));
+      }
+      // A Monero view key sees income only: say it is a total, not what the wallet holds.
+      const network = w.incoming_only ? `${w.network} · ${t("support.ledgerTotalReceived", "total recibido")}` : w.network;
+      row.append(held, element("span", "donation-wallets__network", network));
+      const explorer = paymentUrl(w.explorer);
+      if (explorer) {
+        const link = element("a", "donation-wallets__check");
+        link.href = explorer;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(element("span", null, t("support.ledgerCheck", "Comprobar")), icon("external"));
+        row.append(link);
+      } else {
+        row.append(element("span"));
+      }
+      list.append(row);
+    });
+    root.append(list);
+    const pending = wallets.reduce((n, w) => n + (w.pending_count || 0), 0);
+    if (pending) {
+      root.append(element("p", "donation-wallets__pending", text(t(pending === 1 ? "support.ledgerPendingOne"
+        : "support.ledgerPendingMany", pending === 1 ? "1 donación se está confirmando en la red."
+        : "{count} donaciones se están confirmando en la red."), { count: pending })));
+    }
+    const tracked = new Set(wallets.map((w) => w.id));
+    if ((config.crypto ?? []).some((c) => c.id === "monero" && c.address && !tracked.has(c.id))) {
+      root.append(element("p", "donation-wallets__note", t("support.ledgerUntracked",
+        "Monero todavía no se cuenta aquí: sus entradas solo se ven con la clave de vista, que publicaremos.")));
+    }
   }
 
   /* Recognition wall (docs/BACKLOG.md, «Muro y motivación»): opt-in after the
@@ -837,4 +925,5 @@
   document.addEventListener("scrollia:lang", render);
   render();
   loadSite();
+  loadFund();
 })();
