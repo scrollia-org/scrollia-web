@@ -149,7 +149,6 @@ window.DONATIONS_CONFIG = {
       mark: "₿",
       network: "Bitcoin",
       address: "bc1qrdse3662q9ytkc3kll55a583my803yjg58wtn0",
-      uriScheme: "bitcoin",
     },
     {
       id: "ethereum",
@@ -159,7 +158,6 @@ window.DONATIONS_CONFIG = {
       mark: "Ξ",
       network: "Ethereum Mainnet",
       address: "0x80671F0056Bd35Af460DA0F1e92Cd84A02352439",
-      uriScheme: "ethereum",
       chainId: 1,
     },
     {
@@ -170,7 +168,6 @@ window.DONATIONS_CONFIG = {
       mark: "XMR",
       network: "Monero",
       address: "8C7WbaeNzHg8kxfCvYuY7U8e7SS6tnxQt3dYMx86wCB3HgwYcn66itxRvnNsbJz7UyhUQT14Bg8SyG3MbajuoXCc9pRDmWV",
-      uriScheme: "monero",
     },
   ],
 };

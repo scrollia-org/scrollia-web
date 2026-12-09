@@ -169,18 +169,6 @@
     }
   }
 
-  function paymentUri(channel) {
-    const scheme = channel.uriScheme;
-    if (!["bitcoin", "ethereum", "monero", "litecoin", "solana"].includes(scheme)) return null;
-    const address = channel.address.trim();
-    if (scheme === "bitcoin") return `bitcoin:${address}?label=${encodeURIComponent(project)}`;
-    if (scheme === "ethereum") {
-      const chain = Number.isInteger(channel.chainId) && channel.chainId > 0 ? `@${channel.chainId}` : "";
-      return `ethereum:${address}${chain}`;
-    }
-    return `${scheme}:${address}`;
-  }
-
   function renderQr(container, payload, label) {
     if (!window.qrcodegen) return false;
     try {
@@ -435,11 +423,11 @@
 
   function cryptoDetail(channel) {
     const address = channel.address.trim();
-    const uri = paymentUri(channel);
     const detail = element("article", "donation-crypto-detail");
     const visual = element("div", "donation-crypto-visual");
     const qr = element("div", "donation-qr");
-    const hasQr = renderQr(qr, uri ?? address, text(t("support.qrLabel", "Código QR para donar {asset} por {network}"), {
+    // Plain address, no "bitcoin:"/"ethereum:" URI: exchange scanners reject the prefix.
+    const hasQr = renderQr(qr, address, text(t("support.qrLabel", "Código QR para donar {asset} por {network}"), {
       asset: channel.symbol, network: channel.network,
     }));
     if (hasQr) {
