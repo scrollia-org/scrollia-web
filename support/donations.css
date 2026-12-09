@@ -545,7 +545,41 @@
   border-bottom: 1px solid var(--donation-border);
 }
 
-.donation-months li { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+.donation-months li { position: relative; display: grid; grid-template-rows: 1fr auto; min-width: 0; border-radius: var(--radius-sm, 4px); }
+.donation-months li:hover, .donation-months li:focus-visible { background: color-mix(in srgb, var(--donation-border) 45%, transparent); }
+.donation-months li:focus-visible { outline: 2px solid var(--donation-action); outline-offset: 2px; }
+
+/* Exact month values on hover/focus: small amounts are invisible as bar heights. */
+.donation-months__tip {
+  position: absolute;
+  bottom: calc(100% + var(--space-xs, 0.25rem));
+  left: 50%;
+  z-index: 2;
+  display: none;
+  min-width: 9rem;
+  padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+  font-family: var(--donation-ui);
+  font-size: var(--text-caption, 0.75rem);
+  line-height: 1.5;
+  color: var(--donation-text);
+  white-space: nowrap;
+  background: var(--donation-surface);
+  border: 1px solid var(--donation-border);
+  border-radius: var(--radius-sm, 4px);
+  box-shadow: var(--shadow-card);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.donation-months li:first-child .donation-months__tip { left: 0; transform: none; }
+.donation-months li:last-child .donation-months__tip { right: 0; left: auto; transform: none; }
+.donation-months li:hover .donation-months__tip, .donation-months li:focus .donation-months__tip { display: grid; }
+.donation-months__tip strong { display: block; font-weight: 600; }
+.donation-months__tip strong::first-letter { text-transform: uppercase; }
+.donation-months__tip-line { display: flex; justify-content: space-between; gap: var(--space-md, 1rem); font-variant-numeric: tabular-nums; }
+.donation-months__tip-line::before { content: ""; align-self: center; width: 0.5rem; height: 0.5rem; border-radius: 2px; }
+.donation-months__tip-line > span:first-child { margin-right: auto; }
+.donation-months__tip-line--in::before { background: var(--donation-action); }
+.donation-months__tip-line--out::before { background: var(--donation-accent); }
 .donation-months__bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
 .donation-months__bar { width: min(1.25rem, 45%); border-radius: 2px 2px 0 0; }
 
@@ -574,9 +608,15 @@
 .donation-moves__tag { font-size: var(--text-caption, 0.75rem); color: var(--donation-muted); }
 .donation-moves__tag::before { content: "· "; }
 .donation-moves__amount { font-variant-numeric: tabular-nums; text-align: end; }
-.donation-moves__method { flex-basis: 100%; font-size: var(--text-caption, 0.75rem); line-height: 1.5; color: var(--donation-muted); }
+/* Estimate methods: once under the list, not on every monthly row. */
+.donation-moves__methods { margin-top: var(--space-md, 1rem); }
+.donation-moves__methods-title { margin: 0 0 var(--space-xs, 0.25rem); font-weight: 600; }
+.donation-moves__method { margin: 0 0 var(--space-xs, 0.25rem); font-size: var(--text-caption, 0.75rem); line-height: 1.5; color: var(--donation-muted); }
+.donation-moves__method strong { color: var(--donation-text); font-weight: 600; }
+.donation-moves__method .donation-moves__links { display: inline-flex; flex-direction: row; gap: var(--space-sm, 0.5rem); vertical-align: middle; }
+.donation-moves__method .donation-moves__receipt { min-height: 32px; }
 .donation-moves__links { display: flex; flex-direction: column; align-items: flex-end; }
-.donation-moves__receipt { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; }
+.donation-moves__receipt { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; white-space: nowrap; }
 .donation-moves__receipt .donation-icon { width: 0.875rem; height: 0.875rem; }
 .donation-ledger__foot { margin-top: var(--space-lg, 2rem); }
 

@@ -710,20 +710,31 @@
         const label = formatDate(m.month, { month: "short" });
         const col = element("li");
         col.setAttribute("aria-label", `${formatDate(m.month, { month: "long", year: "numeric" })}: `
-          + `${t("support.ledgerIn", "Entradas")} ${money(m.in || 0, cur, true)}, `
-          + `${t("support.ledgerOut", "Salidas")} ${money(m.out || 0, cur, true)}`);
+          + `${t("support.ledgerIn", "Entradas")} ${money(m.in || 0, cur)}, `
+          + `${t("support.ledgerOut", "Salidas")} ${money(m.out || 0, cur)}`);
         const bars = element("span", "donation-months__bars");
         bars.setAttribute("aria-hidden", "true");
         [["in", m.in], ["out", m.out]].filter(([kind, value]) => kind === "in" || typeof value === "number")
           .forEach(([kind, value]) => {
           const bar = element("span", `donation-months__bar donation-months__bar--${kind}`);
           bar.style.height = `${Math.max(2, (value || 0) * 100 / max)}%`;
-          bar.title = money(value || 0, cur, true);
           bars.append(bar);
         });
         const name = element("span", "donation-months__label", label);
         name.setAttribute("aria-hidden", "true");
-        col.append(bars, name);
+        // Exact values on hover or keyboard focus; the aria-label already reads them.
+        col.tabIndex = 0;
+        const tip = element("span", "donation-months__tip");
+        tip.setAttribute("aria-hidden", "true");
+        tip.append(element("strong", null, formatDate(m.month, { month: "long", year: "numeric" })));
+        [["in", "support.ledgerIn", "Entradas", m.in], ["out", "support.ledgerOut", "Salidas", m.out]]
+          .filter(([kind, , , value]) => kind === "in" || typeof value === "number")
+          .forEach(([kind, key, fallback, value]) => {
+            const line = element("span", `donation-months__tip-line donation-months__tip-line--${kind}`);
+            line.append(element("span", null, t(key, fallback)), element("span", null, money(value || 0, cur)));
+            tip.append(line);
+          });
+        col.append(tip, bars, name);
         chart.append(col);
       });
       root.append(chart);
@@ -740,57 +751,77 @@
         ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
       const lang = window.scrolliaI18n?.lang() ?? "en";
       const number = (value, digits = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(value);
+      const month = (value) => formatDate(value.slice(0, 7), { month: "short",
+        ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
+      const estimateLabels = {
+        hosting: ["support.ledgerCostHosting", "Hosting"],
+        energy: ["support.ledgerCostEnergy", "Electricidad del servidor"],
+        internet: ["support.ledgerCostInternet", "Parte de la conexión a internet"],
+      };
+      const tags = { server: "support.ledgerTagServer", payout: "support.ledgerTagPayout", editorial: "support.ledgerTagEditorial",
+        fees: "support.ledgerTagFees", domain: "support.ledgerTagDomain", platform: "support.ledgerTagPlatform" };
+      const addLinks = (cell, links) => links.forEach(([url, label]) => {
+        const href = paymentUrl(url);
+        if (!href) return;
+        const link = element("a", "donation-moves__receipt");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(element("span", null, label), icon("external"));
+        cell.append(link);
+      });
       moves.forEach((move) => {
         const row = element("li");
-        // An estimate covers a period ("18 may – 9 dic"); an invoice has one date.
-        const month = (value) => formatDate(value.slice(0, 7), { month: "short",
-          ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
-        const when = element("time", "donation-moves__date", move.until ? `${month(move.date)}–${month(move.until)}` : day(move.date));
-        when.dateTime = move.date;
+        // An estimate is one row per month («diciembre»); an invoice has its day.
+        const estimate = estimateLabels[move.estimate];
+        const when = element("time", "donation-moves__date", estimate ? month(move.date) : day(move.date));
+        when.dateTime = estimate ? move.date.slice(0, 7) : move.date;
         row.append(when);
         const what = element("span", "donation-moves__what");
-        const estimate = { energy: "support.ledgerCostEnergy", internet: "support.ledgerCostInternet" }[move.estimate];
-        what.append(element("span", null, estimate
-          ? t(estimate, move.estimate === "energy" ? "Electricidad del servidor en casa" : "Parte de la conexión a internet")
-          : localized(move.label)));
-        const tag = { server: "support.ledgerTagServer", payout: "support.ledgerTagPayout", editorial: "support.ledgerTagEditorial",
-          fees: "support.ledgerTagFees", domain: "support.ledgerTagDomain", platform: "support.ledgerTagPlatform" }[move.kind];
-        if (tag) what.append(element("span", "donation-moves__tag", t(tag, "")));
-        if (estimate) {
-          what.append(element("span", "donation-moves__tag", t("support.ledgerTagEstimate", "estimación")));
-          const p = move.params || {};
-          // The arithmetic in full, so anyone can redo it from public averages.
-          const method = move.estimate === "energy"
-            ? text(t("support.ledgerMethodEnergy",
-              "{watts} W × {hours} h al mes × {price} $/kWh (precio medio residencial en EE. UU.) = {monthly} al mes"),
-              { watts: number(p.watts), hours: number(p.hours_per_month), price: number(p.usd_per_kwh, 3),
-                monthly: money(move.monthly, cur) })
-            : text(t("support.ledgerMethodInternet",
-              "Tráfico del servidor {server} GB ÷ {household} GB de un hogar medio en EE. UU. × plan medio de {plan} = {monthly} al mes"),
-              { server: number(p.server_gb_per_month, 1), household: number(p.household_gb_per_month, 1),
-                plan: money(p.plan_usd_per_month, cur), monthly: money(move.monthly, cur) });
-          what.append(element("span", "donation-moves__method", method));
-        }
+        what.append(element("span", null, estimate ? t(...estimate) : localized(move.label)));
+        if (tags[move.kind] && !estimate) what.append(element("span", "donation-moves__tag", t(tags[move.kind], "")));
         row.append(what, element("span", "donation-moves__amount", `−${money(move.amount, cur)}`));
-        const links = estimate
-          ? (move.sources || []).map((url, i, all) => [url, all.length > 1
-            ? text(t("support.ledgerSourceN", "Fuente {n}"), { n: i + 1 }) : t("support.ledgerSource", "Fuente")])
-          : [[move.receipt, t("support.ledgerReceipt", "Comprobante")]];
         const cell = element("span", "donation-moves__links");
-        links.forEach(([url, label]) => {
-          const href = paymentUrl(url);
-          if (!href) return;
-          const link = element("a", "donation-moves__receipt");
-          link.href = href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.append(element("span", null, label), icon("external"));
-          cell.append(link);
-        });
+        // Every receipt of an invoice: the redacted copy and, for the domain, the public registry record.
+        const receiptLabels = { invoice: ["support.ledgerReceiptInvoice", "Factura"],
+          registry: ["support.ledgerReceiptRegistry", "Registro público"] };
+        if (!estimate) {
+          addLinks(cell, (Array.isArray(move.receipts) ? move.receipts : [])
+            .map((r) => [r.url, t(...(receiptLabels[r.kind] ?? ["support.ledgerReceipt", "Comprobante"]))]));
+        }
         row.append(cell);
         list.append(row);
       });
       disclosure.append(list);
+      // How each estimate is computed, once for all its months: the arithmetic in
+      // full, so anyone can redo it from the public averages it cites.
+      const methods = (Array.isArray(ledger.estimates) ? ledger.estimates : []).filter((e) => estimateLabels[e.id]);
+      if (methods.length) {
+        const box = element("div", "donation-moves__methods");
+        box.append(element("p", "donation-moves__methods-title", t("support.ledgerMethodTitle", "Cómo se estima el hosting")));
+        methods.forEach((e) => {
+          const p = e.params || {};
+          const line = element("p", "donation-moves__method");
+          line.append(element("strong", null, t(...estimateLabels[e.id])), document.createTextNode(": "));
+          line.append(document.createTextNode(e.id === "energy"
+            ? text(t("support.ledgerMethodEnergy",
+              "{watts} W × {hours} h al mes × {price} $/kWh (precio medio residencial en EE. UU.) = {monthly} al mes"),
+              { watts: number(p.watts), hours: number(p.hours_per_month), price: number(p.usd_per_kwh, 3),
+                monthly: money(e.monthly, cur) })
+            : text(t("support.ledgerMethodInternet",
+              "Tráfico del servidor {server} GB ÷ {household} GB de un hogar medio en EE. UU. × plan medio de {plan} = {monthly} al mes"),
+              { server: number(p.server_gb_per_month, 1), household: number(p.household_gb_per_month, 1),
+                plan: money(p.plan_usd_per_month, cur), monthly: money(e.monthly, cur) })));
+          const cell = element("span", "donation-moves__links");
+          addLinks(cell, (e.sources || []).map((url, i, all) => [url, all.length > 1
+            ? text(t("support.ledgerSourceN", "Fuente {n}"), { n: i + 1 }) : t("support.ledgerSource", "Fuente")]));
+          line.append(document.createTextNode(" "), cell);
+          box.append(line);
+        });
+        box.append(element("p", "donation-moves__method", t("support.ledgerMethodProrated",
+          "Los meses incompletos (el primero y el actual) se cuentan por días.")));
+        disclosure.append(box);
+      }
       root.append(disclosure);
     }
 
