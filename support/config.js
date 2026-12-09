@@ -76,7 +76,7 @@ window.DONATIONS_CONFIG = {
       id: "kofi",
       name: "Ko-fi",
       icon: "kofi",
-      url: "",
+      url: "https://ko-fi.com/scrollia",
       kind: "one-time",
       noteKey: "support.kofiNote",
     },
