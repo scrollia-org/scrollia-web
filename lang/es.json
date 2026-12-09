@@ -325,7 +325,7 @@
     "ledgerUpdated": "Actualizado el {date}.",
     "ledgerCsv": "Descargar el libro completo (CSV)",
     "ledgerWallets": "En la cartera",
-    "ledgerCheck": "Comprobar",
+    "ledgerCheckOn": "Comprobar en {network}",
     "ledgerTotalReceived": "total recibido",
     "ledgerIncoming": "+{amount} confirmándose",
     "ledgerPendingOne": "1 donación se está confirmando en la red.",

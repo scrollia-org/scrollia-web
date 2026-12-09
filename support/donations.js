@@ -795,33 +795,47 @@
     root.append(element("h3", "donation-wallets__title", t("support.ledgerWallets", "En la cartera")));
     const lang = window.scrolliaI18n?.lang() ?? "en";
     const list = element("ul", "donation-wallets");
+    // One row per coin: USDC is USDC on any network (docs/DESIGN.md §26.9). Bridged
+    // variants count as the same coin; each network stays checkable on its own.
+    const coin = (symbol) => ({ "USDC.e": "USDC", USDT0: "USDT" })[symbol] ?? symbol;
+    const groups = new Map();
     shown.forEach((w) => {
+      const key = `${coin(w.symbol)}${w.incoming_only ? ":received" : ""}`;
+      if (!groups.has(key)) groups.set(key, { symbol: coin(w.symbol), incoming_only: w.incoming_only, wallets: [] });
+      groups.get(key).wallets.push(w);
+    });
+    groups.forEach((g) => {
       const row = element("li");
       // Stablecoins in cents; native coins (ETH, and BNB, POL… arriving through other networks) need more.
-      const digits = w.symbol === "BTC" ? 8 : /^(USD|DAI)/.test(w.symbol) ? 2 : 6;
-      const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
-        .format(Number(w.incoming_only ? w.received : w.balance));
-      const held = element("span", "donation-wallets__amount", `${amount} ${w.symbol}`);
-      if (Number(w.pending) > 0) {
-        const incoming = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
-          .format(Number(w.pending));
+      const digits = g.symbol === "BTC" ? 8 : /^(USD|DAI)/.test(g.symbol) ? 2 : 6;
+      const format = (value) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
+        .format(value);
+      const total = g.wallets.reduce((n, w) => n + Number(g.incoming_only ? w.received : w.balance), 0);
+      const pendingAmount = g.wallets.reduce((n, w) => n + (Number(w.pending) > 0 ? Number(w.pending) : 0), 0);
+      const held = element("span", "donation-wallets__amount", `${format(total)} ${g.symbol}`);
+      if (pendingAmount > 0) {
         held.append(element("span", "donation-wallets__incoming", text(t("support.ledgerIncoming",
-          "+{amount} confirmándose"), { amount: incoming })));
+          "+{amount} confirmándose"), { amount: format(pendingAmount) })));
       }
-      // A Monero view key sees income only: say it is a total, not what the wallet holds.
-      const network = w.incoming_only ? `${w.network} · ${t("support.ledgerTotalReceived", "total recibido")}` : w.network;
-      row.append(held, element("span", "donation-wallets__network", network));
-      const explorer = paymentUrl(w.explorer);
-      if (explorer) {
+      // Each network is the link to its explorer, so a summed row can still be checked network by network.
+      const networks = element("span", "donation-wallets__networks");
+      g.wallets.forEach((w) => {
+        const explorer = paymentUrl(w.explorer);
+        if (!explorer) {
+          // A Monero view key sees income only: say it is a total, not what the wallet holds.
+          networks.append(element("span", "donation-wallets__network", g.incoming_only
+            ? `${w.network} · ${t("support.ledgerTotalReceived", "total recibido")}` : w.network));
+          return;
+        }
         const link = element("a", "donation-wallets__check");
         link.href = explorer;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.append(element("span", null, t("support.ledgerCheck", "Comprobar")), icon("external"));
-        row.append(link);
-      } else {
-        row.append(element("span"));
-      }
+        link.setAttribute("aria-label", text(t("support.ledgerCheckOn", "Comprobar en {network}"), { network: w.network }));
+        link.append(element("span", null, w.network), icon("external"));
+        networks.append(link);
+      });
+      row.append(held, networks);
       list.append(row);
     });
     root.append(list);

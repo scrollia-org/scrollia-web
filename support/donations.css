@@ -616,10 +616,11 @@
 
 .donation-wallets li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 7.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-md, 1rem);
   padding: var(--space-xs, 0.25rem) 0;
+  min-height: 3.25rem;
   border-bottom: 1px solid var(--donation-border);
   color: var(--donation-text);
 }
@@ -627,7 +628,9 @@
 .donation-wallets__amount { font-variant-numeric: tabular-nums; }
 .donation-wallets__incoming { margin-inline-start: var(--space-sm, 0.5rem); font-family: var(--donation-ui); font-size: var(--text-small, 0.875rem); color: var(--donation-action); }
 .donation-wallets__network { font-family: var(--donation-ui); font-size: var(--text-small, 0.875rem); color: var(--donation-muted); }
-.donation-wallets__check { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; }
+/* Networks of one coin, each the link to its explorer (§26.9: a summed row stays checkable). */
+.donation-wallets__networks { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: var(--space-md, 1rem); }
+.donation-wallets__check { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; font-family: var(--donation-ui); font-size: var(--text-small, 0.875rem); white-space: nowrap; }
 .donation-wallets__check .donation-icon { width: 0.875rem; height: 0.875rem; }
 
 .donation-wallets__pending,
@@ -671,8 +674,9 @@
   .donation-moves li { grid-template-columns: 3.75rem minmax(0, 1fr) auto; align-items: start; }
   .donation-moves__receipt { grid-column: 2 / -1; justify-content: flex-start; min-height: 32px; }
   .donation-moves__links { grid-column: 2 / -1; flex-direction: row; gap: var(--space-md, 1rem); align-items: flex-start; }
-  .donation-wallets li { grid-template-columns: minmax(0, 1fr) auto; }
-  .donation-wallets__check { grid-column: 1 / -1; justify-content: flex-start; min-height: 32px; }
+  .donation-wallets li { grid-template-columns: 1fr; gap: 0; padding: var(--space-sm, 0.5rem) 0; }
+  .donation-wallets__networks { justify-content: flex-start; }
+  .donation-wallets__check { min-height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

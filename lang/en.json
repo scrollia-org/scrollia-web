@@ -324,7 +324,7 @@
     "ledgerUpdated": "Updated on {date}.",
     "ledgerCsv": "Download the full ledger (CSV)",
     "ledgerWallets": "In the wallet",
-    "ledgerCheck": "Verify",
+    "ledgerCheckOn": "Verify on {network}",
     "ledgerTotalReceived": "total received",
     "ledgerIncoming": "+{amount} confirming",
     "ledgerPendingOne": "1 donation is being confirmed on the network.",
