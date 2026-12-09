@@ -53,21 +53,7 @@
   }
   </script>
 
-  <script>
-    (function () {
-      var pref;
-      try { pref = localStorage.getItem("scrollia-theme"); } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-    })();
-  </script>
+  <script src="theme-boot.js"></script>
 
   <link rel="preload" href="assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>

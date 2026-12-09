@@ -17,25 +17,7 @@
 
   <!-- One appearance decision shared with the site: Night or AMOLED in dark
        mode; otherwise Sepia when selected, or Paper. -->
-  <script>
-    (function () {
-      var pref, reader;
-      try {
-        pref = localStorage.getItem("scrollia-theme");
-        reader = localStorage.getItem("scrollia-reader-theme");
-      } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-      root.dataset.readerTheme = theme === "dark" ? "night" : theme === "amoled" ? "amoled" : reader === "sepia" ? "sepia" : "paper";
-    })();
-  </script>
+  <script src="theme-boot.js" data-reader></script>
 
   <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
