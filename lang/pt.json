@@ -350,6 +350,8 @@
     "donateWith": "Doar com {provider}",
     "alsoLabel": "Também:",
     "whichOne": "Qual me convém?",
+    "cryptoThanks": "Obrigado! Quando a rede a confirmar, a sua doação aparecerá nas contas abaixo.",
+    "thanksMonth": "Obrigado a todos que apoiaram a Scrollia este mês 💚",
     "cascadeCheck": "Destinar {share} % desta doação ao fundo em cascata",
     "cascadeWhat": "O que é o fundo em cascata?",
     "ledgerShowMoves": "Ver os movimentos ({count})",

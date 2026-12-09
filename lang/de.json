@@ -348,6 +348,8 @@
     "donateWith": "Mit {provider} spenden",
     "alsoLabel": "Auch:",
     "whichOne": "Was passt zu mir?",
+    "cryptoThanks": "Danke! Sobald das Netzwerk sie bestätigt, erscheint deine Spende unten in den Konten.",
+    "thanksMonth": "Danke an alle, die Scrollia diesen Monat unterstützt haben 💚",
     "cascadeCheck": "{share} % dieser Spende in den Kaskadenfonds geben",
     "cascadeWhat": "Was ist der Kaskadenfonds?",
     "ledgerShowMoves": "Die Buchungen ansehen ({count})",

@@ -348,6 +348,8 @@
     "donateWith": "Dona con {provider}",
     "alsoLabel": "Anche:",
     "whichOne": "Quale fa per me?",
+    "cryptoThanks": "Grazie! Quando la rete l'avrà confermata, la tua donazione apparirà nei conti qui sotto.",
+    "thanksMonth": "Grazie a chi ha sostenuto Scrollia questo mese 💚",
     "cascadeCheck": "Destinare il {share} % di questa donazione al fondo a cascata",
     "cascadeWhat": "Che cos’è il fondo a cascata?",
     "ledgerShowMoves": "Vedi i movimenti ({count})",

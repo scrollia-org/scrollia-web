@@ -500,6 +500,8 @@
     content.append(element("p", "donation-network-fee", text(
       t("support.networkFee", "{project} no cobra comisión; la red puede aplicar una tarifa variable."), { project },
     )));
+    content.append(element("p", "donation-thanks", t("support.cryptoThanks",
+      "¡Gracias! Cuando la red la confirme, tu donación aparecerá en las cuentas de abajo.")));
     content.append(status);
     detail.append(content);
     return detail;
@@ -652,6 +654,13 @@
     root.lastChild.id = "donation-ledger-title";
     root.append(element("p", "donation-section-intro", t("support.ledgerIntro",
       "Todo lo que entra y sale, con sus comprobantes. Nunca se publica quién dona ni cuánto da cada persona.")));
+
+    // Who gave is never known, so the thanks goes to the month: totals are public already.
+    const thisMonth = new Date().toISOString().slice(0, 7);
+    if ((ledger.months ?? []).some((m) => m.month === thisMonth && m.in > 0)) {
+      root.append(element("p", "donation-thanks", t("support.thanksMonth",
+        "Gracias a quienes han apoyado Scrollia este mes 💚")));
+    }
 
     const stats = element("dl", "donation-stats");
     [

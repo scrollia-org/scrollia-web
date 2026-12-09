@@ -344,6 +344,8 @@
     "donateWith": "通过 {provider} 捐款",
     "alsoLabel": "其他方式：",
     "whichOne": "哪个适合我？",
+    "cryptoThanks": "谢谢！网络确认后，你的捐款会显示在下方的账目中。",
+    "thanksMonth": "感谢本月支持 Scrollia 的每一位 💚",
     "cascadeCheck": "将这笔捐款的 {share}% 投入级联基金",
     "cascadeWhat": "什么是级联基金？",
     "ledgerShowMoves": "查看收支记录（{count}）",

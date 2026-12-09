@@ -689,3 +689,11 @@
 
 .donation-crypto-label { margin: 0 0 var(--space-xs, 0.25rem); }
 .donation-token { margin-top: var(--space-sm, 0.5rem); }
+
+/* Thanks: donors are anonymous, so it is shown in the moment (crypto) or to the month (ledger). */
+.donation-thanks {
+  margin: var(--space-sm, 0.5rem) 0 0;
+  font-family: var(--donation-ui);
+  color: var(--library);
+  font-weight: 500;
+}
