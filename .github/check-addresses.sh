@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fails if the served /support/config.js does not carry exactly these donation
-# addresses and token contracts (docs/THREAT-MODEL.md). Changing an address
+# addresses and token contracts, or if the watcher has stopped (GET /donations/fund stale) (docs/THREAT-MODEL.md). Changing an address
 # means changing it here too, on purpose. Usage: .github/check-addresses.sh [URL]
 set -euo pipefail
 url="${1:-https://scrollia.org/support/config.js}"
@@ -21,3 +21,6 @@ else
   echo "MISMATCH in $url"; diff <(LC_ALL=C sort -u <<<"$expected") <(echo "$served") || true
   exit 1
 fi
+fund="$(curl -fsS --max-time 30 https://api.scrollia.org/donations/fund)"
+grep -q '"stale": *false' <<<"$fund" || { echo "STALE: the donation watcher has not run in 15 min"; exit 1; }
+echo "ok: watcher is running"
