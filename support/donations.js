@@ -311,6 +311,8 @@
       panel.append(also);
     }
 
+    /* A comparison of one would only repeat the note above. */
+    if (items.length < 2) return panel;
     const compare = element("details", "donation-disclosure");
     compare.append(element("summary", null, t("support.whichOne", "¿Cuál me conviene?")));
     const list = element("dl", "donation-compare");
