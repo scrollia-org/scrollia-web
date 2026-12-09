@@ -461,6 +461,7 @@
 .donation-wall__anonymous,
 .donation-wall__how,
 .donation-ledger__since,
+.donation-ledger__note,
 .donation-ledger__foot {
   max-width: 60ch;
   margin: 0;
@@ -471,6 +472,7 @@
 }
 
 .donation-wall__how { margin-top: var(--space-md, 1rem); }
+.donation-ledger__note { margin-top: var(--space-sm, 0.5rem); }
 
 /* --- 5. Open books ------------------------------------------------------ */
 
@@ -572,6 +574,8 @@
 .donation-moves__tag { font-size: var(--text-caption, 0.75rem); color: var(--donation-muted); }
 .donation-moves__tag::before { content: "· "; }
 .donation-moves__amount { font-variant-numeric: tabular-nums; text-align: end; }
+.donation-moves__method { flex-basis: 100%; font-size: var(--text-caption, 0.75rem); line-height: 1.5; color: var(--donation-muted); }
+.donation-moves__links { display: flex; flex-direction: column; align-items: flex-end; }
 .donation-moves__receipt { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; }
 .donation-moves__receipt .donation-icon { width: 0.875rem; height: 0.875rem; }
 .donation-ledger__foot { margin-top: var(--space-lg, 2rem); }
@@ -636,6 +640,7 @@
   .donation-months { gap: var(--space-xs, 0.25rem); height: 8rem; }
   .donation-moves li { grid-template-columns: 3.75rem minmax(0, 1fr) auto; align-items: start; }
   .donation-moves__receipt { grid-column: 2 / -1; justify-content: flex-start; min-height: 32px; }
+  .donation-moves__links { grid-column: 2 / -1; flex-direction: row; gap: var(--space-md, 1rem); align-items: flex-start; }
   .donation-wallets li { grid-template-columns: minmax(0, 1fr) auto; }
   .donation-wallets__check { grid-column: 1 / -1; justify-content: flex-start; min-height: 32px; }
 }

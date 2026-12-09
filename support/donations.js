@@ -654,7 +654,8 @@
     const stats = element("dl", "donation-stats");
     [
       ["support.ledgerReceived", "Recibido", ledger.totals.received],
-      ["support.ledgerSpent", "Gastado en Scrollia", ledger.totals.spent],
+      // Costs include what the founder paid out of pocket, so not "spent" from donations.
+      ["support.ledgerCosts", "Costes de Scrollia", ledger.totals.spent],
       ["support.ledgerSources", "Enviado a las fuentes", ledger.totals.toSources],
     ].forEach(([key, fallback, value]) => {
       if (typeof value !== "number") return;
@@ -665,10 +666,28 @@
     });
     root.append(stats);
     if (ledger.since) {
-      root.append(element("p", "donation-ledger__since", text(t("support.ledgerSince", "Desde {date}, después de comisiones."), {
-        date: formatDate(ledger.since, { month: "long", year: "numeric" }),
-      })));
+      const since = formatDate(ledger.since, { month: "long", year: "numeric" });
+      // With costs, both start dates: donations began long after the first cost.
+      root.append(element("p", "donation-ledger__since", ledger.costs_since && typeof ledger.totals.spent === "number"
+        ? text(t("support.ledgerSinceBoth", "Donaciones desde {donations}, después de comisiones; costes desde {costs}."), {
+          donations: since, costs: formatDate(ledger.costs_since.slice(0, 7), { month: "long", year: "numeric" }) })
+        : text(t("support.ledgerSince", "Desde {date}, después de comisiones."), { date: since })));
     }
+
+    // Who paid the costs, and what the figure leaves out (docs/DESIGN.md §26.10).
+    const notes = [];
+    const spent = ledger.totals.spent;
+    const founder = ledger.totals.paid_by_founder;
+    if (typeof spent === "number" && spent > 0 && typeof founder === "number" && founder > 0) {
+      notes.push(founder >= spent
+        ? t("support.ledgerFounderAll", "Hasta ahora los costes los ha pagado el fundador de su bolsillo: las donaciones siguen íntegras en la cartera.")
+        : text(t("support.ledgerFounderPart", "De esos costes, {amount} los pagó el fundador de su bolsillo."),
+          { amount: money(founder, cur) }));
+    }
+    if (Array.isArray(ledger.unmeasured) && ledger.unmeasured.includes("ai")) {
+      notes.push(t("support.ledgerUnmeasuredAi", "No incluye lo que cuesta la IA (tokens para traducir y programar), que no se mide."));
+    }
+    if (notes.length) root.append(element("p", "donation-ledger__note", notes.join(" ")));
 
     renderWallets(root, ledger);
 
@@ -716,27 +735,59 @@
       disclosure.append(element("summary", null, text(t("support.ledgerShowMoves", "Ver los movimientos ({count})"),
         { count: moves.length })));
       const list = element("ul", "donation-moves");
+      const thisYear = new Date().getUTCFullYear();
+      const day = (value) => formatDate(value, { day: "numeric", month: "short",
+        ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
+      const lang = window.scrolliaI18n?.lang() ?? "en";
+      const number = (value, digits = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(value);
       moves.forEach((move) => {
         const row = element("li");
-        row.append(element("time", "donation-moves__date", formatDate(move.date, { day: "numeric", month: "short" })));
-        row.lastChild.dateTime = move.date;
+        // An estimate covers a period ("18 may – 9 dic"); an invoice has one date.
+        const month = (value) => formatDate(value.slice(0, 7), { month: "short",
+          ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
+        const when = element("time", "donation-moves__date", move.until ? `${month(move.date)}–${month(move.until)}` : day(move.date));
+        when.dateTime = move.date;
+        row.append(when);
         const what = element("span", "donation-moves__what");
-        what.append(element("span", null, localized(move.label)));
+        const estimate = { energy: "support.ledgerCostEnergy", internet: "support.ledgerCostInternet" }[move.estimate];
+        what.append(element("span", null, estimate
+          ? t(estimate, move.estimate === "energy" ? "Electricidad del servidor en casa" : "Parte de la conexión a internet")
+          : localized(move.label)));
         const tag = { server: "support.ledgerTagServer", payout: "support.ledgerTagPayout", editorial: "support.ledgerTagEditorial",
-          fees: "support.ledgerTagFees" }[move.kind];
+          fees: "support.ledgerTagFees", domain: "support.ledgerTagDomain", platform: "support.ledgerTagPlatform" }[move.kind];
         if (tag) what.append(element("span", "donation-moves__tag", t(tag, "")));
+        if (estimate) {
+          what.append(element("span", "donation-moves__tag", t("support.ledgerTagEstimate", "estimación")));
+          const p = move.params || {};
+          // The arithmetic in full, so anyone can redo it from public averages.
+          const method = move.estimate === "energy"
+            ? text(t("support.ledgerMethodEnergy",
+              "{watts} W × {hours} h al mes × {price} $/kWh (precio medio residencial en EE. UU.) = {monthly} al mes"),
+              { watts: number(p.watts), hours: number(p.hours_per_month), price: number(p.usd_per_kwh, 3),
+                monthly: money(move.monthly, cur) })
+            : text(t("support.ledgerMethodInternet",
+              "Tráfico del servidor {server} GB ÷ {household} GB de un hogar medio en EE. UU. × plan medio de {plan} = {monthly} al mes"),
+              { server: number(p.server_gb_per_month, 1), household: number(p.household_gb_per_month, 1),
+                plan: money(p.plan_usd_per_month, cur), monthly: money(move.monthly, cur) });
+          what.append(element("span", "donation-moves__method", method));
+        }
         row.append(what, element("span", "donation-moves__amount", `−${money(move.amount, cur)}`));
-        const receipt = paymentUrl(move.receipt);
-        if (receipt) {
+        const links = estimate
+          ? (move.sources || []).map((url, i, all) => [url, all.length > 1
+            ? text(t("support.ledgerSourceN", "Fuente {n}"), { n: i + 1 }) : t("support.ledgerSource", "Fuente")])
+          : [[move.receipt, t("support.ledgerReceipt", "Comprobante")]];
+        const cell = element("span", "donation-moves__links");
+        links.forEach(([url, label]) => {
+          const href = paymentUrl(url);
+          if (!href) return;
           const link = element("a", "donation-moves__receipt");
-          link.href = receipt;
+          link.href = href;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.append(element("span", null, t("support.ledgerReceipt", "Comprobante")), icon("external"));
-          row.append(link);
-        } else {
-          row.append(element("span"));
-        }
+          link.append(element("span", null, label), icon("external"));
+          cell.append(link);
+        });
+        row.append(cell);
         list.append(row);
       });
       disclosure.append(list);
