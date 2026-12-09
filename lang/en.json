@@ -327,7 +327,6 @@
     "ledgerIncoming": "+{amount} confirming",
     "ledgerPendingOne": "1 donation is being confirmed on the network.",
     "ledgerPendingMany": "{count} donations are being confirmed on the network.",
-    "ledgerOtherNetworks": "Also received through networks this page does not list: {list}. It is in the same Scrollia wallet, but not added to the total.",
     "ledgerUntracked": "Monero is not counted here yet: its incoming payments are only visible with the view key, which we will publish.",
     "wallTitle": "The people who keep Scrollia going",
     "wallIntro": "People who donated and chose to be listed, newest first. No amounts, no rankings.",

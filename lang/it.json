@@ -327,7 +327,6 @@
     "ledgerIncoming": "+{amount} in conferma",
     "ledgerPendingOne": "1 donazione è in conferma sulla rete.",
     "ledgerPendingMany": "{count} donazioni sono in conferma sulla rete.",
-    "ledgerOtherNetworks": "Arrivato anche tramite reti che questa pagina non indica: {list}. È nello stesso portafoglio di Scrollia, ma non è sommato al totale.",
     "ledgerUntracked": "Monero non è ancora conteggiato qui: le sue entrate sono visibili solo con la chiave di visualizzazione, che pubblicheremo.",
     "wallTitle": "Chi sostiene Scrollia",
     "wallIntro": "Persone che hanno donato e hanno scelto di comparire, dalla più recente alla più vecchia. Niente importi né classifiche.",

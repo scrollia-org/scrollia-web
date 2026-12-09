@@ -637,8 +637,7 @@
       if (!res.ok) return;
       const data = await res.json();
       if (!Array.isArray(data.assets) || !data.totals) return;
-      const arrived = data.assets.some((a) => Number(a.received) > 0 || a.pending_count > 0)
-        || (data.other_networks ?? []).length > 0;
+      const arrived = data.assets.some((a) => Number(a.received) > 0 || a.pending_count > 0);
       fund = arrived ? data : null;
       renderLedger();
     } catch (_) {}
@@ -778,14 +777,14 @@
   function renderWallets(root, ledger) {
     const wallets = Array.isArray(ledger.assets) ? ledger.assets : [];
     const shown = wallets.filter((w) => Number(w.balance) > 0 || Number(w.received) > 0 || w.pending_count > 0);
-    const others = Array.isArray(ledger.other_networks) ? ledger.other_networks.filter((o) => Number(o.balance) > 0) : [];
-    if (!shown.length && !others.length) return;
+    if (!shown.length) return;
     root.append(element("h3", "donation-wallets__title", t("support.ledgerWallets", "En la cartera")));
     const lang = window.scrolliaI18n?.lang() ?? "en";
     const list = element("ul", "donation-wallets");
     shown.forEach((w) => {
       const row = element("li");
-      const digits = w.symbol === "BTC" ? 8 : w.symbol === "ETH" ? 6 : 2;
+      // Stablecoins in cents; native coins (ETH, and BNB, POL… arriving through other networks) need more.
+      const digits = w.symbol === "BTC" ? 8 : /^(USD|DAI)/.test(w.symbol) ? 2 : 6;
       const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
         .format(Number(w.incoming_only ? w.received : w.balance));
       const held = element("span", "donation-wallets__amount", `${amount} ${w.symbol}`);
@@ -811,27 +810,12 @@
       }
       list.append(row);
     });
-    if (shown.length) root.append(list);
+    root.append(list);
     const pending = wallets.reduce((n, w) => n + (w.pending_count || 0), 0);
     if (pending) {
       root.append(element("p", "donation-wallets__pending", text(t(pending === 1 ? "support.ledgerPendingOne"
         : "support.ledgerPendingMany", pending === 1 ? "1 donación se está confirmando en la red."
         : "{count} donaciones se están confirmando en la red."), { count: pending })));
-    }
-    // Same address on an EVM network the page does not announce (a bridge, a wrong network):
-    // shown so nothing is hidden, not added to the total.
-    if (others.length) {
-      const items = others.map((o) => {
-        const digits = /^(USD|DAI)/.test(o.symbol) ? 2 : 6;
-        const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: digits, useGrouping: "always" })
-          .format(Number(o.balance));
-        return `${amount} ${o.symbol} (${o.network})`;
-      });
-      const list = typeof Intl.ListFormat === "function"
-        ? new Intl.ListFormat(lang, { type: "conjunction" }).format(items) : items.join(", ");
-      root.append(element("p", "donation-wallets__note", text(t("support.ledgerOtherNetworks",
-        "También llegó por redes que esta página no anuncia: {list}. Está en la misma cartera de Scrollia, pero no se suma al total."),
-        { list })));
     }
     const tracked = new Set(wallets.map((w) => w.id));
     if ((config.crypto ?? []).some((c) => c.id === "monero" && c.address && !tracked.has(c.id))) {
