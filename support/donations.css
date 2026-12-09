@@ -608,13 +608,6 @@
 .donation-moves__tag { font-size: var(--text-caption, 0.75rem); color: var(--donation-muted); }
 .donation-moves__tag::before { content: "· "; }
 .donation-moves__amount { font-variant-numeric: tabular-nums; text-align: end; }
-/* Estimate methods: once under the list, not on every monthly row. */
-.donation-moves__methods { margin-top: var(--space-md, 1rem); }
-.donation-moves__methods-title { margin: 0 0 var(--space-xs, 0.25rem); font-weight: 600; }
-.donation-moves__method { margin: 0 0 var(--space-xs, 0.25rem); font-size: var(--text-caption, 0.75rem); line-height: 1.5; color: var(--donation-muted); }
-.donation-moves__method strong { color: var(--donation-text); font-weight: 600; }
-.donation-moves__method .donation-moves__links { display: inline-flex; flex-direction: row; gap: var(--space-sm, 0.5rem); vertical-align: middle; }
-.donation-moves__method .donation-moves__receipt { min-height: 32px; }
 .donation-moves__links { display: flex; flex-direction: column; align-items: flex-end; }
 .donation-moves__receipt { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-xs, 0.25rem); min-height: 44px; white-space: nowrap; }
 .donation-moves__receipt .donation-icon { width: 0.875rem; height: 0.875rem; }

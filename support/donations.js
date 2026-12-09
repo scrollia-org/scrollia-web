@@ -749,14 +749,10 @@
       const thisYear = new Date().getUTCFullYear();
       const day = (value) => formatDate(value, { day: "numeric", month: "short",
         ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
-      const lang = window.scrolliaI18n?.lang() ?? "en";
-      const number = (value, digits = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(value);
       const month = (value) => formatDate(value.slice(0, 7), { month: "short",
         ...(Number(value.slice(0, 4)) !== thisYear ? { year: "numeric" } : {}) });
       const estimateLabels = {
         hosting: ["support.ledgerCostHosting", "Hosting"],
-        energy: ["support.ledgerCostEnergy", "Electricidad del servidor"],
-        internet: ["support.ledgerCostInternet", "Parte de la conexión a internet"],
       };
       const tags = { server: "support.ledgerTagServer", payout: "support.ledgerTagPayout", editorial: "support.ledgerTagEditorial",
         fees: "support.ledgerTagFees", domain: "support.ledgerTagDomain", platform: "support.ledgerTagPlatform" };
@@ -793,35 +789,6 @@
         list.append(row);
       });
       disclosure.append(list);
-      // How each estimate is computed, once for all its months: the arithmetic in
-      // full, so anyone can redo it from the public averages it cites.
-      const methods = (Array.isArray(ledger.estimates) ? ledger.estimates : []).filter((e) => estimateLabels[e.id]);
-      if (methods.length) {
-        const box = element("div", "donation-moves__methods");
-        box.append(element("p", "donation-moves__methods-title", t("support.ledgerMethodTitle", "Cómo se estima el hosting")));
-        methods.forEach((e) => {
-          const p = e.params || {};
-          const line = element("p", "donation-moves__method");
-          line.append(element("strong", null, t(...estimateLabels[e.id])), document.createTextNode(": "));
-          line.append(document.createTextNode(e.id === "energy"
-            ? text(t("support.ledgerMethodEnergy",
-              "{watts} W × {hours} h al mes × {price} $/kWh (precio medio residencial en EE. UU.) = {monthly} al mes"),
-              { watts: number(p.watts), hours: number(p.hours_per_month), price: number(p.usd_per_kwh, 3),
-                monthly: money(e.monthly, cur) })
-            : text(t("support.ledgerMethodInternet",
-              "Tráfico del servidor {server} GB ÷ {household} GB de un hogar medio en EE. UU. × plan medio de {plan} = {monthly} al mes"),
-              { server: number(p.server_gb_per_month, 1), household: number(p.household_gb_per_month, 1),
-                plan: money(p.plan_usd_per_month, cur), monthly: money(e.monthly, cur) })));
-          const cell = element("span", "donation-moves__links");
-          addLinks(cell, (e.sources || []).map((url, i, all) => [url, all.length > 1
-            ? text(t("support.ledgerSourceN", "Fuente {n}"), { n: i + 1 }) : t("support.ledgerSource", "Fuente")]));
-          line.append(document.createTextNode(" "), cell);
-          box.append(line);
-        });
-        box.append(element("p", "donation-moves__method", t("support.ledgerMethodProrated",
-          "Los meses incompletos (el primero y el actual) se cuentan por días.")));
-        disclosure.append(box);
-      }
       root.append(disclosure);
     }
 
