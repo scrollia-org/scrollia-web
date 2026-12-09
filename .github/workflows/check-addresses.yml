@@ -19,5 +19,5 @@ jobs:
         env: { NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}" }
         run: |
           [ -n "$NTFY_TOPIC" ] && curl -fsS -H "Priority: urgent" -H "Tags: rotating_light" \
-            -H "Title: Scrollia: donation addresses" -d "Address check failed: config.js changed or scrollia.org unreachable. Check now." \
+            -H "Title: Scrollia: donation addresses" -d "Check failed: donation addresses changed, watcher stopped, or site unreachable. See the GitHub run." \
             "https://ntfy.sh/$NTFY_TOPIC" || true
