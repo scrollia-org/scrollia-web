@@ -3,7 +3,7 @@
    all opened books. The reader requests stable EPUB byte ranges; each chunk is
    cached with its range so a book opened once can be reopened offline. */
 
-const VERSION = "scrollia-v47";
+const VERSION = "scrollia-v48";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 
@@ -16,7 +16,7 @@ const PRECACHE = [
   "support/icons/providers/github.svg", "support/icons/providers/kofi.svg",
   "support/icons/providers/liberapay.svg", "support/icons/providers/stripe.svg",
   "support/icons/providers/wikimediafoundation.svg",
-  "support/receipts/domain-scrollia-org-2026.png", "support/receipts/google-play-developer-2025.png",
+  "support/receipts/domain-scrollia-org-2026.png?v=1", "support/receipts/google-play-developer-2025.png?v=1",
   "styles.css", "tokens.css", "fonts.css",
   "assets/fonts/OFL-1.1.txt", "assets/fonts/FONT-NOTICES.txt",
   "i18n.js", "app.js", "api.js", "catalog.js", "continue.js", "browse.js",
