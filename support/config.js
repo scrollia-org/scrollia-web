@@ -100,7 +100,8 @@ window.DONATIONS_CONFIG = {
 
   /* Scrollia's own wallet, created 2026-12-07; every address checked with a
      second tool (infra/donations/public-addresses.json, docs/BACKLOG.md).
-     USDC on Base/Polygon and ETH share one EVM address; Monero uses
+     USDC on Base/Polygon, USDT on Polygon and ETH share one EVM address
+     (USDT also on TRON: the most used, but costly to send); Monero uses
      subaddress 1 «Scrollia web». */
   crypto: [
     {
@@ -140,6 +141,19 @@ window.DONATIONS_CONFIG = {
       tokenStandard: "TRC20",
       tokenContract: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
       contractUrl: "https://tronscan.org/#/token20/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    },
+    {
+      id: "usdt-polygon",
+      name: "Tether",
+      symbol: "USDT",
+      icon: "usdt",
+      mark: "₮",
+      network: "Polygon PoS",
+      address: "0x80671F0056Bd35Af460DA0F1e92Cd84A02352439",
+      tokenStandard: "ERC-20",
+      tokenContract: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      contractUrl: "https://polygonscan.com/token/0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      chainId: 137,
     },
     {
       id: "bitcoin",
