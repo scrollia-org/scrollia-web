@@ -1,0 +1,23 @@
+# Every 15 min, from outside the server: the donation addresses readers get must
+# be the expected ones. A failure emails the owner (GitHub) and, if the
+# NTFY_TOPIC secret is set, pushes an alert to the phone.
+name: Check donation addresses
+on:
+  schedule: [{ cron: "*/15 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: .github }
+      - run: .github/check-addresses.sh
+      - if: failure()
+        env: { NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}" }
+        run: |
+          [ -n "$NTFY_TOPIC" ] && curl -fsS -H "Priority: urgent" -H "Tags: rotating_light" \
+            -H "Title: Scrollia: donation addresses" -d "Address check failed: config.js changed or scrollia.org unreachable. Check now." \
+            "https://ntfy.sh/$NTFY_TOPIC" || true
