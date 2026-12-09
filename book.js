@@ -527,6 +527,9 @@ function renderMeta() {
   const summary = chosenSynopsis()?.text ?? "";
   document.querySelector('meta[name="description"]').content =
     summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}…` : summary;
+  const canonical = `https://scrollia.org/book.html?id=${work.id}`;
+  document.querySelector('link[rel="canonical"]').href = canonical;
+  document.querySelector('meta[property="og:url"]').content = canonical;
 }
 
 const loading = main.querySelector(".work__loading");

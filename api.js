@@ -168,7 +168,7 @@ export function bookCover(work, className, lazy) {
 export function bookCard(work) {
   const titleLang = work.titleLang || work.language;
   const link = element("a", "book");
-  link.href = `book.html?id=${work.id}${work.editionLang ? `&lang=${work.editionLang}` : ""}`;
+  link.href = `book.html?id=${work.id}`;
   link.append(bookCover({ ...work, language: titleLang }, "book__cover", true));
   link.append(inLang(element("p", "book__lang", endonym(work.language)), work.language));
   link.append(inLang(element("h3", "book__title", work.title), titleLang));
