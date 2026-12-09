@@ -327,6 +327,7 @@
     "ledgerIncoming": "+{amount} in Bestätigung",
     "ledgerPendingOne": "1 Spende wird gerade im Netzwerk bestätigt.",
     "ledgerPendingMany": "{count} Spenden werden gerade im Netzwerk bestätigt.",
+    "ledgerOtherNetworks": "Außerdem über Netzwerke eingegangen, die diese Seite nicht nennt: {list}. Es liegt in derselben Scrollia-Wallet, zählt aber nicht zur Summe.",
     "ledgerUntracked": "Monero wird hier noch nicht gezählt: Eingänge sind nur mit dem View-Key sichtbar, den wir veröffentlichen werden.",
     "wallTitle": "Die Menschen, die Scrollia tragen",
     "wallIntro": "Menschen, die gespendet haben und genannt werden wollten, die neuesten zuerst. Ohne Beträge, ohne Rangliste.",
