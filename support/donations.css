@@ -460,8 +460,6 @@
 .donation-section-intro,
 .donation-wall__anonymous,
 .donation-wall__how,
-.donation-ledger__since,
-.donation-ledger__note,
 .donation-ledger__foot {
   max-width: 60ch;
   margin: 0;
@@ -472,7 +470,6 @@
 }
 
 .donation-wall__how { margin-top: var(--space-md, 1rem); }
-.donation-ledger__note { margin-top: var(--space-sm, 0.5rem); }
 
 /* --- 5. Open books ------------------------------------------------------ */
 

@@ -665,29 +665,6 @@
       stats.append(item);
     });
     root.append(stats);
-    if (ledger.since) {
-      const since = formatDate(ledger.since, { month: "long", year: "numeric" });
-      // With costs, both start dates: donations began long after the first cost.
-      root.append(element("p", "donation-ledger__since", ledger.costs_since && typeof ledger.totals.spent === "number"
-        ? text(t("support.ledgerSinceBoth", "Donaciones desde {donations}, después de comisiones; costes desde {costs}."), {
-          donations: since, costs: formatDate(ledger.costs_since.slice(0, 7), { month: "long", year: "numeric" }) })
-        : text(t("support.ledgerSince", "Desde {date}, después de comisiones."), { date: since })));
-    }
-
-    // Who paid the costs, and what the figure leaves out (docs/DESIGN.md §26.10).
-    const notes = [];
-    const spent = ledger.totals.spent;
-    const founder = ledger.totals.paid_by_founder;
-    if (typeof spent === "number" && spent > 0 && typeof founder === "number" && founder > 0) {
-      notes.push(founder >= spent
-        ? t("support.ledgerFounderAll", "Hasta ahora los costes los ha pagado el fundador de su bolsillo: las donaciones siguen íntegras en la cartera.")
-        : text(t("support.ledgerFounderPart", "De esos costes, {amount} los pagó el fundador de su bolsillo."),
-          { amount: money(founder, cur) }));
-    }
-    if (Array.isArray(ledger.unmeasured) && ledger.unmeasured.includes("ai")) {
-      notes.push(t("support.ledgerUnmeasuredAi", "No incluye lo que cuesta la IA (tokens para traducir y programar), que no se mide."));
-    }
-    if (notes.length) root.append(element("p", "donation-ledger__note", notes.join(" ")));
 
     renderWallets(root, ledger);
 
