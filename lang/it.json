@@ -2,6 +2,13 @@
   "meta": {
     "description": "Una biblioteca libera dei classici universali. Leggi sul web o nell’app, senza pubblicità, per sempre."
   },
+  "error": {
+    "docTitle": "Pagina non trovata — Scrollia",
+    "description": "La pagina o l’opera richiesta non è disponibile.",
+    "title": "Questa pagina non è sullo scaffale",
+    "body": "Il link potrebbe essere obsoleto o l’opera non è ancora disponibile.",
+    "home": "Torna alla home"
+  },
   "nav": {
     "skip": "Salta al contenuto",
     "label": "Principale",

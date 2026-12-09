@@ -2,6 +2,13 @@
   "meta": {
     "description": "Eine kostenlose Bibliothek der großen Klassiker der Welt. Im Web oder in der App lesen, ohne Werbung, für immer."
   },
+  "error": {
+    "docTitle": "Seite nicht gefunden — Scrollia",
+    "description": "Die angeforderte Seite oder das angeforderte Werk ist nicht verfügbar.",
+    "title": "Diese Seite steht nicht im Regal",
+    "body": "Der Link ist möglicherweise veraltet oder das Werk ist noch nicht verfügbar.",
+    "home": "Zur Startseite"
+  },
   "nav": {
     "skip": "Zum Inhalt springen",
     "label": "Hauptnavigation",

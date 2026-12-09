@@ -2,6 +2,13 @@
   "meta": {
     "description": "A free library of the world's classics. Read on the web or in the app, no ads, forever."
   },
+  "error": {
+    "docTitle": "Page not found — Scrollia",
+    "description": "The requested page or work is not available.",
+    "title": "This page isn't on the shelf",
+    "body": "The link may be outdated, or this work isn't available yet.",
+    "home": "Back home"
+  },
   "nav": {
     "skip": "Skip to content",
     "label": "Main",

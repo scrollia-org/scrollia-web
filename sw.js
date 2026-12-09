@@ -3,13 +3,13 @@
    all opened books. The reader requests stable EPUB byte ranges; each chunk is
    cached with its range so a book opened once can be reopened offline. */
 
-const VERSION = "scrollia-v53";
+const VERSION = "scrollia-v54";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 
 const PRECACHE = [
   "./",
-  "index.html", "catalog.html", "book.html", "read.html", "privacy/", "faq/", "support/", "llms.txt",
+  "index.html", "catalog.html", "book.html", "404.html", "read.html", "privacy/", "faq/", "support/", "llms.txt",
   "support/config.js", "support/art/corot-woman-reading.jpg", "support/donations.js", "support/donations.css", "support/vendor/qrcodegen.js",
   "support/icons/crypto/usdc.svg", "support/icons/crypto/usdt.svg", "support/icons/crypto/btc.svg",
   "support/icons/crypto/eth.svg", "support/icons/crypto/xmr.svg",

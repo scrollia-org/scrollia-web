@@ -2,6 +2,13 @@
   "meta": {
     "description": "Une bibliothèque gratuite des grands classiques du monde. À lire sur le web ou dans l'application, sans publicité, pour toujours."
   },
+  "error": {
+    "docTitle": "Page introuvable — Scrollia",
+    "description": "La page ou l’œuvre demandée n’est pas disponible.",
+    "title": "Cette page n’est pas sur l’étagère",
+    "body": "Le lien est peut-être obsolète ou cette œuvre n’est pas encore disponible.",
+    "home": "Retour à l’accueil"
+  },
   "nav": {
     "skip": "Aller au contenu",
     "label": "Principale",
