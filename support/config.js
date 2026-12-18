@@ -10,11 +10,11 @@ window.DONATIONS_CONFIG = {
 
   /* Every donation is a cascade donation: defaultShare % goes to the fund and
      the page states it as text, the donor does not choose it (docs/DESIGN.md
-     §26.11). Off until Scrollia's income covers its costs (owner decision,
-     2026-12-18) and «Cuentas claras» shows the reserve. Production balance
-     must come from the payment ledger; current is not a live data source. */
+     §26.11). Shown with the fund at zero: nothing is reserved until donations
+     cover Scrollia's costs, and the text says so. Before reserving anything,
+     current must come from the payment ledger and the texts must change. */
   cascade: {
-    enabled: false,
+    enabled: true,
     currency: "USD",
     threshold: 100,
     current: 0,

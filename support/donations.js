@@ -336,12 +336,12 @@
 
     const section = element("section", "donation-cascade-option");
     section.append(element("p", "donation-cascade-option__lead", text(t("support.cascadeAlways",
-      "El {share} % de cada donación va al fondo en cascada para las fuentes de Scrollia"), { share: cascadeShare })));
+      "Cuando las donaciones cubran los costes de Scrollia, el {share} % de cada donación irá al fondo en cascada para sus fuentes"), { share: cascadeShare })));
 
     const about = element("details", "donation-disclosure");
     about.append(element("summary", null, t("support.cascadeWhat", "¿Qué es el fondo en cascada?")));
     about.append(element("p", "donation-cascade-option__note", t("support.cascadeHeld",
-      "Scrollia recibe la donación y reserva temporalmente esta parte. No sale directamente de tu cartera hacia las fuentes.")));
+      "Hoy las donaciones cubren primero los costes de Scrollia, por eso el fondo está a cero. Cuando los cubran, Scrollia reservará esta parte de cada donación y la enviará a las fuentes. No sale directamente de tu cartera.")));
     const details = element("div", "donation-cascade-option__details");
 
     const current = Math.max(0, Number(config.cascade?.current) || 0);
