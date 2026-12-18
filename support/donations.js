@@ -235,8 +235,10 @@
   }
 
   function copyButton(value, status, kind = "address") {
-    const key = { memo: "support.copyMemo", contract: "support.copyContract" }[kind] ?? "support.copyAddress";
-    const fallback = { memo: "Copiar memo", contract: "Copiar contrato" }[kind] ?? "Copiar dirección";
+    const key = { memo: "support.copyMemo", contract: "support.copyContract", viewKey: "support.copyViewKey" }[kind]
+      ?? "support.copyAddress";
+    const fallback = { memo: "Copiar memo", contract: "Copiar contrato", viewKey: "Copiar clave de vista" }[kind]
+      ?? "Copiar dirección";
     const button = element("button", "btn btn--secondary");
     button.type = "button";
     button.append(icon("copy"), element("span", null, t(key, fallback)));
@@ -462,6 +464,10 @@
       t("support.cryptoWarning", "Envía solo {asset} por la red {network}. La transacción no se puede deshacer."),
       { asset: channel.symbol, network: channel.network },
     )));
+    if (channel.audit?.viewKey) {
+      content.append(element("p", "donation-network-fee", t("support.moneroPrivacy",
+        "La clave de vista de Scrollia es pública: cualquiera puede ver el importe y la fecha de lo que recibe en Monero, pero no quién lo envía.")));
+    }
     content.append(element("p", "donation-network-fee", text(
       t("support.networkFee", "{project} no cobra comisión; la red puede aplicar una tarifa variable."), { project },
     )));
@@ -824,8 +830,30 @@
     const tracked = new Set(wallets.map((w) => w.id));
     if ((config.crypto ?? []).some((c) => c.id === "monero" && c.address && !tracked.has(c.id))) {
       root.append(element("p", "donation-wallets__note", t("support.ledgerUntracked",
-        "Monero todavía no se cuenta aquí: sus entradas solo se ven con la clave de vista, que publicaremos.")));
+        "Monero no se cuenta aquí ahora mismo: sus entradas solo se ven con la clave de vista.")));
     }
+    const audit = (config.crypto ?? []).find((c) => c.audit?.viewKey)?.audit;
+    if (audit) root.append(moneroAudit(audit));
+  }
+
+  /* Monero has no public balance to link to: with these, anyone can open a
+     view-only wallet and check the incoming total (docs/DESIGN.md §26.12). */
+  function moneroAudit(audit) {
+    const box = element("details", "donation-disclosure");
+    box.append(element("summary", null, t("support.moneroAuditTitle", "Comprobar las entradas de Monero")));
+    box.append(element("p", "donation-wallets__note", text(t("support.moneroAuditText",
+      "Crea una cartera de solo lectura con esta dirección y esta clave de vista, desde el bloque {height}. Verás el importe y la fecha de cada entrada, nunca quién la envía. La clave no permite gastar. Para donar, usa la dirección de arriba."),
+    { height: audit.restoreHeight })));
+    const status = element("p", "donation-status");
+    status.setAttribute("role", "status");
+    [["support.moneroAuditAddress", "Dirección principal", audit.address, "address"],
+      ["support.moneroAuditKey", "Clave de vista", audit.viewKey, "viewKey"]].forEach(([key, label, value, kind]) => {
+      const actions = element("div", "donation-actions");
+      actions.append(copyButton(value, status, kind));
+      box.append(element("p", "donation-memo__label", t(key, label)), element("code", "donation-address", value), actions);
+    });
+    box.append(status);
+    return box;
   }
 
   /* Recognition wall (docs/BACKLOG.md, «Muro y motivación»): opt-in after the

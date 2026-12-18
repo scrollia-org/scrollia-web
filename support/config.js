@@ -166,6 +166,13 @@ window.DONATIONS_CONFIG = {
       mark: "XMR",
       network: "Monero",
       address: "8C7WbaeNzHg8kxfCvYuY7U8e7SS6tnxQt3dYMx86wCB3HgwYcn66itxRvnNsbJz7UyhUQT14Bg8SyG3MbajuoXCc9pRDmWV",
+      /* Public on purpose (owner decision, docs/DESIGN.md §26.12): the VIEW key
+         shows incoming payments and cannot spend. Never the spend key or seed. */
+      audit: {
+        address: "46XyUFsmtwkAzhkHTgHk4gEgKe7QtEekgcVmnMrMcTPEVp4yibg82XJbFa7DpR7PDVL2eRyKXtMhcModbjPNUXNQUsuJtLk",
+        viewKey: "9a0edcb02e039e7c9604de97596b74176ec51e837d632980ef81732f8a3e0d0e",
+        restoreHeight: 3821600,
+      },
     },
   ],
 };
