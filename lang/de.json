@@ -202,7 +202,6 @@
     "caption": "Datenschutz",
     "heading": "Datenschutzerklärung",
     "meta": "Scrollia und Scrollia für Android · Gültig ab 5. Dezember 2026",
-    "navLegal": "Rechtliches",
     "summaryTitle": "Überblick",
     "summary": "Scrollia hat keine Konten, keine Werbung und keine Werbeanalyse. Wir verkaufen keine Daten und erstellen keine Leserprofile. Bibliothek, Lesefortschritt und Einstellungen bleiben auf Ihrem Gerät. App und Website nutzen HTTPS, um <strong>api.scrollia.org</strong> für Katalog und Downloads zu erreichen.",
     "controllerTitle": "Verantwortliche und Kontakt",
@@ -237,7 +236,6 @@
     "description": "Häufige Fragen zu Scrollia: Übersetzungen, Rechte und Sprachen.",
     "caption": "Hilfe",
     "heading": "Häufige Fragen",
-    "navLabel": "Hilfe",
     "intro": "Kurze Antworten zu Gemeinfreiheit, Übersetzungen, Urheberrecht und Sprachen. Fehlt deine Frage, schreib mir an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "aiTitle": "Warum gibt es KI-Übersetzungen, wenn schon andere existieren?",
     "ai": "Wir übersetzen nur mit KI, wenn es keine digitalisierte gemeinfreie historische Übersetzung gibt oder eine vorhandene in vielen Ländern noch geschützt ist. Bei <em>Alice</em> etwa ist Gutiérrez Gilis spanische Fassung (1927) nirgends digitalisiert, und Lobatos portugiesische Fassung ist in den USA noch geschützt. Die KI erstellt den Text. Im Moment mache ich Scrollia allein, deshalb prüfe ich von Hand nur die Bücher, die ich lese, und die Sprachen, die ich kann. Wenn dir etwas auffällt, <a href=\"mailto:contact@scrollia.org\">schreib mir</a>: so wird der Rest besser. Die Übersetzung ist CC0 (kopieren und verbessern ohne Nachfrage), steht immer im Kolophon, und sobald eine freie historische Ausgabe da ist, bieten wir die auch an.",
@@ -267,7 +265,6 @@
   "support": {
     "docTitle": "{project} unterstützen",
     "description": "Wie du {project} unterstützt: kostenlos, ohne Werbung, open source.",
-    "navLabel": "Unterstützung",
     "caption": "Unterstützung",
     "headline": "Hilf mit, dass die Klassiker frei bleiben",
     "contactLine": "Eine andere Art zu helfen oder eine Frage? Schreib an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",

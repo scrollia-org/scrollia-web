@@ -204,7 +204,6 @@
     "caption": "Privacidade",
     "heading": "Política de privacidade",
     "meta": "Scrollia e Scrollia para Android · Em vigor desde 5 de dezembro de 2026",
-    "navLegal": "Legal",
     "summaryTitle": "Resumo",
     "summary": "O Scrollia não tem contas, anúncios nem analítica publicitária. Não vendemos dados nem criamos perfis de leitores. A biblioteca, o progresso e as definições ficam no seu dispositivo. A app e o site usam HTTPS para contactar <strong>api.scrollia.org</strong> para o catálogo e as transferências.",
     "controllerTitle": "Responsável e contacto",
@@ -239,7 +238,6 @@
     "description": "Perguntas frequentes sobre a Scrollia: traduções, direitos e idiomas.",
     "caption": "Ajuda",
     "heading": "Perguntas frequentes",
-    "navLabel": "Ajuda",
     "intro": "Respostas curtas sobre domínio público, traduções, direitos de autor e idiomas. Se faltar a tua, escreve-me para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "aiTitle": "Porque há traduções com IA se já existem outras?",
     "ai": "Só traduzimos com IA quando não há uma tradução histórica de domínio público digitalizada, ou quando a que existe continua protegida em muitos países. Em <em>Alice</em>, por exemplo, a espanhola de Gutiérrez Gili (1927) não está digitalizada em lado nenhum, e a portuguesa de Lobato continua protegida nos EUA. A IA prepara o texto. Agora sou só eu na Scrollia, por isso só revejo à mão as obras que leio e os idiomas que conheço. Se vires algo a melhorar, <a href=\"mailto:contact@scrollia.org\">avisa-me</a>: é assim que o resto fica melhor. A tradução é CC0 (podes copiar e melhorar sem pedir licença), indica-se sempre no colofão, e quando surge uma histórica livre também a oferecemos.",
@@ -269,7 +267,6 @@
   "support": {
     "docTitle": "Apoiar {project}",
     "description": "Como apoiar {project}: grátis, sem anúncios, open source.",
-    "navLabel": "Apoio",
     "caption": "Apoio",
     "headline": "Ajude a manter os clássicos livres",
     "contactLine": "Outra forma de ajudar, ou uma pergunta? Escreva para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",

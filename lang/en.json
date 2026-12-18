@@ -202,7 +202,6 @@
     "caption": "Privacy",
     "heading": "Privacy Policy",
     "meta": "Scrollia and Scrollia for Android · Effective December 5, 2026",
-    "navLegal": "Legal",
     "summaryTitle": "Overview",
     "summary": "Scrollia has no accounts, ads, or advertising analytics. We do not sell data or build reader profiles. Your library, reading progress, and settings stay on your device. The app and website use HTTPS to contact <strong>api.scrollia.org</strong> for catalog data and downloads.",
     "controllerTitle": "Controller and contact",
@@ -237,7 +236,6 @@
     "description": "Frequently asked questions about Scrollia: translations, rights, and languages.",
     "caption": "Help",
     "heading": "Frequently asked questions",
-    "navLabel": "Help",
     "intro": "Short answers about the public domain, translations, copyright, and languages. If yours is missing, email me at <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "aiTitle": "Why are there AI translations when others already exist?",
     "ai": "We only translate with AI when there is no digitized public-domain historical translation, or when an existing one is still under copyright in many countries. For <em>Alice</em>, for example, Gutiérrez Gili’s Spanish version (1927) is not digitized anywhere, and Lobato’s Portuguese version is still protected in the U.S. AI prepares the text. Right now it is just me on Scrollia, so I only review by hand the books I read and the languages I know. If you spot something to fix, <a href=\"mailto:contact@scrollia.org\">tell me</a>: that is how the rest gets cleaned up. The translation is CC0 (copy and improve it without asking), it is always noted in the colophon, and when a free historical edition shows up we offer that too.",
@@ -267,7 +265,6 @@
   "support": {
     "docTitle": "Support {project}",
     "description": "How to support {project}: free, no ads, open source.",
-    "navLabel": "Support",
     "caption": "Support",
     "headline": "Help keep the classics free",
     "contactLine": "Another way to help, or a question? Write to <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",

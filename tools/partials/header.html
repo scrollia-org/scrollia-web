@@ -1,0 +1,50 @@
+<header class="nav">
+  <a class="nav__logo" href="{root}" aria-label="Scrollia">
+    <img src="{root}assets/icons/favicon.svg" alt="" width="32" height="32">
+    <span aria-hidden="true">crollia</span>
+  </a>
+  <nav class="nav__links" aria-label="Principal" data-i18n-aria="nav.label">
+    <a href="{root}catalog.html"{current:catalog} data-i18n="nav.catalog">Catálogo</a>
+    <a href="{root}#app" data-i18n="nav.app">App</a>
+    <a href="{root}#mision" data-i18n="nav.mission">Misión</a>
+    <a href="{root}support/"{current:support} data-i18n="nav.donate">Donar</a>
+  </nav>
+  <div class="nav__tools">
+    <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
+      <option value="es" lang="es">Español</option>
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="pt" lang="pt">Português</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="zh" lang="zh-Hans">中文</option>
+    </select>
+    <div class="theme-picker">
+      <button type="button" class="nav__theme" aria-label="Tema" data-i18n-aria="nav.theme"
+        aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-menu">
+        <svg class="icon icon--auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.25"/><path class="icon__fill" d="M12 4.75a7.25 7.25 0 0 0 0 14.5z"/></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2M12 19.25v2M4.75 12h-2M21.25 12h-2M6.9 6.9 5.5 5.5M18.5 18.5l-1.4-1.4M6.9 17.1l-1.4 1.4M18.5 5.5l-1.4 1.4"/></svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon icon--amoled" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.25"/><circle class="icon__fill" cx="12" cy="12" r="4.5"/></svg>
+      </button>
+      <div class="theme-menu" id="theme-menu" role="listbox" hidden>
+        <button type="button" class="theme-menu__option" role="option" data-theme-option="auto" aria-selected="false">
+          <span class="theme-menu__swatch theme-menu__swatch--auto" aria-hidden="true"></span>
+          <span data-i18n="nav.themeAuto">Automático</span>
+        </button>
+        <button type="button" class="theme-menu__option" role="option" data-theme-option="light" aria-selected="false">
+          <span class="theme-menu__swatch theme-menu__swatch--light" aria-hidden="true"></span>
+          <span data-i18n="nav.themeLight">Claro</span>
+        </button>
+        <button type="button" class="theme-menu__option" role="option" data-theme-option="dark" aria-selected="false">
+          <span class="theme-menu__swatch theme-menu__swatch--dark" aria-hidden="true"></span>
+          <span data-i18n="nav.themeDark">Oscuro</span>
+        </button>
+        <button type="button" class="theme-menu__option" role="option" data-theme-option="amoled" aria-selected="false">
+          <span class="theme-menu__swatch theme-menu__swatch--amoled" aria-hidden="true"></span>
+          <span data-i18n="nav.themeAmoled">AMOLED</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

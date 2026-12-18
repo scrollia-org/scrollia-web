@@ -204,7 +204,6 @@
     "caption": "Confidentialité",
     "heading": "Politique de confidentialité",
     "meta": "Scrollia et Scrollia pour Android · En vigueur depuis le 5 décembre 2026",
-    "navLegal": "Mentions légales",
     "summaryTitle": "Résumé",
     "summary": "Scrollia n’a ni comptes, ni publicité, ni analytique publicitaire. Nous ne vendons pas de données et ne créons pas de profils de lecteurs. La bibliothèque, la progression et les réglages restent sur votre appareil. L’app et le site utilisent HTTPS pour contacter <strong>api.scrollia.org</strong> pour le catalogue et les téléchargements.",
     "controllerTitle": "Responsable et contact",
@@ -239,7 +238,6 @@
     "description": "Questions fréquentes sur Scrollia : traductions, droits et langues.",
     "caption": "Aide",
     "heading": "Questions fréquentes",
-    "navLabel": "Aide",
     "intro": "Réponses courtes sur le domaine public, les traductions, le droit d’auteur et les langues. Si la vôtre manque, écrivez-moi à <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "aiTitle": "Pourquoi des traductions par IA s’il en existe déjà d’autres ?",
     "ai": "Nous ne traduisons par IA que s’il n’existe pas de traduction historique du domaine public numérisée, ou si celle qui existe reste protégée dans beaucoup de pays. Pour <em>Alice</em>, par exemple, la version espagnole de Gutiérrez Gili (1927) n’est numérisée nulle part, et la portugaise de Lobato reste protégée aux États-Unis. L’IA prépare le texte. Pour l’instant je suis seul sur Scrollia, donc je ne relis à la main que les livres que je lis et les langues que je connais. Si vous voyez quelque chose à corriger, <a href=\"mailto:contact@scrollia.org\">écrivez-moi</a>: c’est comme ça que le reste s’améliore. La traduction est CC0 (on peut la copier et l’améliorer sans demander), elle est toujours indiquée dans le colophon, et quand une édition historique libre apparaît, on l’offre aussi.",
@@ -269,7 +267,6 @@
   "support": {
     "docTitle": "Soutenir {project}",
     "description": "Comment soutenir {project} : gratuit, sans publicité, open source.",
-    "navLabel": "Soutien",
     "caption": "Soutien",
     "headline": "Aidez les classiques à rester libres",
     "contactLine": "Une autre façon d’aider, ou une question ? Écrivez à <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",

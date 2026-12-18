@@ -64,6 +64,17 @@ API=https://api.scrollia.org node tools/sitemap.mjs
 
 The page provides hosted-payment presets for GitHub Sponsors, Ko-fi, Liberapay and Stripe, configurable impact cards and steps, local SVG icons, native USDC on Base/Polygon, USDT on TRON, local QR codes, full addresses and token contracts, network warnings, clipboard fallbacks and optional memos. Real local cryptocurrency and provider logos come from the CC0-licensed Cryptocurrency Icons and Simple Icons projects; exact commits, license texts and color-only modifications are documented in `support/vendor/ICON-SOURCES.txt`. Stablecoin QR codes contain only the recipient address; the reader must choose the correct asset/network and can verify the contract in an expandable details panel. Cascade applies to every donation: Scrollia receives it, reserves the fixed `cascade.defaultShare` and pays sources when the configured threshold is reached. The page states the share as text and shows the per-source split read-only; donors choose neither. It stays off (`cascade.enabled: false`) until Scrollia's income covers its costs and the public ledger shows the reserve. The page never connects a wallet, requests a private key or sends an address to a third-party QR service. Verify each receiving address, network and token contract before publishing. The QR generator is the pinned MIT-licensed Nayuki 1.8.0 ES6 build; its license and SHA-256 are in `support/vendor/`.
 
+## Header and footer
+
+Every page shares one header and one footer. Edit `tools/partials/header.html` and `tools/partials/footer.html`, never a page's copy, then run:
+
+```bash
+node tools/layout.mjs          # rewrite the pages
+node tools/layout.mjs --check  # exit 1 if a page is out of date
+```
+
+`read.html` (reader bar) and `404.html` (no `app.js`) are left out on purpose.
+
 ## Screenshots
 
 The dependency-free screenshot tool requires Node.js 22 or newer and Firefox:

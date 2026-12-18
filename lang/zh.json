@@ -198,7 +198,6 @@
     "caption": "隐私",
     "heading": "隐私政策",
     "meta": "Scrollia 与 Scrollia Android · 自 2026 年 12 月 5 日起生效",
-    "navLegal": "法律信息",
     "summaryTitle": "概要",
     "summary": "Scrollia 没有账户、广告或广告分析。我们不出售数据，也不建立读者画像。书库、阅读进度和设置保存在您的设备上。应用与网站通过 HTTPS 访问 <strong>api.scrollia.org</strong>，以获取目录与下载。",
     "controllerTitle": "责任方与联系方式",
@@ -233,7 +232,6 @@
     "description": "关于 Scrollia 的常见问题：翻译、版权与语言。",
     "caption": "帮助",
     "heading": "常见问题",
-    "navLabel": "帮助",
     "intro": "关于公版、翻译、版权与语言的简短说明。若没有你的问题，请发信至 <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>。",
     "aiTitle": "既然已有译本，为什么还要用 AI 翻译？",
     "ai": "仅在没有已数字化的公版历史译本，或现有译本在许多国家仍受版权保护时，我们才用 AI 翻译。例如《爱丽丝》：Gutiérrez Gili 的 1927 年西班牙语译本无处可寻数字化版本，Lobato 的葡萄牙语译本在美国仍受保护。AI 生成文本。目前只有我在维护 Scrollia，因此我只亲手审校自己读的书和自己懂的语言。若发现可改进之处，请<a href=\"mailto:contact@scrollia.org\">告诉我</a>：其余译本就靠这些反馈打磨。译本采用 CC0（可不经许可复制与改进），总会在版权页标明；一旦有可自由使用的历史译本，我们也会提供。",
@@ -263,7 +261,6 @@
   "support": {
     "docTitle": "支持{project}",
     "description": "如何支持{project}：免费、无广告、开源。",
-    "navLabel": "支持",
     "caption": "支持",
     "headline": "让经典继续自由流传",
     "contactLine": "想用别的方式帮忙，或有问题？请写信至 <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>。",

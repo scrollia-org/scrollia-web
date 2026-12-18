@@ -202,7 +202,6 @@
     "caption": "Privacy",
     "heading": "Informativa sulla privacy",
     "meta": "Scrollia e Scrollia per Android · In vigore dal 5 dicembre 2026",
-    "navLegal": "Legale",
     "summaryTitle": "In sintesi",
     "summary": "Scrollia non ha account, pubblicità né analitiche pubblicitarie. Non vendiamo dati né costruiamo profili dei lettori. La biblioteca, i progressi di lettura e le impostazioni restano sul tuo dispositivo. L’app e il sito contattano <strong>api.scrollia.org</strong> via HTTPS per il catalogo e i download.",
     "controllerTitle": "Titolare e contatti",
@@ -237,7 +236,6 @@
     "description": "Domande frequenti su Scrollia: traduzioni, diritti e lingue.",
     "caption": "Aiuto",
     "heading": "Domande frequenti",
-    "navLabel": "Aiuto",
     "intro": "Risposte brevi su pubblico dominio, traduzioni, diritto d’autore e lingue. Se manca la tua, scrivimi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "aiTitle": "Perché ci sono traduzioni con IA se ne esistono già altre?",
     "ai": "Traduciamo con IA solo quando non c’è una traduzione storica di pubblico dominio digitalizzata, o quando quella esistente resta protetta in molti Paesi. Per <em>Alice</em>, per esempio, la spagnola di Gutiérrez Gili (1927) non è digitalizzata da nessuna parte, e la portoghese di Lobato è ancora protetta negli USA. L’IA prepara il testo. Al momento c’è solo io su Scrollia, quindi rivedo a mano solo le opere che leggo e le lingue che conosco. Se noti qualcosa da sistemare, <a href=\"mailto:contact@scrollia.org\">scrivimi</a>: così si migliora il resto. La traduzione è CC0 (si può copiare e migliorare senza chiedere), è sempre indicata nel colophon, e quando compare un’edizione storica libera la offriamo anche.",
@@ -267,7 +265,6 @@
   "support": {
     "docTitle": "Sostenere {project}",
     "description": "Come sostenere {project}: gratis, senza annunci, open source.",
-    "navLabel": "Sostegno",
     "caption": "Sostegno",
     "headline": "Aiuta i classici a restare liberi",
     "contactLine": "Un altro modo per aiutare, o una domanda? Scrivi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
