@@ -8,10 +8,11 @@ window.DONATIONS_CONFIG = {
   accent: "",
 
 
-  /* Off until the ledger and donation intents exist (docs/BACKLOG.md,
-     «Donaciones reales»): a static address cannot tell which part a donor
-     meant for the fund. Production balance must come from the payment ledger;
-     current is not a live data source. */
+  /* Every donation is a cascade donation: defaultShare % goes to the fund and
+     the page states it as text, the donor does not choose it (docs/DESIGN.md
+     §26.11). Off until Scrollia's income covers its costs (owner decision,
+     2026-12-18) and «Cuentas claras» shows the reserve. Production balance
+     must come from the payment ledger; current is not a live data source. */
   cascade: {
     enabled: false,
     currency: "USD",

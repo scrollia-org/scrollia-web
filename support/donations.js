@@ -6,8 +6,8 @@
   const empty = document.querySelector("#donation-empty");
   let method = null;
   let selectedCrypto = 0;
-  let cascadeOptIn = false;
-  let cascadeShare = Number(config.cascade?.defaultShare) > 0 ? Number(config.cascade.defaultShare) : 20;
+  // Fixed for every donation: shown as text, never chosen per donation (docs/DESIGN.md §26.11).
+  const cascadeShare = Number(config.cascade?.defaultShare) > 0 ? Number(config.cascade.defaultShare) : 20;
   let cascadeShares = null;
 
   const t = (key, fallback) => window.scrolliaI18n?.t(key) ?? fallback;
@@ -335,40 +335,14 @@
     }
 
     const section = element("section", "donation-cascade-option");
-    const check = element("label", "donation-check");
-    const toggle = element("input");
-    toggle.id = "donation-cascade-toggle";
-    toggle.type = "checkbox";
-    toggle.checked = cascadeOptIn;
-    const sentence = element("span");
-    const shareLabel = () => text(t("support.cascadeCheck", "Destinar el {share} % de esta donación al fondo en cascada"),
-      { share: cascadeShare });
-    sentence.textContent = shareLabel();
-    check.append(toggle, sentence);
-    section.append(check);
+    section.append(element("p", "donation-cascade-option__lead", text(t("support.cascadeAlways",
+      "El {share} % de cada donación va al fondo en cascada para las fuentes de Scrollia"), { share: cascadeShare })));
 
     const about = element("details", "donation-disclosure");
     about.append(element("summary", null, t("support.cascadeWhat", "¿Qué es el fondo en cascada?")));
     about.append(element("p", "donation-cascade-option__note", t("support.cascadeHeld",
       "Scrollia recibe la donación y reserva temporalmente esta parte. No sale directamente de tu cartera hacia las fuentes.")));
     const details = element("div", "donation-cascade-option__details");
-    const top = element("div", "donation-cascade-option__top");
-    const shareBox = element("div", "donation-cascade-share-box");
-    const shareText = element("label", "donation-cascade-option__share-label");
-    shareText.htmlFor = "donation-cascade-share";
-    shareText.append(element("span", null, t("support.cascadePart", "Parte destinada al fondo")));
-    const output = element("output", "donation-cascade-option__share", `${cascadeShare} %`);
-    output.htmlFor = "donation-cascade-share";
-    shareText.append(output);
-    const slider = element("input", "donation-cascade-option__slider");
-    slider.id = "donation-cascade-share";
-    slider.type = "range";
-    slider.min = "1";
-    slider.max = "100";
-    slider.step = "1";
-    slider.value = String(cascadeShare);
-    slider.setAttribute("aria-label", t("support.cascadePart", "Parte destinada al fondo"));
-    shareBox.append(shareText, slider);
 
     const current = Math.max(0, Number(config.cascade?.current) || 0);
     const progress = element("div", "donation-cascade-fund");
@@ -382,8 +356,7 @@
     fill.style.width = `${Math.min(100, current * 100 / threshold)}%`;
     track.append(fill);
     progress.append(progressText, track);
-    top.append(shareBox, progress);
-    details.append(top);
+    details.append(progress);
 
     const distribution = element("div", "donation-cascade-distribution");
     distribution.append(
@@ -414,12 +387,6 @@
     about.append(details);
     section.append(about);
 
-    toggle.addEventListener("change", () => { cascadeOptIn = toggle.checked; });
-    slider.addEventListener("input", () => {
-      cascadeShare = Number(slider.value);
-      output.textContent = `${cascadeShare} %`;
-      sentence.textContent = shareLabel();
-    });
     return section;
   }
 

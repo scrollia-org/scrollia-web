@@ -251,35 +251,17 @@
 .donation-compare dd { margin: 0; line-height: 1.5; color: var(--donation-muted); }
 .donation-external { margin: var(--space-sm, 0.5rem) 0 0; font-size: var(--text-caption, 0.75rem); color: var(--donation-muted); }
 
-/* Cascade: a sentence with a checkbox */
+/* Cascade: a fixed share, stated as a sentence (§26.11) */
 .donation-cascade-option {
   margin-top: var(--space-lg, 2rem);
   padding-top: var(--space-md, 1rem);
   border-top: 1px solid var(--donation-border);
 }
 
-.donation-check {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm, 0.5rem);
-  font-family: var(--donation-ui);
-  cursor: pointer;
-}
-
-.donation-check input { width: 1.125rem; height: 1.125rem; margin: 0.2rem 0 0; accent-color: var(--donation-action); }
+.donation-cascade-option__lead { margin: 0; font-family: var(--donation-ui); }
 
 .donation-cascade-option__details { margin-top: var(--space-md, 1rem); }
 
-.donation-cascade-option__top {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg, 2rem);
-  align-items: end;
-}
-
-.donation-cascade-option__share-label { display: flex; justify-content: space-between; gap: var(--space-sm, 0.5rem); }
-.donation-cascade-option__share { color: var(--donation-action); font-weight: 600; font-variant-numeric: tabular-nums; }
-.donation-cascade-option__slider { width: 100%; margin: var(--space-sm, 0.5rem) 0 0; accent-color: var(--donation-action); }
 .donation-cascade-fund__status { margin: 0 0 var(--space-sm, 0.5rem); color: var(--donation-muted); }
 .donation-cascade-option__note { margin: 0 0 var(--space-sm, 0.5rem); line-height: 1.55; color: var(--donation-muted); }
 
@@ -659,8 +641,7 @@
 
 @media (max-width: 640px) {
   .donation-impact__list,
-  .donation-stats,
-  .donation-cascade-option__top { grid-template-columns: 1fr; }
+  .donation-stats { grid-template-columns: 1fr; }
   .donation-impact__list strong { font-size: var(--text-h2, 2rem); }
   .donation-shell { padding: var(--space-xl, 4rem) var(--space-md, 1rem); }
   .donation-card { padding: var(--space-md, 1rem); }
