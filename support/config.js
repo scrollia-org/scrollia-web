@@ -65,15 +65,6 @@ window.DONATIONS_CONFIG = {
 
   paymentLinks: [
     {
-      id: "github",
-      name: "GitHub Sponsors",
-      icon: "github",
-      url: "",
-      kind: "both",
-      noteKey: "support.githubNote",
-      recommended: true,
-    },
-    {
       id: "kofi",
       name: "Ko-fi",
       icon: "kofi",
@@ -88,14 +79,6 @@ window.DONATIONS_CONFIG = {
       url: "",
       kind: "recurring",
       noteKey: "support.liberapayNote",
-    },
-    {
-      id: "stripe",
-      name: "Stripe Payment Link",
-      icon: "stripe",
-      url: "",
-      kind: "one-time",
-      noteKey: "support.stripeNote",
     },
   ],
 

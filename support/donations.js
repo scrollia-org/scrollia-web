@@ -64,10 +64,8 @@
     ethereum: "crypto/eth",
     xmr: "crypto/xmr",
     monero: "crypto/xmr",
-    github: "providers/github",
     kofi: "providers/kofi",
     liberapay: "providers/liberapay",
-    stripe: "providers/stripe",
     wikimediafoundation: "providers/wikimediafoundation",
   };
 
