@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// One header and one footer for every page (docs/DESIGN.md §27).
+// One header and one footer for every page, and one version of each shared
+// stylesheet/script (docs/DESIGN.md §27).
 // The pages stay static HTML (no JS needed to see the navigation, nothing for
 // crawlers to miss); this script copies tools/partials/*.html into them.
 //
@@ -9,7 +10,11 @@
 // Edit tools/partials/, never the <header class="nav"> or <footer class="footer">
 // of a page. {root} is the path to the site root from that page;
 // {current:KEY} marks the link of the section the page belongs to.
-// read.html (reader bar) and 404.html (no app.js) are left out on purpose.
+// read.html (reader bar) and 404.html (no app.js) keep their own header, but
+// get the shared asset versions too.
+//
+// VERSIONS: bump the number when the file changes, so a browser that kept the
+// old copy fetches the new one; every page then asks for the same version.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +30,13 @@ const PAGES = [
   { file: "faq/index.html", root: "../" },
   { file: "privacy/index.html", root: "../" },
 ];
+
+const VERSIONS = { "styles.css": 19, "tokens.css": 2, "i18n.js": 2 };
+const ASSET_ONLY = [{ file: "read.html" }, { file: "404.html" }];
+const ASSET = new RegExp(
+  `((?:href|src)="(?:\\.\\./|/)?)(${Object.keys(VERSIONS).map((f) => f.replace(".", "\\.")).join("|")})(?:\\?v=\\d+)?"`,
+  "g",
+);
 
 const BLOCKS = [
   { pattern: /^([ \t]*)<header class="nav">[\s\S]*?<\/header>/m, source: partial("header.html") },
@@ -42,17 +54,17 @@ function fill(source, page, indent) {
 
 const check = process.argv.includes("--check");
 let stale = 0;
-for (const page of PAGES) {
+for (const page of [...PAGES, ...ASSET_ONLY]) {
   const path = join(site, page.file);
   const before = readFileSync(path, "utf8");
-  let after = before;
-  for (const block of BLOCKS) {
+  let after = before.replace(ASSET, (_, prefix, name) => `${prefix}${name}?v=${VERSIONS[name]}"`);
+  for (const block of page.root ? BLOCKS : []) {
     if (!block.pattern.test(after)) throw new Error(`${page.file}: block not found (${block.pattern})`);
     after = after.replace(block.pattern, (_, indent) => fill(block.source, page, indent));
   }
   if (after === before) continue;
   stale += 1;
-  if (check) console.error(`${page.file}: header/footer out of date`);
+  if (check) console.error(`${page.file}: header, footer or asset versions out of date`);
   else writeFileSync(path, after);
   if (!check) console.log(`updated ${page.file}`);
 }

@@ -73,7 +73,7 @@ node tools/layout.mjs          # rewrite the pages
 node tools/layout.mjs --check  # exit 1 if a page is out of date
 ```
 
-`read.html` (reader bar) and `404.html` (no `app.js`) are left out on purpose.
+`read.html` (reader bar) and `404.html` (no `app.js`) keep their own header. The same script keeps one `?v=N` for `styles.css`, `tokens.css` and `i18n.js` on every page, including those two: bump the number in `VERSIONS` when one of those files changes.
 
 ## Screenshots
 
