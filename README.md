@@ -52,7 +52,7 @@ The service worker uses a network-first strategy. EPUB chunks are cached by byte
 
 `sitemap.xml` lists every work page. In the monorepo it is regenerated from
 the API catalog on each production deploy (`./scripts/deploy-prod.sh` →
-`python3 -m pipeline.sitemap`). Against a live API only:
+`python3 sitemap.py`). Against a live API only:
 
 ```bash
 API=https://api.scrollia.org node tools/sitemap.mjs
