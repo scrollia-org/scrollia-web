@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One header and one footer for every page, and one version of each shared
+// One head, one header and one footer for every page, and one version of each shared
 // stylesheet/script (docs/DESIGN.md §27).
 // The pages stay static HTML (no JS needed to see the navigation, nothing for
 // crawlers to miss); this script copies tools/partials/*.html into them.
@@ -7,11 +7,11 @@
 //   node tools/layout.mjs          rewrite the pages
 //   node tools/layout.mjs --check  exit 1 if any page is out of date
 //
-// Edit tools/partials/, never the <header class="nav"> or <footer class="footer">
-// of a page. {root} is the path to the site root from that page;
+// Edit tools/partials/, never the block between the "shared head" comments, the
+// <header class="nav"> or the <footer class="footer"> of a page. {root} is the path to the site root from that page;
 // {current:KEY} marks the link of the section the page belongs to.
-// read.html (reader bar) and 404.html (no app.js) keep their own header, but
-// get the shared asset versions too.
+// 404.html (no app.js) takes only the head, and read.html (reader bar, its own
+// theme colours) only the shared asset versions.
 //
 // VERSIONS: bump the number when the file changes, so a browser that kept the
 // old copy fetches the new one; every page then asks for the same version.
@@ -29,18 +29,20 @@ const PAGES = [
   { file: "support/index.html", root: "../", current: "support" },
   { file: "faq/index.html", root: "../" },
   { file: "privacy/index.html", root: "../" },
+  { file: "404.html", root: "/", only: "head" }, // served for any path: absolute links
+  { file: "read.html", only: "versions" },
 ];
 
 const VERSIONS = { "styles.css": 19, "tokens.css": 2, "i18n.js": 2 };
-const ASSET_ONLY = [{ file: "read.html" }, { file: "404.html" }];
 const ASSET = new RegExp(
-  `((?:href|src)="(?:\\.\\./|/)?)(${Object.keys(VERSIONS).map((f) => f.replace(".", "\\.")).join("|")})(?:\\?v=\\d+)?"`,
+  `((?:href|src)="(?:\\.{0,2}/)?)(${Object.keys(VERSIONS).map((f) => f.replace(".", "\\.")).join("|")})(?:\\?v=\\d+)?"`,
   "g",
 );
 
 const BLOCKS = [
-  { pattern: /^([ \t]*)<header class="nav">[\s\S]*?<\/header>/m, source: partial("header.html") },
-  { pattern: /^([ \t]*)<footer class="footer">[\s\S]*?<\/footer>/m, source: partial("footer.html") },
+  { name: "head", pattern: /^([ \t]*)<!-- shared head -->[\s\S]*?<!-- \/shared head -->/m, source: partial("head.html") },
+  { name: "header", pattern: /^([ \t]*)<header class="nav">[\s\S]*?<\/header>/m, source: partial("header.html") },
+  { name: "footer", pattern: /^([ \t]*)<footer class="footer">[\s\S]*?<\/footer>/m, source: partial("footer.html") },
 ];
 
 function fill(source, page, indent) {
@@ -54,17 +56,18 @@ function fill(source, page, indent) {
 
 const check = process.argv.includes("--check");
 let stale = 0;
-for (const page of [...PAGES, ...ASSET_ONLY]) {
+for (const page of PAGES) {
   const path = join(site, page.file);
   const before = readFileSync(path, "utf8");
-  let after = before.replace(ASSET, (_, prefix, name) => `${prefix}${name}?v=${VERSIONS[name]}"`);
-  for (const block of page.root ? BLOCKS : []) {
+  let after = before;
+  for (const block of BLOCKS.filter(({ name }) => !page.only || page.only === name)) {
     if (!block.pattern.test(after)) throw new Error(`${page.file}: block not found (${block.pattern})`);
     after = after.replace(block.pattern, (_, indent) => fill(block.source, page, indent));
   }
+  after = after.replace(ASSET, (_, prefix, name) => `${prefix}${name}?v=${VERSIONS[name]}"`);
   if (after === before) continue;
   stale += 1;
-  if (check) console.error(`${page.file}: header, footer or asset versions out of date`);
+  if (check) console.error(`${page.file}: head, header, footer or asset versions out of date`);
   else writeFileSync(path, after);
   if (!check) console.log(`updated ${page.file}`);
 }
