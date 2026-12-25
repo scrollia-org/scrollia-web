@@ -42,6 +42,12 @@ The API must support cross-origin requests and EPUB byte ranges, including `Rang
 
 Curating content must not require changing the web client. Do not hardcode catalog titles, language counts, or work counts.
 
+## Optional account
+
+Reading, downloading and rating never need an account. `session.js` holds the session and sends nothing without one; `account.html` signs in with an e-mailed code and shows the reader's books and data; `comments.js` shows the public comments of a work. Positions stay in this browser as always, and with a session they are merged with the account when a page opens and when leaving the reader: the latest reading wins. Signing out removes them from the browser.
+
+To try it, run the API with `SCROLLIA_ACCOUNTS_CONSOLE=1`: sign-in codes appear in its terminal.
+
 ## Offline support
 
 Every new runtime file (HTML, JavaScript, CSS, translation, font, or image) must also be added to `PRECACHE` in `sw.js`, or it will not be available offline. Files under `tools/` are development-only and are not precached.
