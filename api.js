@@ -23,6 +23,12 @@ export function uiLang() {
   return window.scrolliaI18n?.lang() ?? document.documentElement.lang;
 }
 
+/* The interface language without script or region: "zh-Hans" → "zh". It is how
+   the API labels editions and titles. */
+export function uiBase() {
+  return uiLang().split("-")[0];
+}
+
 /* Plural key (`works.one`, `works.other`…) with {n} already formatted. */
 export function plural(key, n) {
   const lang = uiLang();
@@ -189,6 +195,20 @@ export function bookCard(work) {
     link.append(element("p", "book__reads", plural("work.reads", work.reads)));
   }
   return link;
+}
+
+/* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:
+   Rendered into English Prose…"; cards and covers use the short title, while
+   the work page shows the full one. */
+export const shortTitle = (title) => title.split(/[;:]\s/)[0];
+
+/* Empty cards that hold a shelf's space while its books load. */
+export function shelfPlaceholders(count) {
+  return Array.from({ length: count }, () => {
+    const placeholder = element("div", "book book--placeholder");
+    placeholder.append(element("span", "cover-placeholder"));
+    return placeholder;
+  });
 }
 
 /* Mark a node with the book's language so typography and direction match the text. */

@@ -1,7 +1,7 @@
 /* Scrollia · live catalog. Counts, languages, shelves and hero covers come from
    the API (GET /site): curating the catalog requires no web changes. */
 
-import { api, t, uiLang, plural, element, bookCard, bookCover } from "./api.js";
+import { api, t, uiLang, uiBase, plural, languageName, shortTitle, shelfPlaceholders, bookCard, bookCover } from "./api.js";
 
 const SHELF_SIZE = 12;
 const HERO_SIZE = 3;
@@ -53,8 +53,7 @@ function renderCount() {
   const codes = Object.keys(site.languages);
   let languages;
   if (codes.length <= 4) {
-    const names = new Intl.DisplayNames([lang], { type: "language" });
-    languages = new Intl.ListFormat(lang, { type: "conjunction" }).format(codes.map((c) => names.of(c)));
+    languages = new Intl.ListFormat(lang, { type: "conjunction" }).format(codes.map(languageName));
   } else {
     languages = t("catalog.languagesMany", "{n}").replace("{n}", new Intl.NumberFormat(lang).format(codes.length));
   }
@@ -72,11 +71,7 @@ function showLoading() {
   countLine.textContent = t("catalog.loading", "Cargando catálogo…");
   countLine.hidden = false;
   shelf.setAttribute("aria-busy", "true");
-  shelf.replaceChildren(...Array.from({ length: SHELF_SIZE }, () => {
-    const placeholder = element("div", "book book--placeholder");
-    placeholder.append(element("span", "cover-placeholder"));
-    return placeholder;
-  }));
+  shelf.replaceChildren(...shelfPlaceholders(SHELF_SIZE));
 }
 
 function showError() {
@@ -88,25 +83,15 @@ function showError() {
   hero.classList.add("hero--plain");
 }
 
-function edition(work, lang) {
-  return {
-    ...work,
-    title: work.titles[lang].split(/[;:]\s/)[0],
-    titleLang: lang,
-    language: lang,
-    original_cover: work.covers?.[lang] ?? work.original_cover,
-  };
-}
-
 /* Prefer the edition in the UI language (title, badge, cover). If there is
    only a localized work.titles label, keep the book language on the badge. */
 function inUiLanguage(work) {
-  const lang = uiLang().split("-")[0];
-  if (work.covers?.[lang] && work.titles?.[lang]) return edition(work, lang);
-  if (work.titles?.[lang]) {
-    return { ...work, title: work.titles[lang].split(/[;:]\s/)[0], titleLang: lang };
-  }
-  return work;
+  const lang = uiBase();
+  const title = work.titles?.[lang];
+  if (!title) return work;
+  const localized = { ...work, title: shortTitle(title), titleLang: lang };
+  const cover = work.covers?.[lang];
+  return cover ? { ...localized, language: lang, original_cover: cover } : localized;
 }
 
 function forShelf(work) {

@@ -8,7 +8,18 @@ const HTML_LANG = { zh: "zh-Hans" };
 const select = document.querySelector(".nav__lang");
 
 let current = {};
-let currentLang = DEFAULT;
+
+/* Known before the strings load, so other scripts can already ask for it. */
+const initial = (() => {
+  try {
+    const saved = localStorage.getItem("scrollia-lang");
+    if (saved) return SUPPORTED.includes(saved) ? saved : DEFAULT;
+  } catch (_) {}
+  const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || DEFAULT])
+    .map((tag) => tag.split("-")[0]);
+  return browser.find((lang) => SUPPORTED.includes(lang)) ?? DEFAULT;
+})();
+let currentLang = HTML_LANG[initial] ?? initial;
 
 async function loadStrings(lang) {
   const base = document.documentElement.dataset.i18nBase || "lang";
@@ -65,15 +76,5 @@ window.scrolliaI18n = {
 };
 
 select?.addEventListener("change", () => setLang(select.value));
-
-const initial = (() => {
-  try {
-    const saved = localStorage.getItem("scrollia-lang");
-    if (saved) return saved;
-  } catch (_) {}
-  const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || DEFAULT])
-    .map((tag) => tag.split("-")[0]);
-  return browser.find((lang) => SUPPORTED.includes(lang)) ?? DEFAULT;
-})();
 
 setLang(initial);

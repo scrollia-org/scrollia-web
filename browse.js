@@ -3,7 +3,7 @@
    from GET /categories. The URL stores all state (?q=…&lang=…&genre=…&sort=…&page=…)
    so it can be shared; page changes add history entries for Back navigation. */
 
-import { api, t, plural, endonym, displayName, element, bookCard } from "./api.js";
+import { api, t, uiBase, plural, endonym, displayName, element, shortTitle, shelfPlaceholders, bookCard } from "./api.js";
 
 const PAGE_SIZE = 24; // Multiple of common grid columns (4/6); avoids a short last row looking final
 const DEBOUNCE = 250;
@@ -45,14 +45,6 @@ function pageFrom(search) {
   return Number.isFinite(n) && n > 0 ? n : 1;
 }
 
-function preferredUiLang() {
-  try {
-    return (localStorage.getItem("scrollia-lang") || navigator.language || "es").slice(0, 2);
-  } catch (_) {
-    return (navigator.language || "es").slice(0, 2);
-  }
-}
-
 function sameLangs(a, b) {
   return a.size === b.size && [...a].every((lang) => b.has(lang));
 }
@@ -72,17 +64,12 @@ function applyUiDefault(lang) {
   return true;
 }
 
-/* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:
-   Rendered into English Prose…"; cards and covers use the short title, while
-   the work page shows the full one. */
-const shortTitle = (title) => title.split(/[;:]\s/)[0];
-
 /* /books promotes the edition in the requested language: language and cover
    belong to that edition. The card title prefers work.titles in the UI
    language so a Chinese-only work still reads clearly in Spanish. */
 function toWork(result) {
   const edition = result.editions.find((e) => e.id === result.id) ?? result.editions[0];
-  const ui = preferredUiLang();
+  const ui = uiBase();
   const label = result.titles?.[ui] ?? result.title;
   return {
     id: result.edition_ids?.[0] ?? result.id,
@@ -125,11 +112,7 @@ function showLoading() {
   shelf.hidden = false;
   countLine.textContent = t("catalog.loading", "Cargando catálogo…");
   shelf.setAttribute("aria-busy", "true");
-  shelf.replaceChildren(...Array.from({ length: PAGE_SIZE }, () => {
-    const placeholder = element("div", "book book--placeholder");
-    placeholder.append(element("span", "cover-placeholder"));
-    return placeholder;
-  }));
+  shelf.replaceChildren(...shelfPlaceholders(PAGE_SIZE));
 }
 
 const lastPage = () => Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
@@ -382,7 +365,7 @@ document.addEventListener("scrollia:lang", (event) => {
 
 async function init() {
   await loadLanguages();
-  applyUiDefault(preferredUiLang());
+  applyUiDefault(uiBase());
   syncChecks();
   initialized = true;
   load();
