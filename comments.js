@@ -14,7 +14,8 @@ const more = section.querySelector(".comments__more");
 const { name: nameInput, text: textInput } = form.elements;
 
 let workId = null;
-let comments = null; // null until loaded
+let top = []; // The best voted, shown first
+let comments = null; // The others, newest first; null until loaded
 let next = null;
 let account = null; // { name } once known
 let message = null; // [key, Spanish fallback]
@@ -54,8 +55,54 @@ function twoStepButton(label, question, action) {
   return button;
 }
 
+/* Votes: one per reader, withdrawn by pressing again. The list keeps its order
+   until the next visit, so nothing jumps under the finger. */
+function voteControl(comment) {
+  const box = element("span", "comments__votes");
+  const button = (value, label, path) => {
+    const node = element("button", "comments__vote");
+    node.type = "button";
+    node.setAttribute("aria-label", label);
+    node.setAttribute("aria-pressed", String(comment.my_vote === value));
+    node.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+    node.disabled = comment.mine;
+    node.addEventListener("click", () => vote(comment, value));
+    return node;
+  };
+  const score = element("span", "comments__score", new Intl.NumberFormat(uiLang(), { signDisplay: "negative" }).format(comment.score));
+  score.setAttribute("aria-label", t("comments.score", "Puntuación: {n}").replace("{n}", score.textContent));
+  score.setAttribute("role", "img");
+  box.append(
+    button(1, t("comments.voteUp", "Votar a favor"), "m6 14.5 6-6 6 6"),
+    score,
+    button(-1, t("comments.voteDown", "Votar en contra"), "m6 9.5 6 6 6-6"),
+  );
+  return box;
+}
+
+async function vote(comment, value) {
+  if (!signedIn()) {
+    location.href = signIn.querySelector("a").href;
+    return;
+  }
+  message = null;
+  try {
+    const result = await accountApi(`/comments/${comment.id}/vote`, {
+      method: "PUT", body: { value: comment.my_vote === value ? 0 : value },
+    });
+    Object.assign(comment, result);
+    if (result.hidden) message = ["comments.hidden", "El comentario se ha ocultado por los votos en contra."];
+  } catch (error) {
+    message = ERRORS[error.reason] ?? FAILED;
+  }
+  render();
+  list.querySelector(`[data-comment="${comment.id}"] [aria-label="${value > 0
+    ? t("comments.voteUp", "Votar a favor") : t("comments.voteDown", "Votar en contra")}"]`)?.focus();
+}
+
 function commentItem(comment) {
-  const item = element("li");
+  const item = element("li", top.includes(comment) ? "is-top" : "");
+  item.dataset.comment = comment.id;
   const by = element("p", "comments__by");
   const date = element("time", null, new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium" })
     .format(new Date(comment.created_at)));
@@ -63,16 +110,20 @@ function commentItem(comment) {
   const name = element("strong", null, comment.name);
   name.dir = "auto";
   by.append(name, " · ", date);
+  if (top.includes(comment)) by.append(" · ", element("span", "comments__top", t("comments.top", "Destacado")));
   const text = element("p", "comments__text", comment.text);
   text.dir = "auto";
+  const actions = element("div", "comments__actions");
+  item.append(by, text, actions);
+  actions.append(voteControl(comment));
   if (comment.reported) {
-    item.append(by, text, element("p", "form__status", t("comments.reported", "Gracias. Lo revisaremos.")));
+    actions.append(element("span", "form__status", t("comments.reported", "Gracias. Lo revisaremos.")));
     return item;
   }
-  item.append(by, text, comment.mine
+  actions.append(comment.mine
     ? twoStepButton(t("comments.delete", "Eliminar"), t("comments.deleteAsk", "¿Eliminar este comentario?"), async () => {
       await accountApi(`/comments/${comment.id}`, { method: "DELETE" });
-      comments = comments.filter((other) => other !== comment);
+      comment.hidden = true;
     })
     : twoStepButton(t("comments.report", "Denunciar"), t("comments.reportAsk", "¿Denunciar este comentario?"), async () => {
       await accountApi(`/comments/${comment.id}/report`, { method: "POST" });
@@ -89,18 +140,25 @@ function render() {
   form.hidden = !account;
   nameField.hidden = Boolean(account?.name);
   nameInput.required = !nameField.hidden;
-  list.replaceChildren(...(comments ?? []).map(commentItem));
+  const visible = [...top, ...(comments ?? [])].filter((comment) => !comment.hidden);
+  list.replaceChildren(...visible.map(commentItem));
   more.hidden = !next;
   status.textContent = message
     ? t(...message)
-    : comments?.length === 0 ? t("comments.none", "Aún no hay comentarios.") : "";
+    : comments && !visible.length ? t("comments.none", "Aún no hay comentarios.") : "";
 }
 
 async function load(before) {
   message = null;
   try {
     const page = await accountApi(`/works/${workId}/comments${before ? `?before=${before}` : ""}`);
-    comments = before ? [...comments, ...page.comments] : page.comments;
+    if (before) {
+      // A vote between two pages can move a comment from one group to the other.
+      const shown = new Set([...top, ...comments].map((comment) => comment.id));
+      comments = [...comments, ...page.comments.filter((comment) => !shown.has(comment.id))];
+    } else {
+      ({ top, comments } = page);
+    }
     next = page.next;
   } catch (_) {
     message = ["comments.loadError", "No pudimos cargar los comentarios."];
@@ -125,7 +183,7 @@ form.addEventListener("submit", async (event) => {
   try {
     if (!account.name) account = await accountApi("/account", { method: "PUT", body: { name: nameInput.value } });
     const page = await accountApi(`/works/${workId}/comments`, { method: "POST", body: { text: textInput.value } });
-    ({ comments, next } = page);
+    ({ top, comments, next } = page);
     textInput.value = "";
   } catch (error) {
     message = ERRORS[error.reason] ?? FAILED;

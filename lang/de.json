@@ -175,7 +175,12 @@
     "reportAsk": "Diesen Kommentar melden?",
     "reported": "Danke. Wir sehen ihn uns an.",
     "tooMany": "Du hast in kurzer Zeit viel kommentiert. Versuche es in einer Stunde wieder.",
-    "loadError": "Die Kommentare konnten nicht geladen werden."
+    "loadError": "Die Kommentare konnten nicht geladen werden.",
+    "top": "Hervorgehoben",
+    "score": "Punktzahl: {n}",
+    "voteUp": "Dafür stimmen",
+    "voteDown": "Dagegen stimmen",
+    "hidden": "Der Kommentar wurde durch Gegenstimmen ausgeblendet."
   },
   "account": {
     "docTitle": "Dein Konto — Scrollia",
@@ -271,7 +276,7 @@
     "ratingsTitle": "Öffentliche Bewertungen",
     "ratings": "Beim Bewerten erzeugt der Browser ein zufälliges Token und speichert es lokal. Der Server speichert nur dessen Hash, das Werk, die Sterne und die Zeitpunkte von Erstellung und Änderung. Wir verlangen weder Konto, Name noch E-Mail und verknüpfen die Bewertung nicht mit deiner IP. Du kannst sie im selben Browser ändern oder entfernen; nach dem Löschen der Website-Daten verlierst du die Kontrolle über die frühere Stimme. Alle sehen Durchschnitt und Anzahl, nie eine Liste der Bewertenden.",
     "accountTitle": "Freiwilliges Konto und Kommentare",
-    "account": "Wenn Sie im Web ein Konto anlegen, speichern wir Ihre E-Mail-Adresse, den von Ihnen gewählten öffentlichen Namen, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare und offenen Sitzungen. Wir verwenden sie nur für die Anmeldung, um Ihre Bücher in anderen Browsern fortzuführen und um Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Ihre Adresse wird nie angezeigt oder für Werbung genutzt; der Anbieter, der die Anmeldecodes versendet, erhält sie. Kommentare sind unter Ihrem Namen öffentlich; gemeldete können wir ausblenden. Eine Sitzung läuft nach 90 Tagen ohne Nutzung ab. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; Sicherungskopien werden innerhalb von 30 Tagen gelöscht. Die Android-App verwendet keine Konten. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
+    "account": "Wenn Sie im Web ein Konto anlegen, speichern wir Ihre E-Mail-Adresse, den von Ihnen gewählten öffentlichen Namen, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare, Stimmen und offenen Sitzungen. Wir verwenden sie nur für die Anmeldung, um Ihre Bücher in anderen Browsern fortzuführen und um Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Ihre Adresse wird nie angezeigt oder für Werbung genutzt; der Anbieter, der die Anmeldecodes versendet, erhält sie. Kommentare sind unter Ihrem Namen öffentlich; solche mit vielen Gegenstimmen werden ausgeblendet, und gemeldete können wir ausblenden. Eine Sitzung läuft nach 90 Tagen ohne Nutzung ab. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; Sicherungskopien werden innerhalb von 30 Tagen gelöscht. Die Android-App verwendet keine Konten. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
     "donationsTitle": "Spenden",
     "donations": "Die Unterstützungsseite erzeugt QR-Codes in deinem Browser und verbindet nie dein Wallet. Zahlungsdienste öffnen sich als externe Seiten und verarbeiten deine Angaben nach ihren eigenen Richtlinien. Wir erhalten keine Kartendaten. Krypto-Adressen sind öffentlich und ihre Transaktionen können auf der Blockchain sichtbar und verknüpfbar sein; sie sind nicht unbedingt anonym.",
     "countryTitle": "Land und Katalog",

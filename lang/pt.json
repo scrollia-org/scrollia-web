@@ -177,7 +177,12 @@
     "reportAsk": "Denunciar este comentário?",
     "reported": "Obrigado. Vamos analisá-lo.",
     "tooMany": "Comentaste muito em pouco tempo. Tenta daqui a uma hora.",
-    "loadError": "Não conseguimos carregar os comentários."
+    "loadError": "Não conseguimos carregar os comentários.",
+    "top": "Em destaque",
+    "score": "Pontuação: {n}",
+    "voteUp": "Votar a favor",
+    "voteDown": "Votar contra",
+    "hidden": "O comentário foi ocultado pelos votos contra."
   },
   "account": {
     "docTitle": "A tua conta — Scrollia",
@@ -273,7 +278,7 @@
     "ratingsTitle": "Avaliações públicas",
     "ratings": "Ao avaliar uma obra, o navegador cria um token aleatório e guarda-o localmente. O servidor armazena apenas o seu hash, a obra, as estrelas e as datas de criação e atualização. Não pedimos conta, nome ou email nem associamos a avaliação ao teu IP. Podes alterá-la ou removê-la no mesmo navegador; ao apagar os seus dados, perdes o controlo do voto anterior. Todos veem a média e o total, nunca a lista de votantes.",
     "accountTitle": "Conta opcional e comentários",
-    "account": "Se criar uma conta na web, guardamos o seu email, o nome público que escolher, os livros que lê com a posição e a data da última leitura, os seus comentários e as sessões abertas. Usamo-los apenas para iniciar sessão, para acompanhar os seus livros noutros navegadores e para publicar os seus comentários; a base legal é o seu consentimento. O seu email nunca é mostrado nem usado para publicidade; recebe-o o fornecedor que envia os códigos de acesso. Os comentários são públicos com o seu nome; podemos ocultar os que forem denunciados. Uma sessão expira após 90 dias sem uso. Na <a href=\"../account.html\">sua conta</a> pode transferir os seus dados ou eliminá-la com todo o conteúdo; as cópias de segurança são apagadas no prazo máximo de 30 dias. A app Android não usa contas. Para criar uma conta deve ter pelo menos 16 anos.",
+    "account": "Se criar uma conta na web, guardamos o seu email, o nome público que escolher, os livros que lê com a posição e a data da última leitura, os seus comentários, os seus votos e as sessões abertas. Usamo-los apenas para iniciar sessão, para acompanhar os seus livros noutros navegadores e para publicar os seus comentários; a base legal é o seu consentimento. O seu email nunca é mostrado nem usado para publicidade; recebe-o o fornecedor que envia os códigos de acesso. Os comentários são públicos com o seu nome; os que recebem muitos votos contra são ocultados e podemos ocultar os que forem denunciados. Uma sessão expira após 90 dias sem uso. Na <a href=\"../account.html\">sua conta</a> pode transferir os seus dados ou eliminá-la com todo o conteúdo; as cópias de segurança são apagadas no prazo máximo de 30 dias. A app Android não usa contas. Para criar uma conta deve ter pelo menos 16 anos.",
     "donationsTitle": "Doações",
     "donations": "A página de apoio gera os QR no teu navegador e nunca liga a tua carteira. Os serviços de pagamento abrem como sites externos e tratam os dados que lhes deres segundo as próprias políticas. Não recebemos os dados do teu cartão. Os endereços cripto são públicos e as suas transações podem ser visíveis e ligáveis na blockchain; não são necessariamente anónimas.",
     "countryTitle": "País e catálogo",

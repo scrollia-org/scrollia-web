@@ -175,7 +175,12 @@
     "reportAsk": "Segnalare questo commento?",
     "reported": "Grazie. Lo esamineremo.",
     "tooMany": "Hai commentato molto in poco tempo. Riprova tra un’ora.",
-    "loadError": "Impossibile caricare i commenti."
+    "loadError": "Impossibile caricare i commenti.",
+    "top": "In evidenza",
+    "score": "Punteggio: {n}",
+    "voteUp": "Vota a favore",
+    "voteDown": "Vota contro",
+    "hidden": "Il commento è stato nascosto dai voti contrari."
   },
   "account": {
     "docTitle": "Il tuo account — Scrollia",
@@ -271,7 +276,7 @@
     "ratingsTitle": "Valutazioni pubbliche",
     "ratings": "Quando valuti un’opera, il browser crea un token casuale e lo conserva localmente. Il server memorizza solo il suo hash, l’opera, le stelle e le date di creazione e aggiornamento. Non chiediamo account, nome o email e non associamo la valutazione al tuo IP. Puoi cambiarla o rimuoverla dallo stesso browser; cancellandone i dati perdi il controllo del voto precedente. Tutti vedono media e totale, mai l’elenco dei votanti.",
     "accountTitle": "Account facoltativo e commenti",
-    "account": "Se crei un account sul web, conserviamo il tuo indirizzo e-mail, il nome pubblico che scegli, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti e le sessioni aperte. Li usiamo solo per farti accedere, per seguire i tuoi libri in altri browser e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. Il tuo indirizzo non viene mai mostrato né usato per pubblicità; lo riceve il fornitore che invia i codici di accesso. I commenti sono pubblici con il tuo nome; possiamo nascondere quelli segnalati. Una sessione scade dopo 90 giorni senza utilizzo. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; le copie di sicurezza vengono cancellate entro 30 giorni. L’app Android non usa account. Per creare un account devi avere almeno 16 anni.",
+    "account": "Se crei un account sul web, conserviamo il tuo indirizzo e-mail, il nome pubblico che scegli, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti, i tuoi voti e le sessioni aperte. Li usiamo solo per farti accedere, per seguire i tuoi libri in altri browser e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. Il tuo indirizzo non viene mai mostrato né usato per pubblicità; lo riceve il fornitore che invia i codici di accesso. I commenti sono pubblici con il tuo nome; quelli con molti voti contrari vengono nascosti e possiamo nascondere quelli segnalati. Una sessione scade dopo 90 giorni senza utilizzo. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; le copie di sicurezza vengono cancellate entro 30 giorni. L’app Android non usa account. Per creare un account devi avere almeno 16 anni.",
     "donationsTitle": "Donazioni",
     "donations": "La pagina di sostegno genera i QR nel tuo browser e non collega mai il tuo portafoglio. I servizi di pagamento si aprono come siti esterni e trattano i dati che fornisci secondo le proprie informative. Non riceviamo i dati della tua carta. Gli indirizzi cripto sono pubblici e le loro transazioni possono essere visibili e collegabili sulla blockchain; non sono necessariamente anonime.",
     "countryTitle": "Paese e catalogo",
