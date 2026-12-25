@@ -3,7 +3,7 @@
    It shows one edition in the reader's language, with a selector to change it. */
 
 import {
-  api, t, uiLang, plural, percent, endonym, languageName, element, fill, inLang,
+  api, t, uiLang, uiBase, plural, percent, endonym, languageName, element, fill, inLang,
   readingProgress, readerUrl, FINISHED, displayName, bookCover, authorLabel, isAnonymous,
 } from "./api.js";
 
@@ -142,7 +142,7 @@ function joined(parts) {
    interface language but unsupported by the interface come first: with an
    Italian browser and an English interface, an Italian edition opens in Italian. */
 function preferredEdition() {
-  const ui = baseLang(uiLang());
+  const ui = uiBase();
   const supported = window.scrolliaI18n?.supported ?? [];
   const browser = (navigator.languages ?? []).map(baseLang);
   const at = browser.indexOf(ui);
@@ -168,7 +168,7 @@ function selectedEdition() {
 /* UI label: work.titles[ui] → edition in the UI language → canonical title.
    Edition / EPUB titles stay on the language selector and the reader. */
 function displayTitle() {
-  const ui = baseLang(uiLang());
+  const ui = uiBase();
   if (work.titles?.[ui]) return { text: work.titles[ui], lang: ui };
   const edition = preferredEdition();
   return edition.language === ui
@@ -178,7 +178,7 @@ function displayTitle() {
 
 function chosenSynopsis() {
   const all = work.descriptions?.length ? work.descriptions : work.description ? [work.description] : [];
-  const want = baseLang(uiLang());
+  const want = uiBase();
   return all.find((d) => d.lang === want)
     ?? all.find((d) => d.lang === work.description?.lang)
     ?? all[0]
@@ -333,7 +333,7 @@ function renderSynopsis() {
   synopsis.hidden = !chosen;
   if (!chosen) return;
 
-  const want = baseLang(uiLang());
+  const want = uiBase();
   note.hidden = chosen.lang === want;
   note.textContent = t("work.synopsisIn", "{language}").replace("{language}", languageName(chosen.lang));
 

@@ -38,8 +38,10 @@ function card(entry) {
   return item;
 }
 
+const inProgress = () => readingList().filter((r) => r.fraction < FINISHED).slice(0, MAX);
+
 function render() {
-  const reading = readingList().filter((r) => r.fraction < FINISHED).slice(0, MAX);
+  const reading = inProgress();
   section.hidden = !reading.length;
   rail.replaceChildren(...reading.map(card));
 }
@@ -48,7 +50,7 @@ let refreshing = false;
 
 async function refresh() {
   if (refreshing) return;
-  const reading = readingList().filter((r) => r.fraction < FINISHED).slice(0, MAX);
+  const reading = inProgress();
   if (!reading.length) return;
   refreshing = true;
   try {
