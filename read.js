@@ -31,7 +31,6 @@ const settings = document.getElementById("settings");
 const sizeRange = settings.querySelector(".size__range");
 const sizeValue = settings.querySelector(".size__value");
 const swatches = settings.querySelectorAll("[data-reader-option]");
-const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
 /* Height below the toolbar for the position indicator; matches scroll-margin-top. */
 const LINE = 72;
@@ -56,32 +55,17 @@ function store(key, value) {
   try { localStorage.setItem(key, value); } catch (_) {}
 }
 
-/* ---------- appearance: one theme decision shared with the site ---------- */
+/* ---------- appearance: theme-boot.js decides, as on the rest of the site ---------- */
 
-function applyReaderTheme(theme) {
-  root.dataset.readerTheme = theme;
-  root.dataset.theme = theme === "night" ? "dark" : theme === "amoled" ? "amoled" : "light";
-  swatches.forEach((s) => s.setAttribute("aria-checked", String(s.dataset.readerOption === theme)));
+function showTheme() {
+  swatches.forEach((s) => s.setAttribute("aria-checked", String(s.dataset.readerOption === root.dataset.readerTheme)));
 }
 
 swatches.forEach((swatch) => {
-  swatch.addEventListener("click", () => {
-    const theme = swatch.dataset.readerOption;
-    const siteTheme = theme === "night" ? "dark" : theme === "amoled" ? "amoled" : "light";
-    store("scrollia-theme", siteTheme);
-    if (theme === "paper" || theme === "sepia") store("scrollia-reader-theme", theme);
-    applyReaderTheme(theme);
-  });
+  swatch.addEventListener("click", () => window.scrolliaTheme.chooseReader(swatch.dataset.readerOption));
 });
-
-systemDark.addEventListener("change", (event) => {
-  const pref = stored("scrollia-theme");
-  if (pref && pref !== "auto") return;
-  root.dataset.themePref = pref || "auto";
-  applyReaderTheme(event.matches ? "night" : stored("scrollia-reader-theme") === "sepia" ? "sepia" : "paper");
-});
-
-applyReaderTheme(root.dataset.readerTheme);
+document.addEventListener("scrollia:theme", showTheme);
+showTheme();
 
 /* ---------- size: the text behind the sheet is the preview ---------- */
 
@@ -193,8 +177,10 @@ function anchorAt() {
   return current;
 }
 
+const atEnd = () => scrollY + innerHeight >= root.scrollHeight - 2;
+
 function fraction() {
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) return 1;
+  if (atEnd()) return 1;
   const r = blocks[current]?.getBoundingClientRect();
   if (!r) return 0;
   const within = r.height ? Math.min(1, Math.max(0, (LINE - r.top) / r.height)) : 0;
@@ -214,8 +200,7 @@ function chapterAt(i) {
    entries are chapters (plus parts in Moby Dick and Don Quixote). */
 function chapterStep(step) {
   if (step > 0) {
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    return atEnd ? null : toc.find((entry) => entry.block > current) ?? null;
+    return atEnd() ? null : toc.find((entry) => entry.block > current) ?? null;
   }
   const chapter = chapterAt(current);
   if (!chapter) return null;

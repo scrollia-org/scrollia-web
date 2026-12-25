@@ -73,7 +73,7 @@ node tools/layout.mjs          # rewrite the pages
 node tools/layout.mjs --check  # exit 1 if a page is out of date
 ```
 
-`404.html` (no `app.js`) shares only the head, and `read.html` (reader bar) keeps its own. The same script keeps one `?v=N` for `styles.css`, `tokens.css` and `i18n.js` on every page, including those two: bump the number in `VERSIONS` when one of those files changes.
+`404.html` (no `app.js`) shares only the head, and `read.html` (reader bar) keeps its own. The same script keeps one `?v=N` for `styles.css`, `tokens.css`, `i18n.js` and `theme-boot.js` on every page, including those two: bump the number in `VERSIONS` when one of those files changes.
 
 ## Interface texts
 
