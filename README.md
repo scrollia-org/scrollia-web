@@ -15,7 +15,7 @@ Scrollia is named for the **scroll**, the form that carried the written word for
 - An in-browser EPUB reader that fetches only the content being read through HTTP byte ranges
 - Continue-reading progress stored locally in the browser
 - Offline access to visited pages and opened books
-- English, Spanish, French, German, Portuguese, and Chinese interfaces
+- English, Spanish, French, German, Portuguese, Italian, and Chinese interfaces
 - Responsive layouts, dark mode, and self-hosted fonts
 - No framework, package install, analytics, ads, or build step
 
