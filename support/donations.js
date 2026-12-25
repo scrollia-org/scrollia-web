@@ -81,10 +81,6 @@
     return image;
   }
 
-  function brandOrLineIcon(name) {
-    return brandIcon(name) ?? icon(name);
-  }
-
   function element(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;

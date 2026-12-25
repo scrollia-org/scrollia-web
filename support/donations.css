@@ -293,7 +293,6 @@
 .donation-cascade-recipient__share { color: var(--donation-action); font-variant-numeric: tabular-nums; }
 
 /* Crypto: logos in grey until chosen, so other brands do not lead */
-.donation-choose-crypto { margin: 0 0 var(--space-sm, 0.5rem); font-family: var(--donation-ui); font-size: var(--text-small, 0.875rem); color: var(--donation-muted); }
 
 .donation-crypto-options { display: flex; flex-wrap: wrap; gap: var(--space-sm, 0.5rem); margin-bottom: var(--space-md, 1rem); }
 
