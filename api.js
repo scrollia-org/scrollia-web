@@ -4,6 +4,14 @@ export const API = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "http://127.0.0.1:8000"
   : document.querySelector('meta[name="scrollia-api"]').content;
 
+/* Request JSON from the API. Rejects when offline and on an HTTP error, whose
+   code is in `error.status`. */
+export async function api(path, options) {
+  const res = await fetch(`${API}${path}`, options);
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return res.json();
+}
+
 /* Every page imports this module, so offline reading (sw.js) is registered here. */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 

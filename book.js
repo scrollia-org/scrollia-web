@@ -3,7 +3,7 @@
    It shows one edition in the reader's language, with a selector to change it. */
 
 import {
-  API, t, uiLang, plural, percent, endonym, languageName, element, fill, inLang,
+  api, t, uiLang, plural, percent, endonym, languageName, element, fill, inLang,
   readingProgress, readerUrl, FINISHED, displayName, bookCover, authorLabel, isAnonymous,
 } from "./api.js";
 
@@ -450,12 +450,10 @@ async function loadRating() {
   renderRating();
   try {
     const token = storedRatingToken();
-    const res = await fetch(`${API}/works/${workId}/rating`, {
+    const result = await api(`/works/${workId}/rating`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       cache: "no-store",
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const result = await res.json();
     if (work?.id === workId) rating = result;
   } catch (_) {
     ratingError = "load";
@@ -477,14 +475,12 @@ async function saveRating(stars) {
   ratingError = null;
   renderRating();
   try {
-    const res = await fetch(`${API}/works/${work.id}/rating`, {
+    rating = await api(`/works/${work.id}/rating`, {
       method: "PUT",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ stars }),
       cache: "no-store",
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    rating = await res.json();
   } catch (_) {
     ratingError = "save";
   } finally {
@@ -501,13 +497,11 @@ async function removeRating() {
   ratingError = null;
   renderRating();
   try {
-    const res = await fetch(`${API}/works/${work.id}/rating`, {
+    rating = await api(`/works/${work.id}/rating`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    rating = await res.json();
   } catch (_) {
     ratingError = "remove";
   } finally {
@@ -563,20 +557,15 @@ async function load() {
   loading.hidden = false;
   state.hidden = true;
   head.hidden = false;
-  try {
-    if (!Number.isInteger(id) || id <= 0) {
-      failure = "notFound";
-    } else {
-      const res = await fetch(`${API}/works/${id}`);
-      if (res.status === 404) failure = "notFound";
-      else if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      else {
-        work = await res.json();
-        if (work.id !== id) linkedId = id;
-      }
+  if (!Number.isInteger(id) || id <= 0) {
+    failure = "notFound";
+  } else {
+    try {
+      work = await api(`/works/${id}`);
+      if (work.id !== id) linkedId = id;
+    } catch (error) {
+      failure = error.status === 404 ? "notFound" : "error";
     }
-  } catch (_) {
-    failure = "error";
   }
   main.setAttribute("aria-busy", "false");
   render();

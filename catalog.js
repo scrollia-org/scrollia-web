@@ -1,7 +1,7 @@
 /* Scrollia · live catalog. Counts, languages, shelves and hero covers come from
    the API (GET /site): curating the catalog requires no web changes. */
 
-import { API, t, uiLang, plural, element, bookCard, bookCover } from "./api.js";
+import { api, t, uiLang, plural, element, bookCard, bookCover } from "./api.js";
 
 const SHELF_SIZE = 12;
 const HERO_SIZE = 3;
@@ -141,9 +141,7 @@ function render() {
 async function load() {
   showLoading();
   try {
-    const res = await fetch(`${API}/site?limit=100`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    site = await res.json();
+    site = await api("/site?limit=100");
     if (!site.featured?.length) throw new Error("empty catalog");
     render();
   } catch (_) {

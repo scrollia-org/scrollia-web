@@ -3,7 +3,7 @@
    from GET /categories. The URL stores all state (?q=…&lang=…&genre=…&sort=…&page=…)
    so it can be shared; page changes add history entries for Back navigation. */
 
-import { API, t, plural, endonym, displayName, element, bookCard } from "./api.js";
+import { api, t, plural, endonym, displayName, element, bookCard } from "./api.js";
 
 const PAGE_SIZE = 24; // Multiple of common grid columns (4/6); avoids a short last row looking final
 const DEBOUNCE = 250;
@@ -101,7 +101,7 @@ function url() {
   if (langs.size) search.set("languages", [...langs].join(","));
   if (genre) search.set("topic", genre);
   if (sort !== "popular") search.set("sort", sort);
-  return `${API}/books?${search}`;
+  return `/books?${search}`;
 }
 
 function pageHref(n) {
@@ -208,9 +208,7 @@ async function load({ focusFirst = false } = {}) {
   showLoading();
 
   try {
-    const res = await fetch(url(), { signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await api(url(), { signal: controller.signal });
     total = data.count;
     // An old link or shorter catalog can point beyond the last page: use the last one
     if (!data.results.length && total && page > lastPage()) {
@@ -266,9 +264,7 @@ function renderLanguages() {
 
 async function loadLanguages() {
   try {
-    const res = await fetch(`${API}/site?limit=1`);
-    if (!res.ok) return;
-    const site = await res.json();
+    const site = await api("/site?limit=1");
     languageCounts = site.languages ?? {};
     availableLangs = Object.keys(languageCounts);
     if (availableLangs.length < 2) return;
@@ -298,9 +294,7 @@ async function loadGenres() {
   if (query.trim()) search.set("search", query.trim());
   if (langs.size) search.set("languages", [...langs].join(","));
   try {
-    const res = await fetch(`${API}/categories?${search}`, { signal: genreController.signal });
-    if (!res.ok) return;
-    genreCounts = await res.json();
+    genreCounts = await api(`/categories?${search}`, { signal: genreController.signal });
     renderGenres();
   } catch (_) {}
 }

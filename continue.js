@@ -1,7 +1,7 @@
 /* Scrollia · "Continue reading". Books in progress come from this browser's
    saved positions, so the rail renders offline. The section is absent when empty. */
 
-import { API, percent, element, inLang, readingList, readingProgress, saveReadingProgress, readerUrl, FINISHED, bookCover } from "./api.js";
+import { API, api, percent, element, inLang, readingList, readingProgress, saveReadingProgress, readerUrl, FINISHED, bookCover } from "./api.js";
 
 const MAX = 10;
 
@@ -52,9 +52,7 @@ async function refresh() {
   if (!reading.length) return;
   refreshing = true;
   try {
-    const res = await fetch(`${API}/books?ids=${reading.map((entry) => entry.edition).join(",")}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await api(`/books?ids=${reading.map((entry) => entry.edition).join(",")}`);
     const covers = new Map();
     for (const book of data.results) {
       covers.set(book.id, book.formats?.["image/jpeg"]);
