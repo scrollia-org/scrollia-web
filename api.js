@@ -5,10 +5,13 @@ export const API = ["localhost", "127.0.0.1"].includes(location.hostname)
   : document.querySelector('meta[name="scrollia-api"]').content;
 
 /* Request JSON from the API. Rejects when offline and on an HTTP error, whose
-   code is in `error.status`. */
+   code is in `error.status` and the API's explanation in `error.reason`. */
 export async function api(path, options) {
   const res = await fetch(`${API}${path}`, options);
-  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  if (!res.ok) {
+    const reason = (await res.json().catch(() => null))?.detail;
+    throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status, reason });
+  }
   return res.json();
 }
 
@@ -75,6 +78,11 @@ export function readingList() {
     }
   } catch (_) {}
   return out.sort((a, b) => b.at - a.at);
+}
+
+/* Remove every saved position from this browser. */
+export function forgetReadingProgress() {
+  for (const { edition } of readingList()) localStorage.removeItem(`scrollia-progress:${edition}`);
 }
 
 export function readerUrl(work, edition) {
@@ -195,6 +203,37 @@ export function bookCard(work) {
     link.append(element("p", "book__reads", plural("work.reads", work.reads)));
   }
   return link;
+}
+
+/* If a cover is unavailable offline, title and author fill its space. */
+function readingCover(entry) {
+  return bookCover({
+    cover: entry.cover || `${API}/covers/${entry.edition}.jpg`,
+    title: entry.title,
+    author: entry.author,
+    language: entry.language,
+  }, "continue__cover", false);
+}
+
+/* A book in progress as a list item: cover, line and percentage; opens the reader. */
+export function readingCard(entry) {
+  const link = element("a", "continue__book");
+  link.href = readerUrl(entry.work, entry.edition);
+  link.append(readingCover(entry));
+
+  const line = element("span", "continue__progress");
+  const fill = element("span");
+  fill.style.inlineSize = `${entry.fraction * 100}%`;
+  line.append(fill);
+  link.append(line);
+
+  link.append(element("span", "continue__percent", percent(entry.fraction)));
+  link.append(inLang(element("span", "continue__title", entry.title), entry.language));
+  if (entry.author) link.append(inLang(element("span", "continue__author", entry.author), entry.language));
+
+  const item = element("li");
+  item.append(link);
+  return item;
 }
 
 /* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:

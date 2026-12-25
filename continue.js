@@ -1,49 +1,19 @@
 /* Scrollia · "Continue reading". Books in progress come from this browser's
    saved positions, so the rail renders offline. The section is absent when empty. */
 
-import { API, api, percent, element, inLang, readingList, readingProgress, saveReadingProgress, readerUrl, FINISHED, bookCover } from "./api.js";
+import { api, readingList, readingProgress, saveReadingProgress, readingCard, FINISHED } from "./api.js";
 
 const MAX = 10;
 
 const section = document.querySelector(".continue");
 const rail = section.querySelector(".continue__rail");
 
-/* If a cover is unavailable offline, title and author fill its space. */
-function cover(entry) {
-  return bookCover({
-    cover: entry.cover || `${API}/covers/${entry.edition}.jpg`,
-    title: entry.title,
-    author: entry.author,
-    language: entry.language,
-  }, "continue__cover", false);
-}
-
-function card(entry) {
-  const link = element("a", "continue__book");
-  link.href = readerUrl(entry.work, entry.edition);
-  link.append(cover(entry));
-
-  const line = element("span", "continue__progress");
-  const fill = element("span");
-  fill.style.inlineSize = `${entry.fraction * 100}%`;
-  line.append(fill);
-  link.append(line);
-
-  link.append(element("span", "continue__percent", percent(entry.fraction)));
-  link.append(inLang(element("span", "continue__title", entry.title), entry.language));
-  if (entry.author) link.append(inLang(element("span", "continue__author", entry.author), entry.language));
-
-  const item = element("li");
-  item.append(link);
-  return item;
-}
-
 const inProgress = () => readingList().filter((r) => r.fraction < FINISHED).slice(0, MAX);
 
 function render() {
   const reading = inProgress();
   section.hidden = !reading.length;
-  rail.replaceChildren(...reading.map(card));
+  rail.replaceChildren(...reading.map(readingCard));
 }
 
 let refreshing = false;
@@ -79,9 +49,12 @@ async function refresh() {
 document.addEventListener("scrollia:lang", render);
 addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
-  render();
-  refresh();
+  update();
 });
 
-render();
-refresh();
+function update() {
+  render();
+  refresh();
+}
+
+update();
