@@ -24,7 +24,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <!-- /shared head -->
 </head>
 <body>
@@ -43,6 +43,9 @@
       <a href="./support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="./account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -131,6 +134,26 @@
         </section>
       </div>
     </div>
+
+    <section class="comments" id="comentarios" aria-labelledby="comentarios-titulo" hidden>
+      <h2 id="comentarios-titulo" data-i18n="comments.title">Comentarios</h2>
+      <p class="comments__sign-in" hidden><a href="account.html" data-i18n="comments.signIn">Entra en tu cuenta para comentar</a></p>
+      <form class="form comments__form" hidden>
+        <label class="form__field comments__name" hidden>
+          <span data-i18n="account.name">Nombre público</span>
+          <input name="name" minlength="2" maxlength="40" autocomplete="nickname">
+        </label>
+        <label class="form__field">
+          <span data-i18n="comments.yours">Tu comentario</span>
+          <textarea name="text" rows="4" maxlength="1000" required aria-describedby="comentario-ayuda"></textarea>
+        </label>
+        <p class="form__help" id="comentario-ayuda" data-i18n="comments.help">Lo verá cualquiera, junto a tu nombre público. No incluyas datos personales.</p>
+        <button class="btn btn--primary" data-i18n="comments.publish">Publicar</button>
+      </form>
+      <p class="form__status" role="status"></p>
+      <ol class="comments__list"></ol>
+      <button type="button" class="btn btn--secondary comments__more" data-i18n="comments.more" hidden>Ver más comentarios</button>
+    </section>
 
     <!-- Missing work or network error states, never an empty work page -->
     <div class="work__state" hidden>

@@ -22,7 +22,7 @@
   <link rel="preload" href="../assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../tokens.css?v=2">
-  <link rel="stylesheet" href="../styles.css?v=20">
+  <link rel="stylesheet" href="../styles.css?v=21">
   <!-- /shared head -->
 </head>
 <body>
@@ -39,6 +39,9 @@
       <a href="../support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="../account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -81,17 +84,17 @@
   <main id="contenido" class="section legal">
     <p class="caption" data-i18n="privacy.caption">Privacidad</p>
     <h1 data-i18n="privacy.heading">Política de privacidad</h1>
-    <p class="legal__meta" data-i18n="privacy.meta">Scrollia y Scrollia para Android · Vigente desde el 5 de diciembre de 2026</p>
+    <p class="legal__meta" data-i18n="privacy.meta">Scrollia y Scrollia para Android · Vigente desde el 25 de diciembre de 2026</p>
 
     <section>
       <h2 data-i18n="privacy.summaryTitle">Resumen</h2>
-      <p data-i18n="privacy.summary">Scrollia no tiene cuentas, anuncios ni analítica publicitaria. No vendemos datos ni creamos perfiles de lectores. La biblioteca, el progreso y los ajustes se guardan en tu dispositivo. Para ofrecer el catálogo y las descargas, la app y la web se comunican con <strong>api.scrollia.org</strong> mediante HTTPS.</p>
+      <p data-i18n="privacy.summary">Scrollia no tiene anuncios ni analítica publicitaria, y la cuenta es opcional. No vendemos datos ni creamos perfiles de lectores. Sin cuenta, la biblioteca, el progreso y los ajustes se guardan solo en tu dispositivo. Para ofrecer el catálogo y las descargas, la app y la web se comunican con <strong>api.scrollia.org</strong> mediante HTTPS.</p>
 
       <h2 data-i18n="privacy.controllerTitle">Responsable y contacto</h2>
       <p data-i18n="privacy.controller">Esta política se aplica a Scrollia, su sitio web y su aplicación Android. Para preguntas o solicitudes de privacidad, escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p>
 
       <h2 data-i18n="privacy.deviceTitle">Datos que permanecen en tu dispositivo</h2>
-      <p data-i18n="privacy.device">Los libros descargados o importados, el progreso de lectura y las preferencias se almacenan localmente. Scrollia no los sincroniza con una cuenta ni los envía a nuestros servidores. La importación usa el selector de archivos de Android; no pedimos acceso general al almacenamiento, contactos, ubicación, cámara o micrófono. La app no activa la copia de seguridad automática de Android.</p>
+      <p data-i18n="privacy.device">Los libros descargados o importados, el progreso de lectura y las preferencias se almacenan localmente. No se envían a nuestros servidores, salvo el progreso de lectura en la web si entras en tu cuenta. La importación usa el selector de archivos de Android; no pedimos acceso general al almacenamiento, contactos, ubicación, cámara o micrófono. La app no activa la copia de seguridad automática de Android.</p>
 
       <h2 data-i18n="privacy.logsTitle">Solicitudes al catálogo y registros técnicos</h2>
       <p data-i18n="privacy.logs1">Al consultar el catálogo, buscar una obra, ver una portada o descargar un libro, tu dispositivo transmite la solicitud a nuestro servidor. Como ocurre en un servicio web habitual, los registros técnicos pueden incluir fecha, dirección IP, agente de usuario y URL solicitada; una URL de búsqueda puede contener el término escrito. Usamos estos registros únicamente para operar, proteger y diagnosticar el servicio, no para publicidad ni perfiles.</p>
@@ -102,6 +105,9 @@
 
       <h2 data-i18n="privacy.ratingsTitle">Valoraciones públicas</h2>
       <p data-i18n="privacy.ratings">Al valorar una obra, el navegador crea un token aleatorio y lo guarda localmente. El servidor almacena solo su hash, la obra, las estrellas y las fechas de creación y actualización. No pedimos cuenta, nombre ni correo y no asociamos la valoración a tu IP. Puedes cambiarla o retirarla con el mismo navegador; si borras sus datos, pierdes el control del voto anterior. Todos ven la media y el total, nunca la lista de votantes.</p>
+
+      <h2 data-i18n="privacy.accountTitle">Cuenta opcional y comentarios</h2>
+      <p data-i18n="privacy.account">Si creas una cuenta en la web, guardamos tu correo, el nombre público que elijas, los libros que lees con su posición y la fecha de la última lectura, tus comentarios y las sesiones abiertas. Los usamos solo para que entres, para seguir tus libros en otros navegadores y para publicar tus comentarios; la base es tu consentimiento. Tu correo nunca se muestra ni se usa para publicidad, y lo recibe el proveedor que envía los códigos de acceso. Los comentarios son públicos con tu nombre; podemos ocultar los que se denuncien. Una sesión caduca a los 90 días sin uso. En <a href="../account.html">tu cuenta</a> puedes descargar tus datos o eliminarla con todo su contenido; las copias de seguridad se borran en un máximo de 30 días. La app Android no usa cuentas. Para crear una cuenta debes tener al menos 16 años.</p>
 
       <h2 data-i18n="privacy.countryTitle">País y catálogo</h2>
       <p data-i18n="privacy.country">Para ofrecer solo ediciones de dominio público donde te conectas, la API usa el país que indica Cloudflare en cada petición (`CF-IPCountry`). No guardamos ese país ni tu IP para perfiles: se usa al responder y se descarta. Si el país no se puede saber, solo se muestran ediciones libres en todo el mundo. Una VPN puede cambiar el catálogo que ves.</p>
@@ -117,7 +123,7 @@
       <p data-i18n="privacy.content">Las sinopsis son textos propios creados con IA o revisados por una persona. Las fuentes tipográficas se distribuyen con la app o el sitio; no se cargan desde Google Fonts ni otros servidores de terceros.</p>
 
       <h2 data-i18n="privacy.deletionTitle">Eliminación y seguridad</h2>
-      <p data-i18n="privacy.deletion">Puedes borrar libros desde la app y retirar cada valoración desde su ficha con el mismo navegador. Al desinstalarla, Android elimina su biblioteca, progreso y ajustes locales; los archivos originales que importaste no se modifican. No existe una cuenta Scrollia que eliminar. Las conexiones a nuestros servicios usan HTTPS.</p>
+      <p data-i18n="privacy.deletion">Puedes borrar libros desde la app. Al desinstalarla, Android elimina su biblioteca, progreso y ajustes locales; los archivos originales que importaste no se modifican. Si tienes cuenta, elimínala desde su página. Las conexiones a nuestros servicios usan HTTPS.</p>
 
       <h2 data-i18n="privacy.childrenTitle">Menores y alcance internacional</h2>
       <p data-i18n="privacy.children">Scrollia es una biblioteca para público general y no está dirigida específicamente a menores de 13 años. No solicitamos edad ni datos escolares. Cloudflare puede procesar conexiones en otros países; aplicamos esta política con independencia de tu ubicación.</p>

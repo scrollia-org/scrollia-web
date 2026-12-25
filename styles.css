@@ -142,7 +142,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
 
 .theme-picker { position: relative; }
 
-.nav__theme {
+.nav__theme, .nav__account {
   display: grid;
   place-items: center;
   width: 36px;
@@ -155,7 +155,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   transition: color var(--motion-duration) var(--motion-easing),
               border-color var(--motion-duration) var(--motion-easing);
 }
-.nav__theme:hover,
+.nav__theme:hover, .nav__account:hover, .nav__account[aria-current="page"],
 .nav__theme[aria-expanded="true"] { color: var(--ink); border-color: var(--ink-soft); }
 
 .icon__fill { fill: currentColor; stroke: none; }
@@ -483,6 +483,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
 
 .btn--primary { background: var(--library); color: var(--on-library); }
 .btn--primary:hover { background: var(--library-deep); color: var(--on-library); }
+button.btn { cursor: pointer; }
+button.btn--primary { border: 0; }
 
 .btn--secondary {
   background: transparent;
@@ -1094,6 +1096,86 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 }
 .work__text p + p { margin-top: var(--space-md); }
 
+/* ---------- forms: account and comments ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 28rem;
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.form__field :is(input, textarea) {
+  width: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.form__field textarea { resize: vertical; }
+.form__field :is(input, textarea):focus-visible { border-color: var(--library); outline: 1px solid var(--library); }
+
+.form__help, .form__status {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.form__status { min-block-size: 1.5em; }
+
+/* An action that reads as text, beside or below the main one. */
+.link-button {
+  padding: var(--space-sm) 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.link-button:hover { color: var(--ink); }
+
+.account h1 { font-size: var(--text-h1); margin-bottom: var(--space-md); }
+.account h2 { font-size: var(--text-h3); }
+.account__intro { max-width: 65ch; margin-bottom: var(--space-lg); }
+.account section section { margin-top: var(--space-xl); }
+.account__books {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-lg);
+}
+.account__data { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); max-width: 65ch; }
+.account__delete summary { cursor: pointer; }
+.account__delete p { margin-block: var(--space-md); }
+
+.comments { max-width: 65ch; margin-top: var(--space-xl); }
+.comments h2 { margin-bottom: var(--space-md); }
+.comments__form { max-width: none; }
+.comments__list { list-style: none; }
+.comments__list li { padding-block: var(--space-md); border-block-end: 1px solid var(--border); }
+.comments__by { font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
+.comments__by strong { font-weight: 500; color: var(--ink); }
+.comments__text { margin-block-start: var(--space-xs); white-space: pre-line; overflow-wrap: anywhere; }
+.comments__more { margin-top: var(--space-md); }
+
 /* ---------- band ---------- */
 
 /* The page's only visual break: a full-width library-green band (the elevated
@@ -1703,8 +1785,10 @@ html:has(.reading) { scroll-behavior: auto; }
 }
 
 @media (max-width: 640px) {
-  .nav { flex-wrap: wrap; gap: var(--space-md); padding: var(--space-md); }
+  .nav { flex-wrap: wrap; gap: var(--space-md) var(--space-sm); padding: var(--space-md); }
+  .nav__lang { max-inline-size: 6.5rem; }
   .nav__links { order: 3; width: 100%; gap: var(--space-md); }
+  .nav__tools { gap: var(--space-sm); }
   .hero, .section, .continue { padding-inline: var(--space-md); }
   .pager__pages { order: -1; flex-basis: 100%; }
   .browse__pickers { flex-basis: 100%; }
@@ -1735,9 +1819,9 @@ html:has(.reading) { scroll-behavior: auto; }
 
 /* 44px targets: comfortable touch areas without enlarging the icons themselves. */
 @media (pointer: coarse) {
-  .nav__lang, .work__select, .nav__theme, .theme-menu__option, .reading__icon, .browse__picker, .swatch, .browse__search { min-block-size: 44px; }
+  .nav__lang, .work__select, .nav__theme, .nav__account, .theme-menu__option, .reading__icon, .browse__picker, .swatch, .browse__search { min-block-size: 44px; }
   .pager__page, .pager__step { min-block-size: 44px; min-inline-size: 44px; }
-  .nav__theme, .reading__icon { inline-size: 44px; }
+  .nav__theme, .nav__account, .reading__icon { inline-size: 44px; }
   .nav__links a {
     display: inline-flex;
     align-items: center;

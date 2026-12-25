@@ -2,6 +2,7 @@
    saved positions, so the rail renders offline. The section is absent when empty. */
 
 import { api, readingList, readingProgress, saveReadingProgress, readingCard, FINISHED } from "./api.js";
+import { syncBooks } from "./session.js";
 
 const MAX = 10;
 
@@ -52,8 +53,10 @@ addEventListener("pageshow", (event) => {
   update();
 });
 
-function update() {
+/* The saved list first; then, with an account, what was read on other devices. */
+async function update() {
   render();
+  await syncBooks().then(render, () => {});
   refresh();
 }
 

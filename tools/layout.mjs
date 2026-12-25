@@ -26,6 +26,7 @@ const PAGES = [
   { file: "index.html", root: "./" },
   { file: "catalog.html", root: "./", current: "catalog" },
   { file: "book.html", root: "./", current: "catalog" },
+  { file: "account.html", root: "./", current: "account" },
   { file: "support/index.html", root: "../", current: "support" },
   { file: "faq/index.html", root: "../" },
   { file: "privacy/index.html", root: "../" },
@@ -33,7 +34,7 @@ const PAGES = [
   { file: "read.html", only: "versions" },
 ];
 
-const VERSIONS = { "styles.css": 20, "tokens.css": 2, "i18n.js": 3, "theme-boot.js": 1 };
+const VERSIONS = { "styles.css": 21, "tokens.css": 2, "i18n.js": 3, "theme-boot.js": 1 };
 const ASSET = new RegExp(
   `((?:href|src)="(?:\\.{0,2}/)?)(${Object.keys(VERSIONS).map((f) => f.replace(".", "\\.")).join("|")})(?:\\?v=\\d+)?"`,
   "g",

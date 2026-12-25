@@ -6,6 +6,7 @@ import {
   api, t, uiLang, uiBase, plural, percent, endonym, languageName, element, fill, inLang,
   readingProgress, readerUrl, FINISHED, displayName, bookCover, authorLabel, isAnonymous,
 } from "./api.js";
+import { showComments } from "./comments.js";
 
 const SOURCES = {
   gutenberg: "Project Gutenberg",
@@ -543,7 +544,10 @@ async function load() {
   }
   main.setAttribute("aria-busy", "false");
   render();
-  if (work && !failure) void loadRating();
+  if (work && !failure) {
+    void loadRating();
+    void showComments(work.id);
+  }
 }
 
 retry.addEventListener("click", load);

@@ -3,6 +3,7 @@
    Literata, 1.7 line height, 65ch, start alignment and continuous scrolling. */
 
 import { API, t, percent, readingProgress, saveReadingProgress, FINISHED } from "./api.js";
+import { signedIn, syncBooks, sendBook } from "./session.js";
 import { openBook, renderSection, tableOfContents, BookError } from "./epub.js";
 
 const params = new URLSearchParams(location.search);
@@ -235,10 +236,12 @@ function showPosition() {
 }
 
 let saveTimer = 0;
+let moved = false; // Since the last save: a tab left open must not look like the latest reading
 
 function save() {
   clearTimeout(saveTimer);
-  if (!book || !blocks.length) return;
+  if (!book || !blocks.length || !moved) return;
+  moved = false;
   saveReadingProgress(editionId, {
     work: workId || editionId,
     block: current,
@@ -265,15 +268,35 @@ addEventListener("scroll", () => {
   requestAnimationFrame(() => {
     ticking = false;
     current = anchorAt();
+    moved = true;
     showPosition();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(save, 400);
   });
 }, { passive: true });
 
-addEventListener("pagehide", save);
+/* With an account, send the position when leaving and, on returning, continue
+   from another device's position if it is more recent. */
+function leave() {
+  save();
+  if (book) sendBook(editionId);
+}
+
+async function comeBack() {
+  if (!book || !signedIn()) return;
+  const before = readingProgress(editionId)?.at ?? 0;
+  await syncBooks().catch(() => {});
+  const latest = readingProgress(editionId);
+  if (moved || !(latest?.at > before) || !blocks[latest.block]) return;
+  current = latest.block;
+  goTo(blocks[current], false);
+  showPosition();
+}
+
+addEventListener("pagehide", leave);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") save();
+  if (document.visibilityState === "hidden") leave();
+  else comeBack();
 });
 
 /* ---------- notes: open in a sheet without losing the page ---------- */
@@ -389,6 +412,11 @@ async function load() {
   stateMessage.dataset.i18n = "reader.loading";
   stateMessage.textContent = t("reader.loading", "…");
   main.setAttribute("aria-busy", "true");
+  /* Another device may be further on; a slow connection does not delay the book. */
+  const synced = Promise.race([
+    syncBooks().catch(() => {}),
+    new Promise((done) => setTimeout(done, 3000)),
+  ]);
   back.href = workId || editionId ? `book.html?id=${workId || editionId}` : "catalog.html";
 
   try {
@@ -403,6 +431,7 @@ async function load() {
   main.setAttribute("aria-busy", "false");
   renderState();
   if (!book) return;
+  await synced;
 
   /* Anonymous open count for the catalog's "most read" ranking (no cookies). */
   fetch(`${API}/reads/${editionId}`).catch(() => {});
@@ -426,6 +455,7 @@ async function load() {
   const saved = readingProgress(editionId);
   current = saved?.fraction < FINISHED ? Math.min(saved.block, blocks.length - 1) : 0;
   if (current > 0) goTo(blocks[current], false);
+  moved = true; // Opening a book puts it first in "Continue reading"
   showPosition();
 }
 

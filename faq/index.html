@@ -22,7 +22,7 @@
   <link rel="preload" href="../assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../tokens.css?v=2">
-  <link rel="stylesheet" href="../styles.css?v=20">
+  <link rel="stylesheet" href="../styles.css?v=21">
   <!-- /shared head -->
 </head>
 <body>
@@ -39,6 +39,9 @@
       <a href="../support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="../account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -99,17 +102,17 @@
       <h2 data-i18n="faq.sourceTitle">¿De dónde salen los textos?</h2>
       <p data-i18n="faq.source">Del corpus de <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a> y, si hay edición cuidada libre, de <a href="https://standardebooks.org" rel="noopener">Standard Ebooks</a>, <a href="https://www.liberliber.it" rel="noopener">Liber Liber</a> y otras fuentes abiertas. En Scrollia revisamos, unificamos metadatos y, si hace falta, traducimos. Cada ficha dice de dónde sale; las sinopsis suelen venir de Wikipedia (CC BY-SA 4.0).</p>
 
-      <h2 data-i18n="faq.adsTitle">¿Por qué no hay anuncios ni cuentas?</h2>
-      <p data-i18n="faq.ads">Lo que me importa de verdad es que cualquiera pueda leer. Empecé sin cuentas, sin anuncios y en abierto porque me parecía bien: los clásicos no deberían estar detrás de un paywall ni de un perfil. Hay quien ha dicho que cuentas o una comunidad irían genial; se puede añadir después si hace falta. Scrollia es de la gente que la usa: si piden cambios, se hacen. El servidor y el trabajo editorial los pago yo; si algún día hay una página de apoyo, será voluntaria y aparte.</p>
+      <h2 data-i18n="faq.adsTitle">¿Por qué no hay anuncios y la cuenta es opcional?</h2>
+      <p data-i18n="faq.ads">Lo que me importa de verdad es que cualquiera pueda leer. Por eso todo se lee y se descarga sin cuenta, sin anuncios y en abierto: los clásicos no deberían estar detrás de un paywall ni de un perfil. Hubo quien pidió cuentas, así que ahora puedes crear una si quieres comentar o seguir tus libros en varios navegadores. Scrollia es de la gente que la usa: si piden cambios, se hacen. El servidor y el trabajo editorial los pago yo; el apoyo es <a href="../support/">voluntario y aparte</a>.</p>
 
       <h2 data-i18n="faq.progressTitle">¿Cómo funciona el progreso y «Seguir leyendo»?</h2>
-      <p data-i18n="faq.progress">En la app y en la web el progreso se guarda en ese dispositivo (o en ese navegador). Cuando vuelves, «Seguir leyendo» te deja donde estabas. No hace falta cuenta. Si borras los datos de la app o del sitio, o cambias de teléfono o de navegador, ese progreso no se mueve solo.</p>
+      <p data-i18n="faq.progress">En la app y en la web el progreso se guarda en ese dispositivo (o en ese navegador). Cuando vuelves, «Seguir leyendo» te deja donde estabas. No hace falta cuenta. En la web, si entras en <a href="../account.html">tu cuenta</a>, el progreso te acompaña a otros navegadores; sin ella, no se mueve solo.</p>
 
       <h2 data-i18n="faq.importTitle">¿Puedo importar mis propios libros?</h2>
       <p data-i18n="faq.import">En la app Android, sí: EPUB con el selector de archivos del sistema. Scrollia guarda su propia copia para que puedas seguir después. En la web, de momento, solo el catálogo de Scrollia.</p>
 
       <h2 data-i18n="faq.syncTitle">¿La app y la web comparten mi biblioteca?</h2>
-      <p data-i18n="faq.sync">No. Sin cuentas no hay nube: cada una guarda lo suyo en tu dispositivo. Lo del teléfono no aparece solo en el navegador, ni al revés. Si algún día la gente quiere sincronizar entre aparatos, se mira.</p>
+      <p data-i18n="faq.sync">Todavía no. La <a href="../account.html">cuenta opcional</a> lleva tu progreso de un navegador a otro, pero la app aún guarda lo suyo solo en el teléfono.</p>
 
       <h2 data-i18n="faq.freeTitle">¿Es gratis y de código abierto?</h2>
       <p data-i18n="faq.free">Sí: leer es gratis y sin anuncios. La app está en <a href="https://play.google.com/store/apps/details?id=org.scrollia.app&amp;pcampaignid=web_share" rel="noopener">Google Play</a> y como APK en <a href="https://github.com/scrollia-org/scrollia-android/releases/latest" rel="noopener">GitHub</a>. El código de la <a href="https://github.com/scrollia-org/scrollia-web" rel="noopener">web</a> y de la <a href="https://github.com/scrollia-org/scrollia-android" rel="noopener">app</a> está en <a href="https://github.com/scrollia-org" rel="noopener">scrollia-org</a>.</p>
