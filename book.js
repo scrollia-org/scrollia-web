@@ -85,30 +85,19 @@ function lifeYears(person) {
   return `${birth == null ? "?" : year(birth)}–${death == null ? "?" : year(death)}`;
 }
 
-/* AI-generated text marker: a line sparkle and «IA»; the full explanation is
-   available in the title and to screen readers. */
+/* Line icons: open book, download and share, as in the landing benefits, and
+   the sparkle that marks AI-generated text. */
 const SVG = "http://www.w3.org/2000/svg";
-function aiIcon() {
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "ai-icon");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(SVG, "path");
-  path.setAttribute("d", "M11 4c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8zM19 2.5v4M17 4.5h4");
-  svg.append(path);
-  return svg;
-}
-
-/* The same line icons as the landing benefits: open book and download. */
 const ICONS = {
   read: ["M12 6.5C10.5 5.3 8.3 4.75 4 4.75v13c4.3 0 6.5.55 8 1.75 1.5-1.2 3.7-1.75 8-1.75v-13c-4.3 0-6.5.55-8 1.75z", "M12 6.5v13"],
   download: ["M12 4v11", "m7.5 10.5 4.5 4.5 4.5-4.5", "M5 19.25h14"],
   share: ["M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3", "M18 2.75a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18 16.25a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"],
+  ai: ["M11 4c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8zM19 2.5v4M17 4.5h4"],
 };
 
-function icon(name) {
+function icon(name, className = "icon") {
   const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "icon");
+  svg.setAttribute("class", className);
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   for (const d of ICONS[name]) {
@@ -119,6 +108,8 @@ function icon(name) {
   return svg;
 }
 
+const aiIcon = () => icon("ai", "ai-icon");
+
 /* Button with a leading icon; the text has its own span so it can be updated. */
 function action(tag, kind, name, label) {
   const el = element(tag, `btn btn--${kind}`);
@@ -126,6 +117,8 @@ function action(tag, kind, name, label) {
   return el;
 }
 
+/* AI-generated text marker: the sparkle and «IA»; the full explanation is
+   available in the title and to screen readers. */
 function aiMark(label) {
   const mark = element("span", "ai-mark");
   mark.title = label;
@@ -463,23 +456,25 @@ async function loadRating() {
   renderRating();
 }
 
-async function saveRating(stars) {
+/* Save the reader's stars, or remove them when `stars` is null. */
+async function sendRating(stars) {
   if (ratingBusy || !work) return;
-  const token = ratingToken();
+  const token = stars ? ratingToken() : storedRatingToken();
   if (!token) {
-    ratingError = "unsupported";
+    if (stars) ratingError = "unsupported";
     renderRating();
     return;
   }
   ratingBusy = true;
   ratingError = null;
   renderRating();
+  const auth = { Authorization: `Bearer ${token}` };
   try {
     rating = await api(`/works/${work.id}/rating`, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ stars }),
       cache: "no-store",
+      ...(stars
+        ? { method: "PUT", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ stars }) }
+        : { method: "DELETE", headers: auth }),
     });
   } catch (_) {
     ratingError = "save";
@@ -489,31 +484,10 @@ async function saveRating(stars) {
   renderRating();
 }
 
-async function removeRating() {
-  if (ratingBusy || !work) return;
-  const token = storedRatingToken();
-  if (!token) return;
-  ratingBusy = true;
-  ratingError = null;
-  renderRating();
-  try {
-    rating = await api(`/works/${work.id}/rating`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
-    });
-  } catch (_) {
-    ratingError = "remove";
-  } finally {
-    ratingBusy = false;
-  }
-  renderRating();
-}
-
 ratingInputs.forEach((input) => {
-  input.addEventListener("change", () => saveRating(Number(input.value)));
+  input.addEventListener("change", () => sendRating(Number(input.value)));
 });
-ratingRemove.addEventListener("click", removeRating);
+ratingRemove.addEventListener("click", () => sendRating(null));
 
 function renderMeta() {
   const title = displayTitle().text;
