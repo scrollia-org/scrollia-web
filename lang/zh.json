@@ -305,7 +305,6 @@
     "ledgerTitle": "公开账目",
     "ledgerIntro": "所有收入和支出，附带凭证。我们从不公开谁捐了款，也不公开每个人捐了多少。",
     "ledgerReceived": "已收到",
-    "ledgerSpent": "用于 Scrollia",
     "ledgerSources": "已转给来源",
     "ledgerCosts": "Scrollia 的费用",
     "ledgerIn": "收入",

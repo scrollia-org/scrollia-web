@@ -75,6 +75,14 @@ node tools/layout.mjs --check  # exit 1 if a page is out of date
 
 `read.html` (reader bar) and `404.html` (no `app.js`) keep their own header. The same script keeps one `?v=N` for `styles.css`, `tokens.css` and `i18n.js` on every page, including those two: bump the number in `VERSIONS` when one of those files changes.
 
+## Interface texts
+
+After adding or removing a text in `lang/`, check that every key is used and that no language lacks one:
+
+```bash
+node tools/i18n.mjs            # exit 1 on unused, undefined or missing keys
+```
+
 ## Screenshots
 
 The dependency-free screenshot tool requires Node.js 22 or newer and Firefox:
