@@ -1163,8 +1163,15 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
   gap: var(--space-lg);
 }
 .account__data { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); max-width: 65ch; }
-.account__delete summary { cursor: pointer; }
-.account__delete p { margin-block: var(--space-md); }
+.account summary { cursor: pointer; }
+.account__confirm p { margin-block: var(--space-md); }
+.account__key { max-width: 65ch; }
+.account__key-body { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-md); }
+.account__key-body > :last-child { flex: 1 1 18rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+/* White in both themes: a camera needs the contrast. */
+.account__qr { align-self: flex-start; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--radius-sm); background: #FFFFFF; }
+.account__qr canvas { display: block; width: 10rem; height: auto; }
+.account__key-text { font-family: var(--font-ui); font-size: var(--text-h3); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; overflow-wrap: anywhere; user-select: all; }
 
 .comments { max-width: 65ch; margin-top: var(--space-xl); }
 .comments h2 { margin-bottom: var(--space-md); }

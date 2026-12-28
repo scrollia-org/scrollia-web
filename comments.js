@@ -6,6 +6,7 @@ import { signedIn, accountApi } from "./session.js";
 
 const section = document.querySelector(".comments");
 const signIn = section.querySelector(".comments__sign-in");
+const waiting = section.querySelector(".comments__wait");
 const form = section.querySelector(".comments__form");
 const nameField = section.querySelector(".comments__name");
 const status = section.querySelector(".form__status");
@@ -17,15 +18,22 @@ let workId = null;
 let top = []; // The best voted, shown first
 let comments = null; // The others, newest first; null until loaded
 let next = null;
-let account = null; // { name } once known
+let account = null; // { name, speaks_from } once known
 let message = null; // [key, Spanish fallback]
 
 const ERRORS = {
-  session: ["account.expired", "La sesión ha caducado. Vuelve a entrar."],
+  key: ["account.gone", "Esta cuenta ya no existe."],
   name: ["account.errorName", "El nombre debe tener entre 2 y 40 caracteres y no puede ser un correo."],
   "name-taken": ["account.errorNameTaken", "Ese nombre no está disponible. Prueba con otro."],
   "too-many-comments": ["comments.tooMany", "Has comentado mucho en poco tiempo. Prueba dentro de una hora."],
 };
+/* A new account waits a day before commenting and voting. */
+function waitText() {
+  const date = new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium", timeStyle: "short" });
+  return t("comments.wait", "Las cuentas nuevas esperan un día para comentar y votar. Podrás desde el {date}.")
+    .replace("{date}", date.format(new Date(account.speaks_from)));
+}
+
 const FAILED = ["account.error", "No pudimos conectar. Inténtalo de nuevo."];
 
 /* A quiet action that asks once more before doing it. */
@@ -65,7 +73,7 @@ function voteControl(comment) {
     node.setAttribute("aria-label", label);
     node.setAttribute("aria-pressed", String(comment.my_vote === value));
     node.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-    node.disabled = comment.mine;
+    node.disabled = comment.mine || Boolean(account?.speaks_from);
     node.addEventListener("click", () => vote(comment, value));
     return node;
   };
@@ -137,7 +145,9 @@ function render() {
   section.hidden = false;
   signIn.hidden = signedIn();
   signIn.querySelector("a").href = `account.html?work=${workId}`;
-  form.hidden = !account;
+  waiting.hidden = !account?.speaks_from;
+  if (!waiting.hidden) waiting.textContent = waitText();
+  form.hidden = !account || !waiting.hidden;
   nameField.hidden = Boolean(account?.name);
   nameInput.required = !nameField.hidden;
   const visible = [...top, ...(comments ?? [])].filter((comment) => !comment.hidden);

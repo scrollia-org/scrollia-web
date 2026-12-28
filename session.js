@@ -1,42 +1,42 @@
-/* Scrollia · optional account: the session and the books it carries between
-   devices. Without a session nothing here sends any request. */
+/* Scrollia · optional account: its key, kept in this browser, and the books it
+   carries between devices. Without a key nothing here sends any request. */
 
 import { api, readingList, readingProgress, saveReadingProgress, forgetReadingProgress, shortTitle } from "./api.js";
 
-const KEY = "scrollia-session";
+const STORED = "scrollia-key";
 const MAX_BOOKS = 1000; // Limit of PUT /account/books
 
-function sessionToken() {
-  try { return localStorage.getItem(KEY); } catch (_) { return null; }
+export function accountKey() {
+  try { return localStorage.getItem(STORED); } catch (_) { return null; }
 }
 
-export const signedIn = () => Boolean(sessionToken());
+export const signedIn = () => Boolean(accountKey());
 
-export function saveSession(token) {
-  localStorage.setItem(KEY, token);
+export function saveKey(key) {
+  localStorage.setItem(STORED, key);
 }
 
-export function forgetSession() {
-  try { localStorage.removeItem(KEY); } catch (_) {}
+export function forgetKey() {
+  try { localStorage.removeItem(STORED); } catch (_) {}
 }
 
-/* Request with the session, if there is one. A session that the API no longer
-   knows is forgotten: the page then behaves as it does without an account. */
-export async function accountApi(path, { method = "GET", body, keepalive } = {}) {
-  const token = sessionToken();
+/* Request with the key of this browser, if there is one, or with another to try
+   it. A key that the API no longer knows (the account was deleted) is forgotten:
+   the page then behaves as it does without an account. */
+export async function accountApi(path, { method = "GET", body, keepalive, key = accountKey() } = {}) {
   try {
     return await api(path, {
       method,
       keepalive,
       cache: "no-store",
       headers: {
-        ...(token && { Authorization: `Bearer ${token}` }),
+        ...(key && { Authorization: `Bearer ${key}` }),
         ...(body && { "Content-Type": "application/json" }),
       },
       body: body && JSON.stringify(body),
     });
   } catch (error) {
-    if (error.reason === "session" && token === sessionToken()) forgetSession();
+    if (error.reason === "key" && key === accountKey()) forgetKey();
     throw error;
   }
 }
@@ -71,11 +71,10 @@ export function sendBook(edition) {
   }).catch(() => {});
 }
 
-/* Sign out. The books go to the account first and then leave this browser,
-   which may not be the reader's own. Rejects, still signed in, if that fails. */
+/* Sign out. The books go to the account first and then leave this browser with
+   the key: it may not be the reader's own. Rejects, still signed in, if that fails. */
 export async function signOut() {
   await syncBooks();
-  if (signedIn()) await accountApi("/account/session", { method: "DELETE" });
-  forgetSession();
+  forgetKey();
   forgetReadingProgress();
 }

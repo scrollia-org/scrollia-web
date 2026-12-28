@@ -22,7 +22,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="stylesheet" href="./styles.css?v=23">
   <!-- /shared head -->
 </head>
 <body>
@@ -89,27 +89,36 @@
 
     <section class="account__sign-in" hidden>
       <p class="account__intro" data-i18n="account.intro">Es opcional: leer, descargar y valorar no la necesitan. Sirve para seguir tus libros en cualquier navegador y para comentar.</p>
-      <form class="form" name="email">
-        <label class="form__field">
-          <span data-i18n="account.email">Correo electrónico</span>
-          <input type="email" name="email" autocomplete="email" maxlength="254" required>
-        </label>
-        <button class="btn btn--primary" data-i18n="account.sendCode">Recibir un código</button>
-        <p class="form__help" data-i18n="account.terms">Sin contraseña: te enviamos un código para entrar. Al hacerlo aceptas la <a href="privacy/">política de privacidad</a>. Debes tener al menos 16 años.</p>
+      <form class="form" name="create">
+        <button class="btn btn--primary" data-i18n="account.create">Crear cuenta</button>
+        <p class="form__help" data-i18n="account.terms">Sin correo ni contraseña: te damos una clave. Al crear la cuenta aceptas la <a href="privacy/">política de privacidad</a>. Debes tener al menos 16 años.</p>
       </form>
-      <form class="form" name="code" hidden>
-        <p class="account__sent"></p>
-        <label class="form__field">
-          <span data-i18n="account.code">Código de 6 cifras</span>
-          <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
-        </label>
-        <button class="btn btn--primary" data-i18n="account.signIn">Entrar</button>
-        <button type="button" class="link-button account__restart" data-i18n="account.restart">Pedir otro código o cambiar el correo</button>
-      </form>
+      <section aria-labelledby="entrar">
+        <h2 id="entrar" data-i18n="account.haveKey">Ya tengo una clave</h2>
+        <form class="form" name="key">
+          <label class="form__field">
+            <span data-i18n="account.key">Tu clave</span>
+            <input name="key" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          </label>
+          <button class="btn btn--secondary" data-i18n="account.signIn">Entrar</button>
+        </form>
+      </section>
     </section>
 
     <section class="account__signed-in" hidden>
-      <p class="account__who"></p>
+      <p class="account__back" hidden><a data-i18n="account.back">Volver al libro</a></p>
+      <details class="account__key">
+        <summary class="link-button" data-i18n="account.key">Tu clave</summary>
+        <div class="account__key-body">
+          <div class="account__qr" role="img" data-i18n-aria="account.qrLabel" aria-label="Código QR con tu clave"></div>
+          <div>
+            <code class="account__key-text"></code>
+            <button type="button" class="btn btn--secondary account__copy" data-i18n="account.copy">Copiar la clave</button>
+            <p class="form__help" data-i18n="account.keyHelp">Guárdala, por ejemplo en tu gestor de contraseñas: es la única forma de volver a entrar, también si este navegador borra sus datos, y no podemos recuperarla. No la compartas: quien la tenga entra en tu cuenta.</p>
+            <p class="form__help" data-i18n="account.scan">Para entrar en otro dispositivo, escribe la clave o escanea el código con su cámara.</p>
+          </div>
+        </div>
+      </details>
       <section aria-labelledby="leyendo">
         <h2 id="leyendo" data-i18n="account.reading">Leyendo</h2>
         <p class="account__empty" hidden><span data-i18n="account.empty">Aún no tienes libros empezados.</span> <a href="catalog.html" data-i18n="nav.catalog">Catálogo</a></p>
@@ -125,18 +134,21 @@
             <span data-i18n="account.name">Nombre público</span>
             <input name="name" minlength="2" maxlength="40" autocomplete="nickname" required aria-describedby="nombre-ayuda">
           </label>
-          <p class="form__help" id="nombre-ayuda" data-i18n="account.nameHelp">Firma tus comentarios. Tu correo nunca se muestra.</p>
+          <p class="form__help" id="nombre-ayuda" data-i18n="account.nameHelp">Firma tus comentarios.</p>
           <button class="btn btn--secondary" data-i18n="account.save">Guardar</button>
         </form>
       </section>
       <section class="account__data" aria-labelledby="datos">
         <h2 id="datos" data-i18n="account.data">Sesión y datos</h2>
-        <button type="button" class="btn btn--secondary account__sign-out" data-i18n="account.signOut">Cerrar sesión</button>
-        <p class="form__help" data-i18n="account.signOutHelp">Tus libros siguen en la cuenta y se quitan de este navegador.</p>
         <button type="button" class="link-button account__export" data-i18n="account.export">Descargar mis datos</button>
-        <details class="account__delete">
+        <details class="account__confirm account__sign-out">
+          <summary class="link-button" data-i18n="account.signOut">Cerrar sesión</summary>
+          <p data-i18n="account.signOutHelp">Guarda antes tu clave: sin ella no podrás volver a entrar. Tus libros siguen en la cuenta y se quitan de este navegador.</p>
+          <button type="button" class="btn btn--secondary" data-i18n="account.signOut">Cerrar sesión</button>
+        </details>
+        <details class="account__confirm account__delete">
           <summary class="link-button" data-i18n="account.delete">Eliminar la cuenta</summary>
-          <p data-i18n="account.deleteHelp">Se borran tu correo, tu nombre, tus comentarios y los libros guardados en la cuenta. El progreso de este navegador se queda aquí. No se puede deshacer.</p>
+          <p data-i18n="account.deleteHelp">Se borran tu clave, tu nombre, tus comentarios y los libros guardados en la cuenta. El progreso de este navegador se queda aquí. No se puede deshacer.</p>
           <button type="button" class="btn btn--secondary" data-i18n="account.deleteForever">Eliminar para siempre</button>
         </details>
       </section>
@@ -160,6 +172,8 @@
 
   <script src="i18n.js?v=3"></script>
   <script src="app.js"></script>
+  <script src="support/vendor/qrcodegen.js"></script>
+  <script src="support/qr.js"></script>
   <script type="module" src="account.js"></script>
 </body>
 </html>
