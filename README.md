@@ -44,9 +44,11 @@ Curating content must not require changing the web client. Do not hardcode catal
 
 ## Optional account
 
-Reading, downloading and rating never need an account. `session.js` holds the session and sends nothing without one; `account.html` signs in with an e-mailed code and shows the reader's books and data; `comments.js` shows the public comments of a work. Positions stay in this browser as always, and with a session they are merged with the account when a page opens and when leaving the reader: the latest reading wins. Signing out removes them from the browser.
+Reading, downloading and rating never need an account. `account.html` creates one with a button, without e-mail or password: the API answers with a key, which is the whole identity. `session.js` keeps it in this browser and sends nothing without it. The account page shows the key again, as text and as a QR code that opens the page on another device with the key in the form; it travels after `#`, so no server sees it. `comments.js` shows the public comments of a work.
 
-To try it, run the API with `SCROLLIA_ACCOUNTS_CONSOLE=1`: sign-in codes appear in its terminal.
+Positions stay in this browser as always, and with an account they are merged when a page opens and when leaving the reader: the latest reading wins. Signing out removes the key and the positions from the browser.
+
+New accounts wait a day before commenting. To try it at once, run the API with `SCROLLIA_ACCOUNT_WAIT_HOURS=0`.
 
 ## Offline support
 
