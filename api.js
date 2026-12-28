@@ -236,6 +236,18 @@ export function readingCard(entry) {
   return item;
 }
 
+/* <time> with a date as this language writes it. */
+export function mediumDate(iso) {
+  const time = element("time", null, new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium" }).format(new Date(iso)));
+  time.dateTime = iso;
+  return time;
+}
+
+export function scoreText(score) {
+  return t("comments.score", "Puntuación: {n}")
+    .replace("{n}", new Intl.NumberFormat(uiLang(), { signDisplay: "negative" }).format(score));
+}
+
 /* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:
    Rendered into English Prose…"; cards and covers use the short title, while
    the work page shows the full one. */

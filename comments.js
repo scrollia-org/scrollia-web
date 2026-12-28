@@ -1,7 +1,7 @@
 /* Scrollia · public comments of a work. Anyone reads and reports them; writing
    needs an account. Text always goes through textContent, never as HTML. */
 
-import { t, uiLang, element, fill } from "./api.js";
+import { t, uiLang, element, fill, mediumDate, scoreText } from "./api.js";
 import { signedIn, accountApi, signature } from "./session.js";
 
 const section = document.querySelector(".comments");
@@ -76,7 +76,7 @@ function voteControl(comment) {
     return node;
   };
   const score = element("span", "comments__score", new Intl.NumberFormat(uiLang(), { signDisplay: "negative" }).format(comment.score));
-  score.setAttribute("aria-label", t("comments.score", "Puntuación: {n}").replace("{n}", score.textContent));
+  score.setAttribute("aria-label", scoreText(comment.score));
   score.setAttribute("role", "img");
   box.append(
     button(1, t("comments.voteUp", "Votar a favor"), "m6 14.5 6-6 6 6"),
@@ -110,10 +110,7 @@ function commentItem(comment) {
   const item = element("li", top.includes(comment) ? "is-top" : "");
   item.dataset.comment = comment.id;
   const by = element("p", "comments__by");
-  const date = element("time", null, new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium" })
-    .format(new Date(comment.created_at)));
-  date.dateTime = comment.created_at;
-  by.append(signature(comment), " · ", date);
+  by.append(signature(comment), " · ", mediumDate(comment.created_at));
   if (top.includes(comment)) by.append(" · ", element("span", "comments__top", t("comments.top", "Destacado")));
   const text = element("p", "comments__text", comment.text);
   text.dir = "auto";
