@@ -3,28 +3,39 @@
    all opened books. The reader requests stable EPUB byte ranges; each chunk is
    cached with its range so a book opened once can be reopened offline. */
 
-const VERSION = "scrollia-v14";
+const VERSION = "scrollia-v70";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 
 const PRECACHE = [
   "./",
-  "index.html", "catalog.html", "book.html", "read.html", "privacy/", "faq/", "llms.txt",
+  "index.html", "catalog.html", "book.html", "account.html", "404.html", "read.html", "privacy/", "faq/", "support/", "llms.txt",
+  "support/config.js", "support/art/corot-woman-reading.jpg", "support/donations.js", "support/donations.css", "support/vendor/qrcodegen.js", "support/qr.js",
+  "support/icons/crypto/usdc.svg", "support/icons/crypto/usdt.svg", "support/icons/crypto/btc.svg",
+  "support/icons/crypto/eth.svg", "support/icons/crypto/xmr.svg",
+  "support/icons/providers/kofi.svg",
+  "support/icons/providers/liberapay.svg",
+  "support/icons/providers/wikimediafoundation.svg",
+  "support/receipts/domain-scrollia-org-2026.png?v=1", "support/receipts/google-play-developer-2025.png?v=1",
   "styles.css", "tokens.css", "fonts.css",
   "assets/fonts/OFL-1.1.txt", "assets/fonts/FONT-NOTICES.txt",
-  "i18n.js", "app.js", "api.js", "catalog.js", "continue.js", "browse.js",
-  "book.js", "read.js", "epub.js",
+  "theme-boot.js", "i18n.js", "app.js", "api.js", "catalog.js", "continue.js", "browse.js",
+  "book.js", "comments.js", "session.js", "account.js", "read.js", "epub.js",
   "lang/es.json", "lang/en.json", "lang/fr.json", "lang/de.json", "lang/pt.json", "lang/it.json", "lang/zh.json",
   "assets/fonts/fraunces-medium.woff2", "assets/fonts/fraunces-medium-italic.woff2",
   "assets/fonts/fraunces-semibold.woff2", "assets/fonts/inter-regular.woff2",
   "assets/fonts/inter-medium.woff2", "assets/fonts/literata-regular.woff2",
   "assets/fonts/literata-italic.woff2", "assets/fonts/literata-medium.woff2",
-  "assets/icons/favicon.svg", "assets/icons/favicon-32.png", "assets/icons/apple-touch-icon.png",
+  "assets/icons/favicon.svg", "assets/icons/favicon-32.png", "assets/icons/apple-touch-icon.png", "assets/icons/avatars.svg",
   "site.webmanifest",
 ];
 
+/* cache: "reload" skips the browser's HTTP cache: a CDN may stretch no-cache into
+   hours of max-age, and a new version must never precache the previous files. */
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL)
+    .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -104,7 +115,7 @@ async function epubRange(request) {
 async function networkFirst(request, cacheName, ignoreSearch) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (response.ok) await cache.put(ignoreSearch ? request.url.split("?")[0] : request, response.clone());
     return response;
   } catch (error) {
@@ -136,7 +147,8 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/download/") && request.headers.has("Range")) {
     event.respondWith(epubRange(request));
   } else if (/\/(covers\/\d+|works\/\d+\/cover)\.jpg$/.test(url.pathname)) {
-    event.respondWith(cacheFirst(request));
+    /* Online: fresh covers after a rebuild. Offline: last good image. */
+    event.respondWith(networkFirst(request, DATA, false));
   } else if (/^\/(site|books|works\/\d+)$/.test(url.pathname)) {
     event.respondWith(networkFirst(request, DATA, false));
   }

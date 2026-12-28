@@ -1,11 +1,11 @@
 // Regenerate sitemap.xml from a live Scrollia API (dev / web-only clone).
-// Production deploys use `python3 -m pipeline.sitemap` from the monorepo
+// Production deploys use `python3 sitemap.py` from the monorepo
 // (scripts/deploy-prod.sh) so the file always matches scrollia.db.
 // Development tool (not in sw.js PRECACHE).
 //
 //   API=http://127.0.0.1:8000 node tools/sitemap.mjs
 //
-// Writes apps/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy,
+// Writes repos/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy,
 // and one URL per work id from GET /books (paginated).
 
 import { writeFileSync } from "node:fs";
@@ -54,6 +54,7 @@ const parts = [
   urlEntry(`${site}/`, { changefreq: "weekly", priority: "1.0" }),
   urlEntry(`${site}/catalog.html`, { changefreq: "daily", priority: "0.9" }),
   urlEntry(`${site}/faq/`, { changefreq: "monthly", priority: "0.5" }),
+  urlEntry(`${site}/support/`, { changefreq: "monthly", priority: "0.4" }),
   urlEntry(`${site}/privacy/`, { changefreq: "monthly", priority: "0.3" }),
   urlEntry(`${site}/llms.txt`, { changefreq: "monthly", priority: "0.2" }),
   ...ids.map((id) => urlEntry(`${site}/book.html?id=${id}`, { changefreq: "weekly", priority: "0.8" })),

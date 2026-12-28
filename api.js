@@ -4,6 +4,17 @@ export const API = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "http://127.0.0.1:8000"
   : document.querySelector('meta[name="scrollia-api"]').content;
 
+/* Request JSON from the API. Rejects when offline and on an HTTP error, whose
+   code is in `error.status` and the API's explanation in `error.reason`. */
+export async function api(path, options) {
+  const res = await fetch(`${API}${path}`, options);
+  if (!res.ok) {
+    const reason = (await res.json().catch(() => null))?.detail;
+    throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status, reason });
+  }
+  return res.json();
+}
+
 /* Every page imports this module, so offline reading (sw.js) is registered here. */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -13,6 +24,12 @@ export function t(key, fallback) {
 
 export function uiLang() {
   return window.scrolliaI18n?.lang() ?? document.documentElement.lang;
+}
+
+/* The interface language without script or region: "zh-Hans" → "zh". It is how
+   the API labels editions and titles. */
+export function uiBase() {
+  return uiLang().split("-")[0];
 }
 
 /* Plural key (`works.one`, `works.other`…) with {n} already formatted. */
@@ -61,6 +78,11 @@ export function readingList() {
     }
   } catch (_) {}
   return out.sort((a, b) => b.at - a.at);
+}
+
+/* Remove every saved position from this browser. */
+export function forgetReadingProgress() {
+  for (const { edition } of readingList()) localStorage.removeItem(`scrollia-progress:${edition}`);
 }
 
 export function readerUrl(work, edition) {
@@ -168,7 +190,7 @@ export function bookCover(work, className, lazy) {
 export function bookCard(work) {
   const titleLang = work.titleLang || work.language;
   const link = element("a", "book");
-  link.href = `book.html?id=${work.id}${work.editionLang ? `&lang=${work.editionLang}` : ""}`;
+  link.href = `book.html?id=${work.id}`;
   link.append(bookCover({ ...work, language: titleLang }, "book__cover", true));
   link.append(inLang(element("p", "book__lang", endonym(work.language)), work.language));
   link.append(inLang(element("h3", "book__title", work.title), titleLang));
@@ -176,7 +198,68 @@ export function bookCard(work) {
     const author = element("p", "book__author", authorLabel(work.author));
     link.append(isAnonymous(work.author) ? author : inLang(author, work.language));
   }
+  /* Only Scrollia opens/downloads (API `reads`); hide zeros and never show Gutenberg counts. */
+  if (work.reads > 0) {
+    link.append(element("p", "book__reads", plural("work.reads", work.reads)));
+  }
   return link;
+}
+
+/* If a cover is unavailable offline, title and author fill its space. */
+function readingCover(entry) {
+  return bookCover({
+    cover: entry.cover || `${API}/covers/${entry.edition}.jpg`,
+    title: entry.title,
+    author: entry.author,
+    language: entry.language,
+  }, "continue__cover", false);
+}
+
+/* A book in progress as a list item: cover, line and percentage; opens the reader. */
+export function readingCard(entry) {
+  const link = element("a", "continue__book");
+  link.href = readerUrl(entry.work, entry.edition);
+  link.append(readingCover(entry));
+
+  const line = element("span", "continue__progress");
+  const fill = element("span");
+  fill.style.inlineSize = `${entry.fraction * 100}%`;
+  line.append(fill);
+  link.append(line);
+
+  link.append(element("span", "continue__percent", percent(entry.fraction)));
+  link.append(inLang(element("span", "continue__title", entry.title), entry.language));
+  if (entry.author) link.append(inLang(element("span", "continue__author", entry.author), entry.language));
+
+  const item = element("li");
+  item.append(link);
+  return item;
+}
+
+/* <time> with a date as this language writes it. */
+export function mediumDate(iso) {
+  const time = element("time", null, new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium" }).format(new Date(iso)));
+  time.dateTime = iso;
+  return time;
+}
+
+export function scoreText(score) {
+  return t("comments.score", "Puntuación: {n}")
+    .replace("{n}", new Intl.NumberFormat(uiLang(), { signDisplay: "negative" }).format(score));
+}
+
+/* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:
+   Rendered into English Prose…"; cards and covers use the short title, while
+   the work page shows the full one. */
+export const shortTitle = (title) => title.split(/[;:]\s/)[0];
+
+/* Empty cards that hold a shelf's space while its books load. */
+export function shelfPlaceholders(count) {
+  return Array.from({ length: count }, () => {
+    const placeholder = element("div", "book book--placeholder");
+    placeholder.append(element("span", "cover-placeholder"));
+    return placeholder;
+  });
 }
 
 /* Mark a node with the book's language so typography and direction match the text. */

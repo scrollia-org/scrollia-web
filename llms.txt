@@ -1,6 +1,6 @@
 # Scrollia
 
-> A free library of public-domain classics. No ads, no accounts. Read on the web or in the Android app.
+> A free library of public-domain classics. No ads, no account needed. Read on the web or in the Android app.
 
 Scrollia publishes editions that are free to use, with one edition per language when possible. Some translations are historical public-domain texts; others are Scrollia translations made with AI when no free digitized translation exists worldwide. AI translations are marked in the colophon and are CC0.
 

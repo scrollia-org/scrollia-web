@@ -1,11 +1,12 @@
 /* Scrollia · work page. Cover, metadata, synopsis and editions come from
-   the API (GET /works/{id}); the page has no hardcoded book data.
+   GET /works/{id}; public ratings use /works/{id}/rating. No hardcoded books.
    It shows one edition in the reader's language, with a selector to change it. */
 
 import {
-  API, t, uiLang, plural, percent, endonym, languageName, element, fill, inLang,
+  api, t, uiLang, uiBase, plural, percent, endonym, languageName, element, fill, inLang,
   readingProgress, readerUrl, FINISHED, displayName, bookCover, authorLabel, isAnonymous,
 } from "./api.js";
+import { showComments } from "./comments.js";
 
 const SOURCES = {
   gutenberg: "Project Gutenberg",
@@ -33,6 +34,11 @@ const picker = main.querySelector(".work__pick");
 const select = picker.querySelector("select");
 const actions = main.querySelector(".work__actions");
 const editionLine = main.querySelector(".work__edition");
+const ratingSection = main.querySelector(".work__rating");
+const ratingSummary = main.querySelector(".work__rating-summary");
+const ratingInputs = [...main.querySelectorAll('input[name="work-rating"]')];
+const ratingStatus = main.querySelector(".work__rating-status");
+const ratingRemove = main.querySelector(".work__rating-remove");
 const synopsis = main.querySelector(".work__synopsis");
 const synopsisMark = main.querySelector(".work__mark");
 const note = main.querySelector(".work__note");
@@ -50,6 +56,10 @@ let linkedId = null; // An edition id in ?id= opens its work with that edition
 let work = null;
 let chosenId = null; // Edition selected manually in the language selector
 let failure = null; // "notFound" | "error"
+let rating = null;
+let ratingLoading = false;
+let ratingBusy = false;
+let ratingError = null;
 
 const baseLang = (tag) => tag.split("-")[0];
 
@@ -76,30 +86,19 @@ function lifeYears(person) {
   return `${birth == null ? "?" : year(birth)}–${death == null ? "?" : year(death)}`;
 }
 
-/* AI-generated text marker: a line sparkle and «IA»; the full explanation is
-   available in the title and to screen readers. */
+/* Line icons: open book, download and share, as in the landing benefits, and
+   the sparkle that marks AI-generated text. */
 const SVG = "http://www.w3.org/2000/svg";
-function aiIcon() {
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "ai-icon");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(SVG, "path");
-  path.setAttribute("d", "M11 4c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8zM19 2.5v4M17 4.5h4");
-  svg.append(path);
-  return svg;
-}
-
-/* The same line icons as the landing benefits: open book and download. */
 const ICONS = {
   read: ["M12 6.5C10.5 5.3 8.3 4.75 4 4.75v13c4.3 0 6.5.55 8 1.75 1.5-1.2 3.7-1.75 8-1.75v-13c-4.3 0-6.5.55-8 1.75z", "M12 6.5v13"],
   download: ["M12 4v11", "m7.5 10.5 4.5 4.5 4.5-4.5", "M5 19.25h14"],
   share: ["M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3", "M18 2.75a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18 16.25a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"],
+  ai: ["M11 4c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8zM19 2.5v4M17 4.5h4"],
 };
 
-function icon(name) {
+function icon(name, className = "icon") {
   const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "icon");
+  svg.setAttribute("class", className);
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
   for (const d of ICONS[name]) {
@@ -110,6 +109,8 @@ function icon(name) {
   return svg;
 }
 
+const aiIcon = () => icon("ai", "ai-icon");
+
 /* Button with a leading icon; the text has its own span so it can be updated. */
 function action(tag, kind, name, label) {
   const el = element(tag, `btn btn--${kind}`);
@@ -117,6 +118,8 @@ function action(tag, kind, name, label) {
   return el;
 }
 
+/* AI-generated text marker: the sparkle and «IA»; the full explanation is
+   available in the title and to screen readers. */
 function aiMark(label) {
   const mark = element("span", "ai-mark");
   mark.title = label;
@@ -140,7 +143,7 @@ function joined(parts) {
    interface language but unsupported by the interface come first: with an
    Italian browser and an English interface, an Italian edition opens in Italian. */
 function preferredEdition() {
-  const ui = baseLang(uiLang());
+  const ui = uiBase();
   const supported = window.scrolliaI18n?.supported ?? [];
   const browser = (navigator.languages ?? []).map(baseLang);
   const at = browser.indexOf(ui);
@@ -166,7 +169,7 @@ function selectedEdition() {
 /* UI label: work.titles[ui] → edition in the UI language → canonical title.
    Edition / EPUB titles stay on the language selector and the reader. */
 function displayTitle() {
-  const ui = baseLang(uiLang());
+  const ui = uiBase();
   if (work.titles?.[ui]) return { text: work.titles[ui], lang: ui };
   const edition = preferredEdition();
   return edition.language === ui
@@ -176,7 +179,7 @@ function displayTitle() {
 
 function chosenSynopsis() {
   const all = work.descriptions?.length ? work.descriptions : work.description ? [work.description] : [];
-  const want = baseLang(uiLang());
+  const want = uiBase();
   return all.find((d) => d.lang === want)
     ?? all.find((d) => d.lang === work.description?.lang)
     ?? all[0]
@@ -187,12 +190,15 @@ function renderHead() {
   const primary = work.editions[0];
   const edition = selectedEdition();
   const title = displayTitle();
-  // Scrollia's own editions have their own cover: the work's art with the
-  // edition's title, so it changes with the book language.
+  // One cover on the ficha: the selected edition's JPEG (Scrollia art with that
+  // language's title, or Gutenberg/SE art). work.cover is only a fallback; the
+  // API also resolves /works/{id}/cover.jpg to edition art when the DB still
+  // points at a typographic plate.
   const own = Boolean(edition.origin);
+  const editionCover = edition.formats?.["image/jpeg"];
   const cover = bookCover({
-    cover: own ? edition.formats["image/jpeg"] : work.cover,
-    originalCover: own ? work.cover : primary.formats["image/jpeg"],
+    cover: editionCover || work.cover,
+    originalCover: editionCover ? work.cover : undefined,
     title: own ? edition.title : title.text,
     author: work.author,
     language: own ? edition.language : title.lang,
@@ -210,9 +216,11 @@ function renderHead() {
   authorLine.hidden = !work.author;
 
   const pages = edition.page_count ?? work.page_count;
+  const reads = edition.reads ?? work.reads ?? 0;
   metaLine.replaceChildren(joined([
     work.year != null && year(work.year),
     pages && plural("work.pages", pages),
+    reads > 0 && plural("work.reads", reads),
   ]));
 
   renderPicker(edition);
@@ -303,7 +311,6 @@ function shareButton(edition) {
 }
 
 const aiTranslated = (edition) => Boolean(edition.process) && edition.process !== "human";
-const unreviewedAi = (edition) => aiTranslated(edition) && !edition.human_reviewed;
 
 function sourceName(edition) {
   if (SOURCES[edition.source]) return SOURCES[edition.source];
@@ -327,7 +334,7 @@ function renderSynopsis() {
   synopsis.hidden = !chosen;
   if (!chosen) return;
 
-  const want = baseLang(uiLang());
+  const want = uiBase();
   note.hidden = chosen.lang === want;
   note.textContent = t("work.synopsisIn", "{language}").replace("{language}", languageName(chosen.lang));
 
@@ -354,8 +361,7 @@ function renderSynopsis() {
 function editionCredit(edition) {
   const translators = edition.translators.map((p) => displayName(p.name));
   const source = sourceName(edition);
-  const ai = unreviewedAi(edition) ? t("work.aiUnreviewed", "Traducción con IA, aún sin revisión humana")
-    : aiTranslated(edition) ? t("work.aiTranslation", "Traducción con IA") : null;
+  const ai = aiTranslated(edition) ? t("work.aiTranslation", "Traducción con IA") : null;
   const credit = joined([
     ai ?? (translators.length && t("work.translatedBy", "{names}").replace(
       "{names}", new Intl.ListFormat(uiLang(), { type: "conjunction" }).format(translators))),
@@ -367,12 +373,132 @@ function editionCredit(edition) {
   return credit;
 }
 
+const RATING_TOKEN_KEY = "scrollia-rating-token";
+const RATING_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+
+function storedRatingToken() {
+  try {
+    const token = localStorage.getItem(RATING_TOKEN_KEY);
+    return RATING_TOKEN.test(token ?? "") ? token : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function ratingToken() {
+  const existing = storedRatingToken();
+  if (existing) return existing;
+  try {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const token = btoa(String.fromCharCode(...bytes))
+      .replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+    localStorage.setItem(RATING_TOKEN_KEY, token);
+    return token;
+  } catch (_) {
+    return null;
+  }
+}
+
+function renderRating() {
+  ratingSection.hidden = !work;
+  if (!work) return;
+  ratingSummary.replaceChildren();
+  if (ratingLoading && !rating) {
+    ratingSummary.textContent = t("work.ratingLoading", "Cargando valoraciones…");
+  } else if (rating?.count > 0) {
+    const rounded = Math.round(rating.average);
+    const stars = element("span", "work__rating-average", "★".repeat(rounded) + "☆".repeat(5 - rounded));
+    stars.setAttribute("aria-hidden", "true");
+    const average = new Intl.NumberFormat(uiLang(), { maximumFractionDigits: 1 }).format(rating.average);
+    ratingSummary.append(stars, document.createTextNode(`${average} / 5 · ${plural("work.ratings", rating.count)}`));
+  } else if (rating) {
+    ratingSummary.textContent = t("work.ratingNone", "Aún no hay valoraciones.");
+  }
+  const own = rating?.my_rating ?? 0;
+  ratingInputs.forEach((input) => {
+    const value = Number(input.value);
+    input.checked = value === own;
+    input.disabled = ratingBusy || ratingLoading;
+    const label = input.closest("label");
+    label.querySelector('[aria-hidden="true"]').textContent = value <= own ? "★" : "☆";
+    label.querySelector(".visually-hidden").textContent = plural("work.stars", value);
+  });
+  ratingRemove.hidden = !own;
+  ratingRemove.disabled = ratingBusy || ratingLoading;
+  ratingStatus.textContent = ratingBusy
+    ? t("work.ratingSaving", "Guardando…")
+    : ratingError === "load"
+      ? t("work.ratingLoadError", "No pudimos cargar las valoraciones.")
+      : ratingError === "unsupported"
+        ? t("work.ratingUnsupported", "Este navegador no puede guardar tu valoración.")
+        : ratingError
+          ? t("work.ratingSaveError", "No pudimos guardar tu valoración. Inténtalo de nuevo.")
+          : "";
+}
+
+async function loadRating() {
+  if (!work) return;
+  const workId = work.id;
+  ratingLoading = true;
+  ratingError = null;
+  renderRating();
+  try {
+    const token = storedRatingToken();
+    const result = await api(`/works/${workId}/rating`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      cache: "no-store",
+    });
+    if (work?.id === workId) rating = result;
+  } catch (_) {
+    ratingError = "load";
+  } finally {
+    if (work?.id === workId) ratingLoading = false;
+  }
+  renderRating();
+}
+
+/* Save the reader's stars, or remove them when `stars` is null. */
+async function sendRating(stars) {
+  if (ratingBusy || !work) return;
+  const token = stars ? ratingToken() : storedRatingToken();
+  if (!token) {
+    if (stars) ratingError = "unsupported";
+    renderRating();
+    return;
+  }
+  ratingBusy = true;
+  ratingError = null;
+  renderRating();
+  const auth = { Authorization: `Bearer ${token}` };
+  try {
+    rating = await api(`/works/${work.id}/rating`, {
+      cache: "no-store",
+      ...(stars
+        ? { method: "PUT", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ stars }) }
+        : { method: "DELETE", headers: auth }),
+    });
+  } catch (_) {
+    ratingError = "save";
+  } finally {
+    ratingBusy = false;
+  }
+  renderRating();
+}
+
+ratingInputs.forEach((input) => {
+  input.addEventListener("change", () => sendRating(Number(input.value)));
+});
+ratingRemove.addEventListener("click", () => sendRating(null));
+
 function renderMeta() {
   const title = displayTitle().text;
   document.title = work.author ? `${title} — ${authorLabel(work.author)} · Scrollia` : `${title} · Scrollia`;
   const summary = chosenSynopsis()?.text ?? "";
   document.querySelector('meta[name="description"]').content =
     summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}…` : summary;
+  const canonical = `https://scrollia.org/book.html?id=${work.id}`;
+  document.querySelector('link[rel="canonical"]').href = canonical;
+  document.querySelector('meta[property="og:url"]').content = canonical;
 }
 
 const loading = main.querySelector(".work__loading");
@@ -395,6 +521,7 @@ function render() {
   state.hidden = true;
   head.hidden = false;
   renderHead();
+  renderRating();
   renderSynopsis();
   renderMeta();
 }
@@ -405,23 +532,22 @@ async function load() {
   loading.hidden = false;
   state.hidden = true;
   head.hidden = false;
-  try {
-    if (!Number.isInteger(id) || id <= 0) {
-      failure = "notFound";
-    } else {
-      const res = await fetch(`${API}/works/${id}`);
-      if (res.status === 404) failure = "notFound";
-      else if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      else {
-        work = await res.json();
-        if (work.id !== id) linkedId = id;
-      }
+  if (!Number.isInteger(id) || id <= 0) {
+    failure = "notFound";
+  } else {
+    try {
+      work = await api(`/works/${id}`);
+      if (work.id !== id) linkedId = id;
+    } catch (error) {
+      failure = error.status === 404 ? "notFound" : "error";
     }
-  } catch (_) {
-    failure = "error";
   }
   main.setAttribute("aria-busy", "false");
   render();
+  if (work && !failure) {
+    void loadRating();
+    void showComments(work.id);
+  }
 }
 
 retry.addEventListener("click", load);

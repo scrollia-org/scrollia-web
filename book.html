@@ -5,54 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scrollia</title>
   <meta name="description" content="">
+  <link rel="canonical" href="https://scrollia.org/book.html">
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="Scrollia">
+  <meta property="og:url" content="https://scrollia.org/book.html">
 
+  <!-- shared head -->
   <meta name="scrollia-api" content="https://api.scrollia.org">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161815" media="(prefers-color-scheme: dark)">
-
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-
-  <script>
-    (function () {
-      var pref;
-      try { pref = localStorage.getItem("scrollia-theme"); } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-    })();
-  </script>
-
-  <link rel="preload" href="assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <script src="./theme-boot.js?v=1"></script>
+  <link rel="preload" href="./assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./tokens.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=27">
+  <!-- /shared head -->
 </head>
 <body>
 
   <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
 
   <header class="nav">
-    <a class="nav__logo" href="index.html" aria-label="Scrollia">
-      <img src="assets/icons/favicon.svg" alt="" width="32" height="32">
+    <a class="nav__logo" href="./" aria-label="Scrollia">
+      <img src="./assets/icons/favicon.svg" alt="" width="32" height="32">
       <span aria-hidden="true">crollia</span>
     </a>
     <nav class="nav__links" aria-label="Principal" data-i18n-aria="nav.label">
-      <a href="catalog.html" data-i18n="nav.catalog">Catálogo</a>
-      <a href="index.html#app" data-i18n="nav.app">App</a>
-      <a href="index.html#mision" data-i18n="nav.mission">Misión</a>
+      <a href="./catalog.html" aria-current="page" data-i18n="nav.catalog">Catálogo</a>
+      <a href="./#app" data-i18n="nav.app">App</a>
+      <a href="./#mision" data-i18n="nav.mission">Misión</a>
+      <a href="./support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="./account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -92,7 +85,7 @@
     </div>
   </header>
 
-  <!-- Work page: all content comes from GET /works/{id} -->
+  <!-- Work metadata: GET /works/{id}; ratings: /works/{id}/rating -->
   <main id="contenido" class="section work" aria-busy="true">
     <a class="work__back" href="catalog.html" data-i18n="work.back">Volver al catálogo</a>
     <p class="shelf__message work__loading" data-i18n="reader.loading">Abriendo el libro…</p>
@@ -111,6 +104,25 @@
         <div class="work__actions"></div>
         <p class="work__edition"></p>
 
+        <section class="work__rating" aria-labelledby="valoracion" hidden>
+          <div class="work__heading">
+            <h2 id="valoracion" data-i18n="work.rating">Valoración</h2>
+          </div>
+          <p class="work__rating-summary" aria-live="polite"></p>
+          <fieldset class="work__rating-field">
+            <legend data-i18n="work.yourRating">Tu valoración</legend>
+            <div class="work__rating-stars">
+              <label><input type="radio" name="work-rating" value="1"><span aria-hidden="true">☆</span><span class="visually-hidden">1 estrella</span></label>
+              <label><input type="radio" name="work-rating" value="2"><span aria-hidden="true">☆</span><span class="visually-hidden">2 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="3"><span aria-hidden="true">☆</span><span class="visually-hidden">3 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="4"><span aria-hidden="true">☆</span><span class="visually-hidden">4 estrellas</span></label>
+              <label><input type="radio" name="work-rating" value="5"><span aria-hidden="true">☆</span><span class="visually-hidden">5 estrellas</span></label>
+            </div>
+          </fieldset>
+          <p class="work__rating-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn--secondary work__rating-remove" data-i18n="work.ratingRemove" hidden>Quitar mi valoración</button>
+        </section>
+
         <section class="work__synopsis" aria-labelledby="sinopsis" hidden>
           <div class="work__heading">
             <h2 id="sinopsis" data-i18n="work.synopsis">Sinopsis</h2>
@@ -123,6 +135,24 @@
       </div>
     </div>
 
+    <section class="comments" id="comentarios" aria-labelledby="comentarios-titulo" hidden>
+      <h2 id="comentarios-titulo" data-i18n="comments.title">Comentarios</h2>
+      <p class="comments__sign-in" hidden><a href="account.html" data-i18n="comments.signIn">Entra o crea una cuenta para comentar</a></p>
+      <p class="form__help comments__wait" hidden></p>
+      <form class="form comments__form" hidden>
+        <p class="form__help"><span class="comments__as"></span> <a href="account.html" data-i18n="comments.change">Cambiar el icono</a></p>
+        <label class="form__field">
+          <span data-i18n="comments.yours">Tu comentario</span>
+          <textarea name="text" rows="4" maxlength="1000" required aria-describedby="comentario-ayuda"></textarea>
+        </label>
+        <p class="form__help" id="comentario-ayuda" data-i18n="comments.help">Lo verá cualquiera, junto a tu nombre público. No incluyas datos personales.</p>
+        <button class="btn btn--primary" data-i18n="comments.publish">Publicar</button>
+      </form>
+      <p class="form__status" role="status"></p>
+      <ol class="comments__list"></ol>
+      <button type="button" class="btn btn--secondary comments__more" data-i18n="comments.more" hidden>Ver más comentarios</button>
+    </section>
+
     <!-- Missing work or network error states, never an empty work page -->
     <div class="work__state" hidden>
       <p class="shelf__message"></p>
@@ -133,17 +163,17 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="assets/icons/favicon.svg" alt="Scrollia" width="28" height="28">
+      <img src="./assets/icons/favicon.svg" alt="Scrollia" width="28" height="28">
       <span aria-hidden="true">crollia</span>
     </div>
     <div class="footer__text">
       <p data-i18n="footer.built">Construido sobre el corpus del <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, con ediciones de <a href="https://standardebooks.org" rel="noopener">Standard Ebooks</a> y <a href="https://www.liberliber.it" rel="noopener">Liber Liber</a></p>
       <p class="fine" data-i18n="footer.legal">Los libros son de dominio público en sus jurisdicciones correspondientes.</p>
-      <p class="fine"><a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
+      <p class="fine"><a href="./faq/" data-i18n="footer.faq">Preguntas frecuentes</a> · <a href="./support/" data-i18n="footer.support">Apoyo</a> · <a href="./privacy/" data-i18n="footer.privacy">Privacidad</a> · <a href="https://github.com/scrollia-org" rel="noopener" data-i18n="footer.code">Código</a> · <a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
     </div>
   </footer>
 
-  <script src="i18n.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
   <script src="app.js"></script>
   <script type="module" src="book.js"></script>
 </body>

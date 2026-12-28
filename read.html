@@ -17,30 +17,12 @@
 
   <!-- One appearance decision shared with the site: Night or AMOLED in dark
        mode; otherwise Sepia when selected, or Paper. -->
-  <script>
-    (function () {
-      var pref, reader;
-      try {
-        pref = localStorage.getItem("scrollia-theme");
-        reader = localStorage.getItem("scrollia-reader-theme");
-      } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-      root.dataset.readerTheme = theme === "dark" ? "night" : theme === "amoled" ? "amoled" : reader === "sepia" ? "sepia" : "paper";
-    })();
-  </script>
+  <script src="theme-boot.js?v=1" data-reader></script>
 
   <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body class="reading">
 
@@ -136,7 +118,7 @@
     </div>
   </dialog>
 
-  <script src="i18n.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
   <script type="module" src="read.js"></script>
 </body>
 </html>

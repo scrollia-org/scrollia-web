@@ -5,26 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacidad — Scrollia</title>
   <meta name="description" content="Política de privacidad de Scrollia y Scrollia para Android.">
+  <link rel="canonical" href="https://scrollia.org/privacy/">
+  <meta property="og:url" content="https://scrollia.org/privacy/">
+
+  <!-- shared head -->
+  <meta name="scrollia-api" content="https://api.scrollia.org">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161815" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-  <script>
-    (function () {
-      var pref;
-      try { pref = localStorage.getItem("scrollia-theme"); } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-    })();
-  </script>
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="../theme-boot.js?v=1"></script>
+  <link rel="preload" href="../assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../tokens.css?v=2">
-  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../styles.css?v=27">
+  <!-- /shared head -->
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
@@ -33,10 +32,16 @@
       <img src="../assets/icons/favicon.svg" alt="" width="32" height="32">
       <span aria-hidden="true">crollia</span>
     </a>
-    <nav class="nav__links" aria-label="Legal" data-i18n-aria="privacy.navLegal">
+    <nav class="nav__links" aria-label="Principal" data-i18n-aria="nav.label">
       <a href="../catalog.html" data-i18n="nav.catalog">Catálogo</a>
+      <a href="../#app" data-i18n="nav.app">App</a>
+      <a href="../#mision" data-i18n="nav.mission">Misión</a>
+      <a href="../support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="../account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -79,31 +84,46 @@
   <main id="contenido" class="section legal">
     <p class="caption" data-i18n="privacy.caption">Privacidad</p>
     <h1 data-i18n="privacy.heading">Política de privacidad</h1>
-    <p class="legal__meta" data-i18n="privacy.meta">Scrollia y Scrollia para Android · Vigente desde el 27 de octubre de 2026</p>
+    <p class="legal__meta" data-i18n="privacy.meta">Scrollia y Scrollia para Android · Vigente desde el 28 de diciembre de 2026</p>
 
     <section>
       <h2 data-i18n="privacy.summaryTitle">Resumen</h2>
-      <p data-i18n="privacy.summary">Scrollia no tiene cuentas, anuncios ni analítica publicitaria. No vendemos datos ni creamos perfiles de lectores. La biblioteca, el progreso y los ajustes se guardan en tu dispositivo. Para ofrecer el catálogo y las descargas, la app y la web se comunican con <strong>api.scrollia.org</strong> mediante HTTPS.</p>
+      <p data-i18n="privacy.summary">Scrollia no tiene anuncios ni analítica publicitaria, y la cuenta es opcional. No vendemos datos ni creamos perfiles de lectores. Sin cuenta, la biblioteca, el progreso y los ajustes se guardan solo en tu dispositivo. Para ofrecer el catálogo y las descargas, la app y la web se comunican con <strong>api.scrollia.org</strong> mediante HTTPS.</p>
 
       <h2 data-i18n="privacy.controllerTitle">Responsable y contacto</h2>
       <p data-i18n="privacy.controller">Esta política se aplica a Scrollia, su sitio web y su aplicación Android. Para preguntas o solicitudes de privacidad, escribe a <a href="mailto:contact@scrollia.org">contact@scrollia.org</a>.</p>
 
       <h2 data-i18n="privacy.deviceTitle">Datos que permanecen en tu dispositivo</h2>
-      <p data-i18n="privacy.device">Los libros descargados o importados, el progreso de lectura y las preferencias se almacenan localmente. Scrollia no los sincroniza con una cuenta ni los envía a nuestros servidores. La importación usa el selector de archivos de Android; no pedimos acceso general al almacenamiento, contactos, ubicación, cámara o micrófono. La app no activa la copia de seguridad automática de Android.</p>
+      <p data-i18n="privacy.device">Los libros descargados o importados, el progreso de lectura y las preferencias se almacenan localmente. No se envían a nuestros servidores, salvo el progreso de lectura en la web si entras en tu cuenta. La importación usa el selector de archivos de Android; no pedimos acceso general al almacenamiento, contactos, ubicación, cámara o micrófono. La app no activa la copia de seguridad automática de Android.</p>
 
       <h2 data-i18n="privacy.logsTitle">Solicitudes al catálogo y registros técnicos</h2>
       <p data-i18n="privacy.logs1">Al consultar el catálogo, buscar una obra, ver una portada o descargar un libro, tu dispositivo transmite la solicitud a nuestro servidor. Como ocurre en un servicio web habitual, los registros técnicos pueden incluir fecha, dirección IP, agente de usuario y URL solicitada; una URL de búsqueda puede contener el término escrito. Usamos estos registros únicamente para operar, proteger y diagnosticar el servicio, no para publicidad ni perfiles.</p>
       <p data-i18n="privacy.logs2">Los registros se conservan en el journal del servidor hasta su rotación automática por los límites de almacenamiento del sistema. No ofrecemos un historial de búsqueda a otros usuarios. Puedes solicitar información o eliminación mediante el contacto indicado; la eliminación de registros históricos puede requerir identificar entradas concretas y está sujeta a obligaciones técnicas o legales.</p>
 
+      <h2 data-i18n="privacy.readsTitle">Conteos de lectura anónimos</h2>
+      <p data-i18n="privacy.reads">Para mostrar «lo más leído» en la web y ordenar el catálogo, la API cuenta aperturas y descargas de cada edición por día, sin guardar quién las hizo: no hay cookies, identificadores de lector ni perfiles. Solo se guarda un total agregado (edición + día). Eso no es analítica publicitaria ni seguimiento entre sitios; «Sin rastreo» sigue significando que no te perfilamos ni vendemos datos.</p>
+
+      <h2 data-i18n="privacy.ratingsTitle">Valoraciones públicas</h2>
+      <p data-i18n="privacy.ratings">Al valorar una obra, el navegador crea un token aleatorio y lo guarda localmente. El servidor almacena solo su hash, la obra, las estrellas y las fechas de creación y actualización. No pedimos cuenta, nombre ni correo y no asociamos la valoración a tu IP. Puedes cambiarla o retirarla con el mismo navegador; si borras sus datos, pierdes el control del voto anterior. Todos ven la media y el total, nunca la lista de votantes.</p>
+
+      <h2 data-i18n="privacy.accountTitle">Cuenta opcional y comentarios</h2>
+      <p data-i18n="privacy.account">Si creas una cuenta en la web, no pedimos correo ni contraseña: te damos una clave y guardamos solo su hash, que no permite recuperarla. Con ella guardamos la fecha de creación, tu nombre público y tu icono, los libros que lees con su posición y la fecha de la última lectura, tus comentarios y tus votos. Los usamos solo para seguir tus libros en otros navegadores y para publicar tus comentarios; la base es tu consentimiento. Los comentarios son públicos con tu nombre; se ocultan los que reciben muchos votos en contra y podemos ocultar los que se denuncien. La clave se queda en tu navegador hasta que cierres la sesión. En <a href="../account.html">tu cuenta</a> puedes descargar tus datos o eliminarla con todo su contenido; de las copias de seguridad guardamos solo las tres últimas, así que desaparecen al hacer otras nuevas. Si pierdes la clave, no podemos saber qué cuenta era tuya. La app Android no usa cuentas. Para crear una cuenta debes tener al menos 16 años.</p>
+
+      <h2 data-i18n="privacy.countryTitle">País y catálogo</h2>
+      <p data-i18n="privacy.country">Para ofrecer solo ediciones de dominio público donde te conectas, la API usa el país que indica Cloudflare en cada petición (`CF-IPCountry`). No guardamos ese país ni tu IP para perfiles: se usa al responder y se descarta. Si el país no se puede saber, solo se muestran ediciones libres en todo el mundo. Una VPN puede cambiar el catálogo que ves.</p>
+
       <h2 data-i18n="privacy.providersTitle">Proveedores</h2>
       <p data-i18n="privacy.providers1"><strong>Cloudflare</strong> distribuye y protege la conexión a scrollia.org y api.scrollia.org, por lo que procesa datos de conexión como la dirección IP conforme a su propia <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">política de privacidad</a>. No incluimos SDK publicitarios ni de analítica.</p>
       <p data-i18n="privacy.providers2"><strong>Google Translate</strong> solo recibe el texto que decidas traducir cuando pulsas esa acción y se abre el navegador. No enviamos texto a Google automáticamente. Ese uso se rige por la <a href="https://policies.google.com/privacy" rel="noopener">política de Google</a>.</p>
 
+      <h2 data-i18n="privacy.donationsTitle">Donaciones</h2>
+      <p data-i18n="privacy.donations">La página de apoyo genera los QR en tu navegador y no conecta tu cartera. Los servicios de pago se abren como sitios externos y procesan los datos que les des bajo sus propias políticas. No recibimos los datos de tu tarjeta. Las direcciones cripto son públicas y sus transacciones pueden ser visibles y vinculables en la cadena; no son necesariamente anónimas.</p>
+
       <h2 data-i18n="privacy.contentTitle">Contenido y fuentes</h2>
-      <p data-i18n="privacy.content">Las sinopsis proceden de Wikipedia y se atribuyen bajo CC BY-SA 4.0. Las fuentes tipográficas se distribuyen con la app o el sitio; no se cargan desde Google Fonts ni otros servidores de terceros.</p>
+      <p data-i18n="privacy.content">Las sinopsis son textos propios creados con IA o revisados por una persona. Las fuentes tipográficas se distribuyen con la app o el sitio; no se cargan desde Google Fonts ni otros servidores de terceros.</p>
 
       <h2 data-i18n="privacy.deletionTitle">Eliminación y seguridad</h2>
-      <p data-i18n="privacy.deletion">Puedes borrar libros desde la app. Al desinstalarla, Android elimina su biblioteca, progreso y ajustes locales; los archivos originales que importaste no se modifican. No existe una cuenta Scrollia que eliminar. Las conexiones a nuestros servicios usan HTTPS.</p>
+      <p data-i18n="privacy.deletion">Puedes borrar libros desde la app. Al desinstalarla, Android elimina su biblioteca, progreso y ajustes locales; los archivos originales que importaste no se modifican. Si tienes cuenta, elimínala desde su página. Las conexiones a nuestros servicios usan HTTPS.</p>
 
       <h2 data-i18n="privacy.childrenTitle">Menores y alcance internacional</h2>
       <p data-i18n="privacy.children">Scrollia es una biblioteca para público general y no está dirigida específicamente a menores de 13 años. No solicitamos edad ni datos escolares. Cloudflare puede procesar conexiones en otros países; aplicamos esta política con independencia de tu ubicación.</p>
@@ -114,11 +134,18 @@
   </main>
 
   <footer class="footer">
-    <a class="footer__brand" href="../" aria-label="Scrollia"><img src="../assets/icons/favicon.svg" alt="" width="28" height="28"><span aria-hidden="true">crollia</span></a>
-    <p class="footer__text"><a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
+    <div class="footer__brand">
+      <img src="../assets/icons/favicon.svg" alt="Scrollia" width="28" height="28">
+      <span aria-hidden="true">crollia</span>
+    </div>
+    <div class="footer__text">
+      <p data-i18n="footer.built">Construido sobre el corpus del <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, con ediciones de <a href="https://standardebooks.org" rel="noopener">Standard Ebooks</a> y <a href="https://www.liberliber.it" rel="noopener">Liber Liber</a></p>
+      <p class="fine" data-i18n="footer.legal">Los libros son de dominio público en sus jurisdicciones correspondientes.</p>
+      <p class="fine"><a href="../faq/" data-i18n="footer.faq">Preguntas frecuentes</a> · <a href="../support/" data-i18n="footer.support">Apoyo</a> · <a href="../privacy/" data-i18n="footer.privacy">Privacidad</a> · <a href="https://github.com/scrollia-org" rel="noopener" data-i18n="footer.code">Código</a> · <a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
+    </div>
   </footer>
 
-  <script src="../i18n.js"></script>
+  <script src="../i18n.js?v=3"></script>
   <script src="../app.js"></script>
 </body>
 </html>

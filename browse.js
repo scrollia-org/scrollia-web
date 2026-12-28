@@ -3,7 +3,7 @@
    from GET /categories. The URL stores all state (?q=…&lang=…&genre=…&sort=…&page=…)
    so it can be shared; page changes add history entries for Back navigation. */
 
-import { API, t, plural, endonym, displayName, element, bookCard } from "./api.js";
+import { api, t, uiBase, plural, endonym, displayName, element, shortTitle, shelfPlaceholders, bookCard } from "./api.js";
 
 const PAGE_SIZE = 24; // Multiple of common grid columns (4/6); avoids a short last row looking final
 const DEBOUNCE = 250;
@@ -24,13 +24,14 @@ const params = new URLSearchParams(location.search);
 const initialLang = params.get("lang");
 let query = params.get("q") ?? "";
 // One language at a time, as in the app; use the first from an old multi-language link
-let langs = new Set(initialLang && initialLang !== "all" ? initialLang.split(",").filter(Boolean).slice(0, 1) : []);
+let lang = initialLang && initialLang !== "all" ? initialLang.split(",").find(Boolean) ?? "" : "";
 let followUi = initialLang === null;
 let availableLangs = [];
+let languageCounts = {};
 let initialized = false;
 let page = pageFrom(params);
 let genre = params.get("genre") ?? "";
-const SORTS = ["popular", "title", "author", "added"];
+const SORTS = ["popular", "popular7", "title", "author", "added"];
 let sort = SORTS.includes(params.get("sort")) ? params.get("sort") : "popular";
 let total = null;
 let controller = null;
@@ -44,44 +45,24 @@ function pageFrom(search) {
   return Number.isFinite(n) && n > 0 ? n : 1;
 }
 
-function preferredUiLang() {
-  try {
-    return (localStorage.getItem("scrollia-lang") || navigator.language || "es").slice(0, 2);
-  } catch (_) {
-    return (navigator.language || "es").slice(0, 2);
-  }
-}
-
-function sameLangs(a, b) {
-  return a.size === b.size && [...a].every((lang) => b.has(lang));
-}
-
-function syncChecks() {
-  langSelect.value = langs.size ? [...langs][0] : "";
-}
-
-function applyUiDefault(lang) {
+/* Until the reader picks a language, follow the interface's when it has books. */
+function applyUiDefault() {
   if (!followUi || !availableLangs.length) return false;
-  const next = availableLangs.includes(lang) ? new Set([lang]) : new Set();
-  if (sameLangs(langs, next)) return false;
-  langs = next;
+  const next = availableLangs.includes(uiBase()) ? uiBase() : "";
+  if (next === lang) return false;
+  lang = next;
   if (initialized) page = 1;
-  syncChecks();
+  langSelect.value = lang;
   syncUrl();
   return true;
 }
-
-/* Gutenberg uses titles such as "Moby Dick; Or, The Whale" or "The Odyssey:
-   Rendered into English Prose…"; cards and covers use the short title, while
-   the work page shows the full one. */
-const shortTitle = (title) => title.split(/[;:]\s/)[0];
 
 /* /books promotes the edition in the requested language: language and cover
    belong to that edition. The card title prefers work.titles in the UI
    language so a Chinese-only work still reads clearly in Spanish. */
 function toWork(result) {
   const edition = result.editions.find((e) => e.id === result.id) ?? result.editions[0];
-  const ui = preferredUiLang();
+  const ui = uiBase();
   const label = result.titles?.[ui] ?? result.title;
   return {
     id: result.edition_ids?.[0] ?? result.id,
@@ -90,22 +71,29 @@ function toWork(result) {
     author: result.authors[0] ? displayName(result.authors[0].name) : "",
     language: edition.languages[0],
     cover: result.formats["image/jpeg"],
+    reads: result.reads ?? 0,
   };
 }
 
-function url() {
-  const search = new URLSearchParams({ page, page_size: PAGE_SIZE });
+/* What narrows both the shelf and each genre count. */
+function filters(values) {
+  const search = new URLSearchParams(values);
   if (query.trim()) search.set("search", query.trim());
-  if (langs.size) search.set("languages", [...langs].join(","));
+  if (lang) search.set("languages", lang);
+  return search;
+}
+
+function url() {
+  const search = filters({ page, page_size: PAGE_SIZE });
   if (genre) search.set("topic", genre);
   if (sort !== "popular") search.set("sort", sort);
-  return `${API}/books?${search}`;
+  return `/books?${search}`;
 }
 
 function pageHref(n) {
   const search = new URLSearchParams();
   if (query.trim()) search.set("q", query.trim());
-  if (!followUi) search.set("lang", langs.size ? [...langs].join(",") : "all");
+  if (!followUi) search.set("lang", lang || "all");
   if (genre) search.set("genre", genre);
   if (sort !== "popular") search.set("sort", sort);
   if (n > 1) search.set("page", n);
@@ -123,11 +111,7 @@ function showLoading() {
   shelf.hidden = false;
   countLine.textContent = t("catalog.loading", "Cargando catálogo…");
   shelf.setAttribute("aria-busy", "true");
-  shelf.replaceChildren(...Array.from({ length: PAGE_SIZE }, () => {
-    const placeholder = element("div", "book book--placeholder");
-    placeholder.append(element("span", "cover-placeholder"));
-    return placeholder;
-  }));
+  shelf.replaceChildren(...shelfPlaceholders(PAGE_SIZE));
 }
 
 const lastPage = () => Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
@@ -206,9 +190,7 @@ async function load({ focusFirst = false } = {}) {
   showLoading();
 
   try {
-    const res = await fetch(url(), { signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await api(url(), { signal: controller.signal });
     total = data.count;
     // An old link or shorter catalog can point beyond the last page: use the last one
     if (!data.results.length && total && page > lastPage()) {
@@ -257,16 +239,16 @@ function option(value, label, lang) {
 function renderLanguages() {
   langSelect.replaceChildren(
     option("", t("browse.allLanguages", "Todos los idiomas")),
-    ...availableLangs.map((code) => option(code, endonym(code), code)),
+    ...availableLangs.map((code) => option(code, `${endonym(code)} (${languageCounts[code]})`, code)),
   );
-  syncChecks();
+  langSelect.value = lang;
 }
 
 async function loadLanguages() {
   try {
-    const res = await fetch(`${API}/site?limit=1`);
-    if (!res.ok) return;
-    availableLangs = Object.keys((await res.json()).languages ?? {});
+    const site = await api("/site?limit=1");
+    languageCounts = site.languages ?? {};
+    availableLangs = Object.keys(languageCounts);
     if (availableLangs.length < 2) return;
     renderLanguages();
     langSelect.hidden = false;
@@ -290,22 +272,21 @@ function renderGenres() {
 async function loadGenres() {
   genreController?.abort();
   genreController = new AbortController();
-  const search = new URLSearchParams();
-  if (query.trim()) search.set("search", query.trim());
-  if (langs.size) search.set("languages", [...langs].join(","));
   try {
-    const res = await fetch(`${API}/categories?${search}`, { signal: genreController.signal });
-    if (!res.ok) return;
-    genreCounts = await res.json();
+    genreCounts = await api(`/categories?${filters()}`, { signal: genreController.signal });
     renderGenres();
   } catch (_) {}
 }
 
-/* Searching or changing language also changes each genre count. */
-function refilter() {
+function reload() {
   page = 1;
   syncUrl();
   load();
+}
+
+/* Searching or changing language also changes each genre count. */
+function refilter() {
+  reload();
   loadGenres();
 }
 
@@ -327,22 +308,18 @@ form.addEventListener("submit", (event) => {
 
 langSelect.addEventListener("change", () => {
   followUi = false;
-  langs = new Set(langSelect.value ? [langSelect.value] : []);
+  lang = langSelect.value;
   refilter();
 });
 
 genreSelect.addEventListener("change", () => {
   genre = genreSelect.value;
-  page = 1;
-  syncUrl();
-  load();
+  reload();
 });
 
 sortSelect.addEventListener("change", () => {
   sort = sortSelect.value;
-  page = 1;
-  syncUrl();
-  load();
+  reload();
 });
 
 /* Links retain their URLs for opening another tab or copying; a normal click
@@ -369,14 +346,13 @@ empty.querySelector("button").addEventListener("click", () => {
   input.focus();
 });
 
-document.addEventListener("scrollia:lang", (event) => {
+document.addEventListener("scrollia:lang", () => {
   renderCount();
   renderPager();
   if (availableLangs.length > 1) renderLanguages();
   if (genreCounts.length) renderGenres();
   if (!empty.hidden) renderEmpty();
-  const lang = (event.detail?.lang ?? "").split("-")[0];
-  if (initialized && applyUiDefault(lang)) {
+  if (initialized && applyUiDefault()) {
     load();
     loadGenres();
   }
@@ -384,8 +360,8 @@ document.addEventListener("scrollia:lang", (event) => {
 
 async function init() {
   await loadLanguages();
-  applyUiDefault(preferredUiLang());
-  syncChecks();
+  applyUiDefault();
+  langSelect.value = lang;
   initialized = true;
   load();
   loadGenres();

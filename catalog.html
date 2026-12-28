@@ -5,54 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scrollia</title>
   <meta name="description" content="">
+  <link rel="canonical" href="https://scrollia.org/catalog.html">
+  <meta property="og:url" content="https://scrollia.org/catalog.html">
 
+  <!-- shared head -->
   <meta name="scrollia-api" content="https://api.scrollia.org">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161815" media="(prefers-color-scheme: dark)">
-
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-
-  <script>
-    (function () {
-      var pref;
-      try { pref = localStorage.getItem("scrollia-theme"); } catch (_) {}
-      if (pref !== "light" && pref !== "dark" && pref !== "amoled" && pref !== "auto") {
-        pref = "auto";
-      }
-      var theme = pref === "auto"
-        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-        : pref;
-      var root = document.documentElement;
-      root.dataset.themePref = pref;
-      root.dataset.theme = theme;
-    })();
-  </script>
-
-  <link rel="preload" href="assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <script src="./theme-boot.js?v=1"></script>
+  <link rel="preload" href="./assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./tokens.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=27">
+  <!-- /shared head -->
 </head>
 <body>
 
   <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
 
   <header class="nav">
-    <a class="nav__logo" href="index.html" aria-label="Scrollia">
-      <img src="assets/icons/favicon.svg" alt="" width="32" height="32">
+    <a class="nav__logo" href="./" aria-label="Scrollia">
+      <img src="./assets/icons/favicon.svg" alt="" width="32" height="32">
       <span aria-hidden="true">crollia</span>
     </a>
     <nav class="nav__links" aria-label="Principal" data-i18n-aria="nav.label">
-      <a href="catalog.html" aria-current="page" data-i18n="nav.catalog">Catálogo</a>
-      <a href="index.html#app" data-i18n="nav.app">App</a>
-      <a href="index.html#mision" data-i18n="nav.mission">Misión</a>
+      <a href="./catalog.html" aria-current="page" data-i18n="nav.catalog">Catálogo</a>
+      <a href="./#app" data-i18n="nav.app">App</a>
+      <a href="./#mision" data-i18n="nav.mission">Misión</a>
+      <a href="./support/" data-i18n="nav.donate">Donar</a>
     </nav>
     <div class="nav__tools">
+      <a class="nav__account" href="./account.html" aria-label="Tu cuenta" data-i18n-aria="account.title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.9-3.6 3.7-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/></svg>
+      </a>
       <select class="nav__lang" aria-label="Idioma" data-i18n-aria="nav.language">
         <option value="es" lang="es">Español</option>
         <option value="en" lang="en">English</option>
@@ -114,7 +105,8 @@
       <label class="browse__sort">
         <span data-i18n="browse.sort">Ordenar por</span>
         <select class="browse__picker browse__picker--quiet" name="sort">
-          <option value="popular" data-i18n="browse.sortPopular">Popularidad</option>
+          <option value="popular" data-i18n="browse.sortPopular">Más leídos</option>
+          <option value="popular7" data-i18n="browse.sortPopular7">Más leídos (7 días)</option>
           <option value="added" data-i18n="browse.sortAdded">Recién llegados</option>
           <option value="title" data-i18n="browse.sortTitle">Título A–Z</option>
           <option value="author" data-i18n="browse.sortAuthor">Autor A–Z</option>
@@ -139,17 +131,17 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="assets/icons/favicon.svg" alt="Scrollia" width="28" height="28">
+      <img src="./assets/icons/favicon.svg" alt="Scrollia" width="28" height="28">
       <span aria-hidden="true">crollia</span>
     </div>
     <div class="footer__text">
       <p data-i18n="footer.built">Construido sobre el corpus del <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, con ediciones de <a href="https://standardebooks.org" rel="noopener">Standard Ebooks</a> y <a href="https://www.liberliber.it" rel="noopener">Liber Liber</a></p>
       <p class="fine" data-i18n="footer.legal">Los libros son de dominio público en sus jurisdicciones correspondientes.</p>
-      <p class="fine"><a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
+      <p class="fine"><a href="./faq/" data-i18n="footer.faq">Preguntas frecuentes</a> · <a href="./support/" data-i18n="footer.support">Apoyo</a> · <a href="./privacy/" data-i18n="footer.privacy">Privacidad</a> · <a href="https://github.com/scrollia-org" rel="noopener" data-i18n="footer.code">Código</a> · <a href="mailto:contact@scrollia.org">contact@scrollia.org</a></p>
     </div>
   </footer>
 
-  <script src="i18n.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
   <script src="app.js"></script>
   <script type="module" src="browse.js"></script>
 </body>
