@@ -185,7 +185,15 @@
     "hidden": "Le commentaire a été masqué par les votes contre.",
     "wait": "Les nouveaux comptes attendent un jour avant de commenter et de voter. Vous pourrez le faire à partir du {date}.",
     "as": "Vous commentez en tant que {name}.",
-    "change": "Changer l’icône"
+    "change": "Changer l’icône",
+    "accept": "J’accepte les <a href=\"rules/\">règles de la communauté</a>",
+    "rules": "Règles",
+    "options": "Options",
+    "reportReader": "Signaler l’auteur",
+    "block": "Bloquer l’auteur",
+    "reportReaderAsk": "Signaler {name} ?",
+    "blockAsk": "Ne plus voir {name} ?",
+    "blockedDone": "Vous ne verrez plus les commentaires de {name}."
   },
   "account": {
     "docTitle": "Votre compte — Scrollia",
@@ -249,7 +257,9 @@
     "noComments": "Vous n’avez encore commenté aucun livre.",
     "commentHidden": "Masqué",
     "roll": "Un autre nom",
-    "rolled": "Vous pouvez le changer pendant le premier jour."
+    "rolled": "Vous pouvez le changer pendant le premier jour.",
+    "blocked": "Lecteurs bloqués",
+    "unblock": "Débloquer"
   },
   "reader": {
     "back": "Retour à la fiche",
@@ -297,7 +307,7 @@
     "controllerTitle": "Responsable et contact",
     "controller": "Cette politique s’applique à Scrollia, à son site et à son application Android. Pour toute question ou demande relative à la confidentialité, écrivez à <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "deviceTitle": "Données qui restent sur votre appareil",
-    "device": "Les livres téléchargés ou importés, la progression de lecture et les préférences sont stockés localement. Ils ne sont pas envoyés à nos serveurs, sauf la progression de lecture sur le site si vous vous connectez à votre compte. L’importation utilise le sélecteur de fichiers d’Android ; nous ne demandons pas d’accès général au stockage, aux contacts, à la localisation, à la caméra ou au micro. La sauvegarde automatique d’Android est désactivée pour l’app.",
+    "device": "Les livres téléchargés ou importés, la progression de lecture et les préférences sont stockés localement. Ils ne sont pas envoyés à nos serveurs, sauf la progression de lecture des livres de Scrollia si vous vous connectez à votre compte (jamais les livres importés). L’importation utilise le sélecteur de fichiers d’Android ; nous ne demandons pas d’accès général au stockage, aux contacts, à la localisation, à la caméra ou au micro. La sauvegarde automatique d’Android est désactivée pour l’app.",
     "logsTitle": "Requêtes au catalogue et journaux techniques",
     "logs1": "Consulter le catalogue, rechercher, charger une couverture ou télécharger un livre envoie une requête à notre serveur. Les journaux techniques habituels peuvent inclure la date, l’adresse IP, l’agent utilisateur et l’URL demandée ; une URL de recherche peut contenir le terme saisi. Nous utilisons ces enregistrements uniquement pour exploiter, sécuriser et diagnostiquer le service, pas pour la publicité ni le profilage.",
     "logs2": "Les enregistrements restent dans le journal du serveur jusqu’à la rotation automatique selon les limites de stockage du système. Nous n’exposons pas votre historique de recherche aux autres utilisateurs. Vous pouvez demander des informations ou une suppression via le contact ci-dessus ; identifier des entrées historiques précises peut être nécessaire et les demandes peuvent être soumises à des obligations techniques ou légales.",
@@ -306,7 +316,7 @@
     "ratingsTitle": "Notes publiques",
     "ratings": "Quand vous notez une œuvre, le navigateur crée un jeton aléatoire et le conserve localement. Le serveur stocke seulement son hash, l’œuvre, les étoiles et les dates de création et modification. Nous ne demandons ni compte, ni nom, ni courriel et n’associons pas la note à votre IP. Vous pouvez la modifier ou la retirer avec le même navigateur; effacer ses données fait perdre le contrôle du vote précédent. Tous voient la moyenne et le total, jamais la liste des votants.",
     "accountTitle": "Compte facultatif et commentaires",
-    "account": "Si vous créez un compte sur le site, nous ne demandons ni adresse e-mail ni mot de passe : nous vous donnons une clé et n’en conservons que l’empreinte, qui ne permet pas de la retrouver. Nous y associons la date de création, votre nom public et votre icône, les livres que vous lisez avec votre position et la date de dernière lecture, vos commentaires et vos votes. Nous les utilisons uniquement pour suivre vos livres dans d’autres navigateurs et publier vos commentaires ; la base légale est votre consentement. Les commentaires sont publics sous votre nom ; ceux qui reçoivent beaucoup de votes contre sont masqués et nous pouvons masquer ceux qui sont signalés. La clé reste dans votre navigateur jusqu’à votre déconnexion. Dans <a href=\"../account.html\">votre compte</a>, vous pouvez télécharger vos données ou le supprimer avec tout son contenu ; nous ne gardons que les trois dernières sauvegardes : vos données en disparaissent à mesure que nous en faisons de nouvelles. Si vous perdez la clé, nous ne pouvons pas savoir quel compte était le vôtre. L’app Android n’utilise pas de compte. Vous devez avoir au moins 16 ans pour créer un compte.",
+    "account": "Si vous créez un compte sur le site ou dans l’app, nous ne demandons ni adresse e-mail ni mot de passe : nous vous donnons une clé et n’en conservons que l’empreinte, qui ne permet pas de la retrouver. Nous y associons la date de création, votre nom public et votre icône, les livres que vous lisez avec votre position et la date de dernière lecture, vos commentaires et vos votes, la date à laquelle vous avez accepté les <a href=\"../rules/\">règles de la communauté</a>, les lecteurs que vous bloquez et le nombre de signalements reçus. Nous les utilisons uniquement pour suivre vos livres sur d’autres appareils, modérer et publier vos commentaires ; la base légale est votre consentement. Les commentaires sont publics sous votre nom ; ceux qui reçoivent beaucoup de votes contre sont masqués et nous pouvons masquer ceux qui sont signalés. La clé reste dans votre navigateur ou dans l’app jusqu’à votre déconnexion. Dans <a href=\"../account.html\">votre compte</a>, vous pouvez télécharger vos données ou le supprimer avec tout son contenu ; nous ne gardons que les trois dernières sauvegardes : vos données en disparaissent à mesure que nous en faisons de nouvelles. Si vous perdez la clé, nous ne pouvons pas savoir quel compte était le vôtre. Vous devez avoir au moins 16 ans pour créer un compte.",
     "donationsTitle": "Dons",
     "donations": "La page de soutien génère les QR dans votre navigateur et ne connecte jamais votre portefeuille. Les services de paiement s’ouvrent comme sites externes et traitent les données que vous leur donnez selon leurs propres politiques. Nous ne recevons pas vos données de carte. Les adresses crypto sont publiques et leurs transactions peuvent être visibles et reliées sur la chaîne; elles ne sont pas nécessairement anonymes.",
     "countryTitle": "Pays et catalogue",
@@ -450,5 +460,27 @@
     "artCaption": "<cite>Femme lisant</cite> · Camille Corot, 1869–1870",
     "chooseNetwork": "Réseau",
     "addressFor": "Adresse {asset} · réseau {network}"
+  },
+  "rules": {
+    "docTitle": "Règles de la communauté — Scrollia",
+    "description": "Ce que l’on peut publier dans les commentaires de Scrollia et comment ils sont modérés.",
+    "caption": "Communauté",
+    "heading": "Règles de la communauté",
+    "meta": "Commentaires de Scrollia et de Scrollia pour Android · En vigueur depuis le 28 décembre 2026",
+    "intro": "Les commentaires servent à parler des livres. Pour publier, vous devez accepter ces règles et avoir au moins 16 ans.",
+    "notTitle": "Interdit",
+    "n1": "Insulter, harceler ou menacer, ou promouvoir la haine contre des personnes ou des groupes.",
+    "n2": "Le contenu sexuel. Tout ce qui sexualise des mineurs est supprimé et signalé aux autorités.",
+    "n3": "Promouvoir la violence, le suicide, le terrorisme ou toute activité illégale.",
+    "n4": "Publier des données personnelles, les vôtres ou celles d’autrui.",
+    "n5": "La publicité, les liens trompeurs ou les messages répétés.",
+    "n6": "Se faire passer pour une autre personne ou pour Scrollia.",
+    "spoilers": "Si vous révélez la fin d’un livre, prévenez au début.",
+    "actTitle": "Ce que nous faisons",
+    "act": "Nous masquons les commentaires qui reçoivent beaucoup de votes contre. Une personne examine les signalements et peut retirer des commentaires ou supprimer le compte de quiconque enfreint ces règles.",
+    "reportTitle": "Signaler et bloquer",
+    "report": "Dans les options de chaque commentaire, vous pouvez signaler le commentaire, signaler son auteur ou le bloquer pour ne plus voir ce qu’il publie. Vous pouvez le débloquer dans <a href=\"../account.html\">votre compte</a>.",
+    "contactTitle": "Contact",
+    "contact": "Pour nous avertir d’une urgence ou contester une décision, écrivez à <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
   }
 }

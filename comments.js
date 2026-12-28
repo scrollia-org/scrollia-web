@@ -13,13 +13,14 @@ const status = section.querySelector(".form__status");
 const list = section.querySelector(".comments__list");
 const more = section.querySelector(".comments__more");
 const textInput = form.elements.text;
+const rules = form.elements.rules;
 
 let workId = null;
 let top = []; // The best voted, shown first
 let comments = null; // The others, newest first; null until loaded
 let next = null;
-let account = null; // { name, avatar, speaks_from } once known
-let message = null; // [key, Spanish fallback]
+let account = null; // { name, avatar, speaks_from, rules } once known
+let message = null; // [key, Spanish fallback], or [text] already translated
 
 const ERRORS = {
   key: ["account.gone", "Esta cuenta ya no existe."],
@@ -47,8 +48,7 @@ function twoStepButton(label, question, action) {
     }
     button.disabled = true;
     try {
-      await action();
-      message = null;
+      message = (await action()) ?? null;
     } catch (_) {
       message = FAILED;
     }
@@ -126,11 +126,33 @@ function commentItem(comment) {
       await accountApi(`/comments/${comment.id}`, { method: "DELETE" });
       comment.hidden = true;
     })
-    : twoStepButton(t("comments.report", "Denunciar"), t("comments.reportAsk", "¿Denunciar este comentario?"), async () => {
-      await accountApi(`/comments/${comment.id}/report`, { method: "POST" });
-      comment.reported = true;
-    }));
+    : commentOptions(comment));
   return item;
+}
+
+/* What can be done about another reader's comment: report it, report its
+   author, or stop seeing them. Blocking belongs to an account. */
+function commentOptions(comment) {
+  const named = (key, fallback) => t(key, fallback).replace("{name}", comment.name);
+  const report = (path) => async () => {
+    await accountApi(`/comments/${comment.id}/${path}`, { method: "POST" });
+    comment.reported = true;
+  };
+  const choices = element("div", "comments__choices");
+  choices.append(
+    twoStepButton(t("comments.report", "Denunciar"), t("comments.reportAsk", "¿Denunciar este comentario?"), report("report")),
+    twoStepButton(t("comments.reportReader", "Denunciar al autor"), named("comments.reportReaderAsk", "¿Denunciar a {name}?"), report("report-reader")),
+  );
+  if (signedIn()) {
+    choices.append(twoStepButton(t("comments.block", "Bloquear al autor"), named("comments.blockAsk", "¿Dejar de ver a {name}?"), async () => {
+      await accountApi(`/comments/${comment.id}/block`, { method: "POST" });
+      for (const other of [...top, ...comments]) if (other.name === comment.name) other.hidden = true;
+      return [named("comments.blockedDone", "Ya no verás los comentarios de {name}.")];
+    }));
+  }
+  const box = element("details", "comments__options");
+  box.append(element("summary", "link-button", t("comments.options", "Opciones")), choices);
+  return box;
 }
 
 function render() {
@@ -141,12 +163,13 @@ function render() {
   waiting.hidden = !account?.speaks_from;
   if (!waiting.hidden) waiting.textContent = waitText();
   form.hidden = !account || !waiting.hidden;
+  rules.closest("label").hidden = rules.disabled = Boolean(account?.rules); // Asked once
   if (account) as.replaceChildren(fill(t("comments.as", "Comentas como {name}."), { name: signature(account) }));
   const visible = [...top, ...(comments ?? [])].filter((comment) => !comment.hidden);
   list.replaceChildren(...visible.map(commentItem));
   more.hidden = !next;
   status.textContent = message
-    ? t(...message)
+    ? message.length === 1 ? message[0] : t(...message)
     : comments && !visible.length ? t("comments.none", "Aún no hay comentarios.") : "";
 }
 
@@ -183,6 +206,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   message = null;
   try {
+    if (!account.rules) account = await accountApi("/account/rules", { method: "PUT" });
     const page = await accountApi(`/works/${workId}/comments`, { method: "POST", body: { text: textInput.value } });
     ({ top, comments, next } = page);
     textInput.value = "";

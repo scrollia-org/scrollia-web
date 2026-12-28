@@ -178,6 +178,15 @@ function anchorAt() {
   return current;
 }
 
+/* The paragraph at a fraction of the text: the inverse of fraction(). The app
+   sends only the fraction, because it splits the chapters its own way. */
+function blockAt(done) {
+  const next = starts.findIndex((start) => start > done * total + 0.5);
+  return next < 0 ? blocks.length - 1 : Math.max(0, next - 1);
+}
+
+const savedBlock = ({ block, fraction }) => Math.min(block || blockAt(fraction || 0), blocks.length - 1);
+
 const atEnd = () => scrollY + innerHeight >= root.scrollHeight - 2;
 
 function fraction() {
@@ -287,8 +296,8 @@ async function comeBack() {
   const before = readingProgress(editionId)?.at ?? 0;
   await syncBooks().catch(() => {});
   const latest = readingProgress(editionId);
-  if (moved || !(latest?.at > before) || !blocks[latest.block]) return;
-  current = latest.block;
+  if (moved || !(latest?.at > before)) return;
+  current = savedBlock(latest);
   goTo(blocks[current], false);
   showPosition();
 }
@@ -453,7 +462,7 @@ async function load() {
   renderToc();
 
   const saved = readingProgress(editionId);
-  current = saved?.fraction < FINISHED ? Math.min(saved.block, blocks.length - 1) : 0;
+  current = saved?.fraction < FINISHED ? savedBlock(saved) : 0;
   if (current > 0) goTo(blocks[current], false);
   moved = true; // Opening a book puts it first in "Continue reading"
   showPosition();

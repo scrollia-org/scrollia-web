@@ -185,7 +185,15 @@
     "hidden": "O comentário foi ocultado pelos votos contra.",
     "wait": "As contas novas esperam um dia para comentar e votar. Poderás fazê-lo a partir de {date}.",
     "as": "Comentas como {name}.",
-    "change": "Alterar o ícone"
+    "change": "Alterar o ícone",
+    "accept": "Aceito as <a href=\"rules/\">regras da comunidade</a>",
+    "rules": "Regras",
+    "options": "Opções",
+    "reportReader": "Denunciar o autor",
+    "block": "Bloquear o autor",
+    "reportReaderAsk": "Denunciar {name}?",
+    "blockAsk": "Deixar de ver {name}?",
+    "blockedDone": "Já não verás os comentários de {name}."
   },
   "account": {
     "docTitle": "A tua conta — Scrollia",
@@ -249,7 +257,9 @@
     "noComments": "Ainda não comentaste nenhum livro.",
     "commentHidden": "Oculto",
     "roll": "Outro nome",
-    "rolled": "Podes mudá-lo durante o primeiro dia."
+    "rolled": "Podes mudá-lo durante o primeiro dia.",
+    "blocked": "Leitores bloqueados",
+    "unblock": "Desbloquear"
   },
   "reader": {
     "back": "Voltar à ficha",
@@ -297,7 +307,7 @@
     "controllerTitle": "Responsável e contacto",
     "controller": "Esta política aplica-se ao Scrollia, ao site e à aplicação Android. Para perguntas ou pedidos de privacidade, escreva para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "deviceTitle": "Dados que ficam no seu dispositivo",
-    "device": "Os livros transferidos ou importados, o progresso de leitura e as preferências são guardados localmente. Não são enviados para os nossos servidores, exceto o progresso de leitura na web se entrar na sua conta. A importação usa o seletor de ficheiros do Android; não pedimos acesso geral ao armazenamento, contactos, localização, câmara ou microfone. A cópia de segurança automática do Android está desativada para a app.",
+    "device": "Os livros transferidos ou importados, o progresso de leitura e as preferências são guardados localmente. Não são enviados para os nossos servidores, exceto o progresso de leitura dos livros do Scrollia se entrar na sua conta (nunca os livros importados). A importação usa o seletor de ficheiros do Android; não pedimos acesso geral ao armazenamento, contactos, localização, câmara ou microfone. A cópia de segurança automática do Android está desativada para a app.",
     "logsTitle": "Pedidos ao catálogo e registos técnicos",
     "logs1": "Consultar o catálogo, pesquisar, carregar uma capa ou transferir um livro envia um pedido ao nosso servidor. Os registos técnicos habituais podem incluir data, endereço IP, agente de utilizador e URL pedida; um URL de pesquisa pode conter o termo escrito. Usamos estes registos apenas para operar, proteger e diagnosticar o serviço, não para publicidade nem perfis.",
     "logs2": "Os registos permanecem no journal do servidor até à rotação automática pelos limites de armazenamento do sistema. Não expomos o seu histórico de pesquisa a outros utilizadores. Pode pedir informação ou eliminação através do contacto acima; identificar entradas históricas concretas pode ser necessário e os pedidos podem estar sujeitos a obrigações técnicas ou legais.",
@@ -306,7 +316,7 @@
     "ratingsTitle": "Avaliações públicas",
     "ratings": "Ao avaliar uma obra, o navegador cria um token aleatório e guarda-o localmente. O servidor armazena apenas o seu hash, a obra, as estrelas e as datas de criação e atualização. Não pedimos conta, nome ou email nem associamos a avaliação ao teu IP. Podes alterá-la ou removê-la no mesmo navegador; ao apagar os seus dados, perdes o controlo do voto anterior. Todos veem a média e o total, nunca a lista de votantes.",
     "accountTitle": "Conta opcional e comentários",
-    "account": "Se criar uma conta na web, não pedimos email nem palavra-passe: damos-lhe uma chave e guardamos apenas o seu hash, que não permite recuperá-la. Com ela guardamos a data de criação, o seu nome público e o seu ícone, os livros que lê com a posição e a data da última leitura, os seus comentários e os seus votos. Usamo-los apenas para acompanhar os seus livros noutros navegadores e para publicar os seus comentários; a base legal é o seu consentimento. Os comentários são públicos com o seu nome; os que recebem muitos votos contra são ocultados e podemos ocultar os que forem denunciados. A chave fica no seu navegador até terminar a sessão. Na <a href=\"../account.html\">sua conta</a> pode transferir os seus dados ou eliminá-la com todo o conteúdo; guardamos apenas as três últimas cópias de segurança, pelo que os dados desaparecem delas ao fazermos novas. Se perder a chave, não podemos saber qual era a sua conta. A app Android não usa contas. Para criar uma conta deve ter pelo menos 16 anos.",
+    "account": "Se criar uma conta na web ou na app, não pedimos email nem palavra-passe: damos-lhe uma chave e guardamos apenas o seu hash, que não permite recuperá-la. Com ela guardamos a data de criação, o seu nome público e o seu ícone, os livros que lê com a posição e a data da última leitura, os seus comentários e os seus votos, quando aceitou as <a href=\"../rules/\">regras da comunidade</a>, os leitores que bloquear e quantas denúncias recebeu. Usamo-los apenas para acompanhar os seus livros noutros dispositivos, moderar e para publicar os seus comentários; a base legal é o seu consentimento. Os comentários são públicos com o seu nome; os que recebem muitos votos contra são ocultados e podemos ocultar os que forem denunciados. A chave fica no seu navegador ou na app até terminar a sessão. Na <a href=\"../account.html\">sua conta</a> pode transferir os seus dados ou eliminá-la com todo o conteúdo; guardamos apenas as três últimas cópias de segurança, pelo que os dados desaparecem delas ao fazermos novas. Se perder a chave, não podemos saber qual era a sua conta. Para criar uma conta deve ter pelo menos 16 anos.",
     "donationsTitle": "Doações",
     "donations": "A página de apoio gera os QR no teu navegador e nunca liga a tua carteira. Os serviços de pagamento abrem como sites externos e tratam os dados que lhes deres segundo as próprias políticas. Não recebemos os dados do teu cartão. Os endereços cripto são públicos e as suas transações podem ser visíveis e ligáveis na blockchain; não são necessariamente anónimas.",
     "countryTitle": "País e catálogo",
@@ -450,5 +460,27 @@
     "artCaption": "<cite>Mulher a ler</cite> · Camille Corot, 1869–1870",
     "chooseNetwork": "Rede",
     "addressFor": "Endereço {asset} · rede {network}"
+  },
+  "rules": {
+    "docTitle": "Regras da comunidade — Scrollia",
+    "description": "O que se pode publicar nos comentários do Scrollia e como são moderados.",
+    "caption": "Comunidade",
+    "heading": "Regras da comunidade",
+    "meta": "Comentários do Scrollia e do Scrollia para Android · Em vigor desde 28 de dezembro de 2026",
+    "intro": "Os comentários servem para falar dos livros. Para publicar, tens de aceitar estas regras e ter pelo menos 16 anos.",
+    "notTitle": "Não é permitido",
+    "n1": "Insultar, assediar ou ameaçar, nem promover o ódio contra pessoas ou grupos.",
+    "n2": "Conteúdo sexual. Tudo o que sexualize menores é eliminado e denunciado às autoridades.",
+    "n3": "Promover a violência, o suicídio, o terrorismo ou qualquer atividade ilegal.",
+    "n4": "Publicar dados pessoais, teus ou de outros.",
+    "n5": "Publicidade, ligações enganosas ou mensagens repetidas.",
+    "n6": "Fazer-se passar por outra pessoa ou pelo Scrollia.",
+    "spoilers": "Se revelares o final de um livro, avisa no início.",
+    "actTitle": "O que fazemos",
+    "act": "Ocultamos os comentários com muitos votos contra. Uma pessoa analisa as denúncias e pode retirar comentários ou eliminar a conta de quem não cumprir estas regras.",
+    "reportTitle": "Denunciar e bloquear",
+    "report": "Nas opções de cada comentário podes denunciar o comentário, denunciar o autor ou bloqueá-lo para deixares de ver o que publica. Podes desbloqueá-lo na <a href=\"../account.html\">tua conta</a>.",
+    "contactTitle": "Contacto",
+    "contact": "Para avisar de algo urgente ou contestar uma decisão, escreve para <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
   }
 }

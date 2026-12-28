@@ -183,7 +183,15 @@
     "hidden": "The comment has been hidden by the votes against it.",
     "wait": "New accounts wait a day before commenting and voting. You can from {date}.",
     "as": "You comment as {name}.",
-    "change": "Change the icon"
+    "change": "Change the icon",
+    "accept": "I accept the <a href=\"rules/\">community rules</a>",
+    "rules": "Rules",
+    "options": "Options",
+    "reportReader": "Report the author",
+    "block": "Block the author",
+    "reportReaderAsk": "Report {name}?",
+    "blockAsk": "Stop seeing {name}?",
+    "blockedDone": "You will no longer see comments by {name}."
   },
   "account": {
     "docTitle": "Your account — Scrollia",
@@ -247,7 +255,9 @@
     "noComments": "You have not commented on any book yet.",
     "commentHidden": "Hidden",
     "roll": "Another name",
-    "rolled": "You can change it during the first day."
+    "rolled": "You can change it during the first day.",
+    "blocked": "Blocked readers",
+    "unblock": "Unblock"
   },
   "reader": {
     "back": "Back to the book page",
@@ -295,7 +305,7 @@
     "controllerTitle": "Controller and contact",
     "controller": "This policy covers Scrollia, its website, and its Android app. For privacy questions or requests, email <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "deviceTitle": "Data stored on your device",
-    "device": "Downloaded or imported books, reading progress, and preferences are stored locally. They are not sent to our servers, except your reading progress on the web if you sign in to your account. Imports use Android's file picker; we do not request broad storage, contacts, location, camera, or microphone access. Android automatic backup is disabled for the app.",
+    "device": "Downloaded or imported books, reading progress, and preferences are stored locally. They are not sent to our servers, except your reading progress in Scrollia’s books if you sign in to your account (never imported books). Imports use Android's file picker; we do not request broad storage, contacts, location, camera, or microphone access. Android automatic backup is disabled for the app.",
     "logsTitle": "Catalog requests and technical logs",
     "logs1": "Browsing the catalog, searching, loading a cover, or downloading a book sends a request to our server. Standard technical logs may include the time, IP address, user agent, and requested URL; a search URL may contain your search term. We use these records only to operate, secure, and troubleshoot the service, not for advertising or profiling.",
     "logs2": "Records remain in the server journal until automatic rotation under the system's storage limits. We do not expose your search history to other users. You may request information or deletion through the contact above; identifying specific historical entries may be necessary and requests may be subject to technical or legal obligations.",
@@ -304,7 +314,7 @@
     "ratingsTitle": "Public ratings",
     "ratings": "When you rate a work, the browser creates a random token and stores it locally. The server stores only its hash, the work, stars, and creation/update timestamps. We ask for no account, name or email and do not associate the rating with your IP. You can change or remove it from the same browser; clearing its data loses control of the previous vote. Everyone sees the average and count, never a list of voters.",
     "accountTitle": "Optional account and comments",
-    "account": "If you create an account on the web, we ask for no e-mail address or password: we give you a key and store only its hash, from which it cannot be recovered. With it we store the creation date, your public name and icon, the books you read with your position and the date you last read them, your comments, and your votes. We use them only to follow your books in other browsers and to publish your comments; the legal basis is your consent. Comments are public under your name; those with many votes against are hidden, and we may hide those that are reported. The key stays in your browser until you sign out. In <a href=\"../account.html\">your account</a> you can download your data or delete it with everything in it; we keep only the last three backups, so your data leaves them as new ones are made. If you lose the key, we cannot tell which account was yours. The Android app does not use accounts. You must be at least 16 to create an account.",
+    "account": "If you create an account on the web or in the app, we ask for no e-mail address or password: we give you a key and store only its hash, from which it cannot be recovered. With it we store the creation date, your public name and icon, the books you read with your position and the date you last read them, your comments and votes, when you accepted the <a href=\"../rules/\">community rules</a>, the readers you block, and how many reports you received. We use them only to follow your books on other devices, to moderate, and to publish your comments; the legal basis is your consent. Comments are public under your name; those with many votes against are hidden, and we may hide those that are reported. The key stays in your browser or in the app until you sign out. In <a href=\"../account.html\">your account</a> you can download your data or delete it with everything in it; we keep only the last three backups, so your data leaves them as new ones are made. If you lose the key, we cannot tell which account was yours. You must be at least 16 to create an account.",
     "donationsTitle": "Donations",
     "donations": "The support page generates QR codes in your browser and never connects your wallet. Payment services open as external sites and process the data you give them under their own policies. We do not receive your card details. Crypto addresses are public and their transactions can be visible and linkable on the blockchain; they are not necessarily anonymous.",
     "countryTitle": "Country and catalog",
@@ -448,5 +458,27 @@
     "artCaption": "<cite>A Woman Reading</cite> · Camille Corot, 1869–1870",
     "chooseNetwork": "Network",
     "addressFor": "{asset} address · {network} network"
+  },
+  "rules": {
+    "docTitle": "Community rules — Scrollia",
+    "description": "What may be posted in Scrollia comments and how they are moderated.",
+    "caption": "Community",
+    "heading": "Community rules",
+    "meta": "Comments in Scrollia and Scrollia for Android · Effective December 28, 2026",
+    "intro": "Comments are for talking about the books. To post you must accept these rules and be at least 16.",
+    "notTitle": "Not allowed",
+    "n1": "Insulting, harassing or threatening anyone, or promoting hatred against people or groups.",
+    "n2": "Sexual content. Anything that sexualises minors is removed and reported to the authorities.",
+    "n3": "Promoting violence, suicide, terrorism or any illegal activity.",
+    "n4": "Posting personal data, yours or anyone else’s.",
+    "n5": "Advertising, misleading links or repeated messages.",
+    "n6": "Impersonating another person or Scrollia.",
+    "spoilers": "If you reveal how a book ends, say so first.",
+    "actTitle": "What we do",
+    "act": "We hide comments with many votes against. A person reviews reports and may remove comments or delete the account of anyone who breaks these rules.",
+    "reportTitle": "Reporting and blocking",
+    "report": "In the options of each comment you can report the comment, report its author, or block them to stop seeing what they post. You can unblock them in <a href=\"../account.html\">your account</a>.",
+    "contactTitle": "Contact",
+    "contact": "To warn us of something urgent or appeal a decision, write to <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
   }
 }

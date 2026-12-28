@@ -18,6 +18,7 @@ const bookUrl = `book.html?id=${returnTo}#comentarios`;
 
 let account = null; // { name, avatar, speaks_from }
 let comments = null; // The reader's own; null until loaded
+let blocked = []; // Readers whose comments are not shown: { name, avatar }
 let message = null; // [key, Spanish fallback] shown in the status line
 
 const ERRORS = {
@@ -58,6 +59,9 @@ function render() {
   main.querySelector(".account__finished").hidden = !finished.length;
   main.querySelector(".comments__list").replaceChildren(...(comments ?? []).map(ownComment));
   main.querySelector(".account__no-comments").hidden = comments?.length !== 0;
+  const blockedBox = main.querySelector(".account__blocked");
+  blockedBox.hidden = !blocked.length;
+  blockedBox.querySelector("ul").replaceChildren(...blocked.map(blockedReader));
 }
 
 /* One of the reader's comments; its title leads to the conversation. */
@@ -74,6 +78,17 @@ function ownComment(comment) {
   about.append(mediumDate(comment.created_at), " · ", scoreText(comment.score));
   if (comment.hidden) about.append(" · ", t("account.commentHidden", "Oculto"));
   item.append(title, text, about);
+  return item;
+}
+
+function blockedReader(reader) {
+  const item = element("li");
+  const button = element("button", "link-button", t("account.unblock", "Desbloquear"));
+  button.type = "button";
+  button.addEventListener("click", () => run(button, async () => {
+    ({ blocked } = await accountApi(`/account/blocked/${encodeURIComponent(reader.name)}`, { method: "DELETE" }));
+  }));
+  item.append(signature(reader), button);
   return item;
 }
 
@@ -104,7 +119,8 @@ async function loadAccount() {
   account = await accountApi("/account");
   profileForm.elements.avatar.value = account.avatar;
   render();
-  [{ comments }] = await Promise.all([accountApi("/account/comments"), syncBooks()]);
+  [{ comments }, { blocked }] = await Promise.all([
+    accountApi("/account/comments"), accountApi("/account/blocked"), syncBooks()]);
 }
 
 onSubmit(createForm, async () => {
@@ -161,6 +177,7 @@ onClick(".account__copy", async () => {
 onClick(".account__sign-out .btn", async () => {
   await signOut();
   account = comments = null;
+  blocked = [];
   main.querySelector(".account__sign-out").open = false;
   return ["account.signedOut", "Has cerrado la sesión."];
 });
@@ -178,6 +195,7 @@ onClick(".account__delete .btn", async () => {
   await accountApi("/account", { method: "DELETE" });
   forgetKey();
   account = comments = null;
+  blocked = [];
   main.querySelector(".account__delete").open = false;
   return ["account.deleted", "Tu cuenta se ha eliminado."];
 });

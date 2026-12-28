@@ -183,7 +183,15 @@
     "hidden": "Il commento è stato nascosto dai voti contrari.",
     "wait": "I nuovi account aspettano un giorno prima di commentare e votare. Potrai farlo dal {date}.",
     "as": "Commenti come {name}.",
-    "change": "Cambia l’icona"
+    "change": "Cambia l’icona",
+    "accept": "Accetto le <a href=\"rules/\">regole della comunità</a>",
+    "rules": "Regole",
+    "options": "Opzioni",
+    "reportReader": "Segnala l’autore",
+    "block": "Blocca l’autore",
+    "reportReaderAsk": "Segnalare {name}?",
+    "blockAsk": "Non vedere più {name}?",
+    "blockedDone": "Non vedrai più i commenti di {name}."
   },
   "account": {
     "docTitle": "Il tuo account — Scrollia",
@@ -247,7 +255,9 @@
     "noComments": "Non hai ancora commentato nessun libro.",
     "commentHidden": "Nascosto",
     "roll": "Un altro nome",
-    "rolled": "Puoi cambiarlo durante il primo giorno."
+    "rolled": "Puoi cambiarlo durante il primo giorno.",
+    "blocked": "Lettori bloccati",
+    "unblock": "Sblocca"
   },
   "reader": {
     "back": "Torna alla scheda",
@@ -295,7 +305,7 @@
     "controllerTitle": "Titolare e contatti",
     "controller": "Questa informativa riguarda Scrollia, il suo sito web e la sua app Android. Per domande o richieste sulla privacy, scrivi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "deviceTitle": "Dati che restano sul dispositivo",
-    "device": "I libri scaricati o importati, i progressi di lettura e le preferenze sono memorizzati in locale. Non vengono inviati ai nostri server, tranne i progressi di lettura sul web se accedi al tuo account. L’importazione usa il selettore di file di Android; non chiediamo accesso generico a memoria, contatti, posizione, fotocamera o microfono. Il backup automatico di Android è disattivato per l’app.",
+    "device": "I libri scaricati o importati, i progressi di lettura e le preferenze sono memorizzati in locale. Non vengono inviati ai nostri server, tranne i progressi di lettura dei libri di Scrollia se accedi al tuo account (mai i libri importati). L’importazione usa il selettore di file di Android; non chiediamo accesso generico a memoria, contatti, posizione, fotocamera o microfono. Il backup automatico di Android è disattivato per l’app.",
     "logsTitle": "Richieste al catalogo e log tecnici",
     "logs1": "Consultare il catalogo, cercare, caricare una copertina o scaricare un libro invia una richiesta al nostro server. I log tecnici abituali possono includere data, indirizzo IP, user agent e URL richiesto; un URL di ricerca può contenere il termine digitato. Usiamo questi registri solo per operare, proteggere e diagnosticare il servizio, non per pubblicità né profilazione.",
     "logs2": "I registri restano nel journal del server fino alla rotazione automatica secondo i limiti di archiviazione del sistema. Non esponiamo la tua cronologia di ricerca ad altri utenti. Puoi chiedere informazioni o cancellazione tramite il contatto indicato; identificare voci storiche specifiche può essere necessario e le richieste possono essere soggette a obblighi tecnici o legali.",
@@ -304,7 +314,7 @@
     "ratingsTitle": "Valutazioni pubbliche",
     "ratings": "Quando valuti un’opera, il browser crea un token casuale e lo conserva localmente. Il server memorizza solo il suo hash, l’opera, le stelle e le date di creazione e aggiornamento. Non chiediamo account, nome o email e non associamo la valutazione al tuo IP. Puoi cambiarla o rimuoverla dallo stesso browser; cancellandone i dati perdi il controllo del voto precedente. Tutti vedono media e totale, mai l’elenco dei votanti.",
     "accountTitle": "Account facoltativo e commenti",
-    "account": "Se crei un account sul web, non chiediamo né e-mail né password: ti diamo una chiave e ne conserviamo solo l’hash, da cui non si può recuperare. Con essa conserviamo la data di creazione, il tuo nome pubblico e la tua icona, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti e i tuoi voti. Li usiamo solo per seguire i tuoi libri in altri browser e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. I commenti sono pubblici con il tuo nome; quelli con molti voti contrari vengono nascosti e possiamo nascondere quelli segnalati. La chiave resta nel tuo browser finché non esci. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; conserviamo solo le ultime tre copie di sicurezza, quindi i tuoi dati ne spariscono man mano che ne facciamo di nuove. Se perdi la chiave, non possiamo sapere quale account fosse il tuo. L’app Android non usa account. Per creare un account devi avere almeno 16 anni.",
+    "account": "Se crei un account sul web o nell’app, non chiediamo né e-mail né password: ti diamo una chiave e ne conserviamo solo l’hash, da cui non si può recuperare. Con essa conserviamo la data di creazione, il tuo nome pubblico e la tua icona, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti e i tuoi voti, quando hai accettato le <a href=\"../rules/\">regole della comunità</a>, i lettori che blocchi e quante segnalazioni hai ricevuto. Li usiamo solo per seguire i tuoi libri su altri dispositivi, moderare e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. I commenti sono pubblici con il tuo nome; quelli con molti voti contrari vengono nascosti e possiamo nascondere quelli segnalati. La chiave resta nel tuo browser o nell’app finché non esci. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; conserviamo solo le ultime tre copie di sicurezza, quindi i tuoi dati ne spariscono man mano che ne facciamo di nuove. Se perdi la chiave, non possiamo sapere quale account fosse il tuo. Per creare un account devi avere almeno 16 anni.",
     "donationsTitle": "Donazioni",
     "donations": "La pagina di sostegno genera i QR nel tuo browser e non collega mai il tuo portafoglio. I servizi di pagamento si aprono come siti esterni e trattano i dati che fornisci secondo le proprie informative. Non riceviamo i dati della tua carta. Gli indirizzi cripto sono pubblici e le loro transazioni possono essere visibili e collegabili sulla blockchain; non sono necessariamente anonime.",
     "countryTitle": "Paese e catalogo",
@@ -448,5 +458,27 @@
     "artCaption": "<cite>Donna che legge</cite> · Camille Corot, 1869–1870",
     "chooseNetwork": "Rete",
     "addressFor": "Indirizzo {asset} · rete {network}"
+  },
+  "rules": {
+    "docTitle": "Regole della comunità — Scrollia",
+    "description": "Che cosa si può pubblicare nei commenti di Scrollia e come vengono moderati.",
+    "caption": "Comunità",
+    "heading": "Regole della comunità",
+    "meta": "Commenti di Scrollia e di Scrollia per Android · In vigore dal 28 dicembre 2026",
+    "intro": "I commenti servono per parlare dei libri. Per pubblicare devi accettare queste regole e avere almeno 16 anni.",
+    "notTitle": "Non è permesso",
+    "n1": "Insultare, molestare o minacciare, né promuovere l’odio contro persone o gruppi.",
+    "n2": "Contenuti sessuali. Tutto ciò che sessualizza i minori viene eliminato e segnalato alle autorità.",
+    "n3": "Promuovere la violenza, il suicidio, il terrorismo o qualsiasi attività illegale.",
+    "n4": "Pubblicare dati personali, tuoi o di altri.",
+    "n5": "Pubblicità, link ingannevoli o messaggi ripetuti.",
+    "n6": "Fingersi un’altra persona o Scrollia.",
+    "spoilers": "Se riveli il finale di un libro, avvisa all’inizio.",
+    "actTitle": "Che cosa facciamo",
+    "act": "Nascondiamo i commenti con molti voti contrari. Una persona esamina le segnalazioni e può rimuovere commenti o eliminare l’account di chi non rispetta queste regole.",
+    "reportTitle": "Segnalare e bloccare",
+    "report": "Nelle opzioni di ogni commento puoi segnalare il commento, segnalarne l’autore o bloccarlo per non vedere più ciò che pubblica. Puoi sbloccarlo nel <a href=\"../account.html\">tuo account</a>.",
+    "contactTitle": "Contatto",
+    "contact": "Per avvisarci di qualcosa di urgente o contestare una decisione, scrivi a <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
   }
 }

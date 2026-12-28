@@ -5,7 +5,7 @@
 //
 //   API=http://127.0.0.1:8000 node tools/sitemap.mjs
 //
-// Writes repos/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy,
+// Writes repos/scrollia-web/sitemap.xml with home, catalog, FAQ, privacy, rules,
 // and one URL per work id from GET /books (paginated).
 
 import { writeFileSync } from "node:fs";
@@ -56,6 +56,7 @@ const parts = [
   urlEntry(`${site}/faq/`, { changefreq: "monthly", priority: "0.5" }),
   urlEntry(`${site}/support/`, { changefreq: "monthly", priority: "0.4" }),
   urlEntry(`${site}/privacy/`, { changefreq: "monthly", priority: "0.3" }),
+  urlEntry(`${site}/rules/`, { changefreq: "monthly", priority: "0.3" }),
   urlEntry(`${site}/llms.txt`, { changefreq: "monthly", priority: "0.2" }),
   ...ids.map((id) => urlEntry(`${site}/book.html?id=${id}`, { changefreq: "weekly", priority: "0.8" })),
   "</urlset>",

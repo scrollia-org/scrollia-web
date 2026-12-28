@@ -183,7 +183,15 @@
     "hidden": "Der Kommentar wurde durch Gegenstimmen ausgeblendet.",
     "wait": "Neue Konten warten einen Tag, bevor sie kommentieren und abstimmen können. Du kannst es ab {date}.",
     "as": "Du kommentierst als {name}.",
-    "change": "Symbol ändern"
+    "change": "Symbol ändern",
+    "accept": "Ich akzeptiere die <a href=\"rules/\">Community-Regeln</a>",
+    "rules": "Regeln",
+    "options": "Optionen",
+    "reportReader": "Person melden",
+    "block": "Person blockieren",
+    "reportReaderAsk": "{name} melden?",
+    "blockAsk": "{name} nicht mehr sehen?",
+    "blockedDone": "Du siehst keine Kommentare von {name} mehr."
   },
   "account": {
     "docTitle": "Dein Konto — Scrollia",
@@ -247,7 +255,9 @@
     "noComments": "Du hast noch kein Buch kommentiert.",
     "commentHidden": "Ausgeblendet",
     "roll": "Anderer Name",
-    "rolled": "Du kannst ihn am ersten Tag ändern."
+    "rolled": "Du kannst ihn am ersten Tag ändern.",
+    "blocked": "Blockierte Personen",
+    "unblock": "Blockierung aufheben"
   },
   "reader": {
     "back": "Zurück zur Werkseite",
@@ -295,7 +305,7 @@
     "controllerTitle": "Verantwortliche und Kontakt",
     "controller": "Diese Erklärung gilt für Scrollia, die Website und die Android-App. Bei Datenschutzfragen oder -anfragen schreiben Sie an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>.",
     "deviceTitle": "Daten auf Ihrem Gerät",
-    "device": "Heruntergeladene oder importierte Bücher, Lesefortschritt und Einstellungen werden lokal gespeichert. Sie werden nicht an unsere Server gesendet, außer dem Lesefortschritt im Web, wenn Sie sich bei Ihrem Konto anmelden. Der Import nutzt Androids Dateiauswahl; wir verlangen keinen allgemeinen Speicher-, Kontakt-, Standort-, Kamera- oder Mikrofonzugriff. Die automatische Android-Sicherung ist für die App deaktiviert.",
+    "device": "Heruntergeladene oder importierte Bücher, Lesefortschritt und Einstellungen werden lokal gespeichert. Sie werden nicht an unsere Server gesendet, außer dem Lesefortschritt in Büchern von Scrollia, wenn Sie sich bei Ihrem Konto anmelden (nie importierte Bücher). Der Import nutzt Androids Dateiauswahl; wir verlangen keinen allgemeinen Speicher-, Kontakt-, Standort-, Kamera- oder Mikrofonzugriff. Die automatische Android-Sicherung ist für die App deaktiviert.",
     "logsTitle": "Kataloganfragen und technische Protokolle",
     "logs1": "Katalogaufrufe, Suche, Laden eines Covers oder Buchdownloads senden eine Anfrage an unseren Server. Übliche technische Protokolle können Datum, IP-Adresse, User-Agent und angeforderte URL enthalten; eine Such-URL kann Ihren Suchbegriff enthalten. Wir nutzen diese Aufzeichnungen nur zum Betrieb, Schutz und zur Diagnose des Dienstes, nicht für Werbung oder Profilerstellung.",
     "logs2": "Aufzeichnungen bleiben im Serverjournal bis zur automatischen Rotation nach Systemspeichergrenzen. Wir stellen Ihren Suchverlauf anderen Nutzern nicht zur Verfügung. Sie können Auskunft oder Löschung über den obigen Kontakt verlangen; die Identifikation bestimmter historischer Einträge kann nötig sein und Anfragen können technischen oder rechtlichen Pflichten unterliegen.",
@@ -304,7 +314,7 @@
     "ratingsTitle": "Öffentliche Bewertungen",
     "ratings": "Beim Bewerten erzeugt der Browser ein zufälliges Token und speichert es lokal. Der Server speichert nur dessen Hash, das Werk, die Sterne und die Zeitpunkte von Erstellung und Änderung. Wir verlangen weder Konto, Name noch E-Mail und verknüpfen die Bewertung nicht mit deiner IP. Du kannst sie im selben Browser ändern oder entfernen; nach dem Löschen der Website-Daten verlierst du die Kontrolle über die frühere Stimme. Alle sehen Durchschnitt und Anzahl, nie eine Liste der Bewertenden.",
     "accountTitle": "Freiwilliges Konto und Kommentare",
-    "account": "Wenn Sie im Web ein Konto anlegen, verlangen wir weder E-Mail-Adresse noch Passwort: Sie erhalten einen Schlüssel, von dem wir nur den Hash speichern; daraus lässt er sich nicht wiederherstellen. Dazu speichern wir das Erstellungsdatum, Ihren öffentlichen Namen und Ihr Symbol, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare und Stimmen. Wir verwenden sie nur, um Ihre Bücher in anderen Browsern fortzuführen und Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Kommentare sind unter Ihrem Namen öffentlich; solche mit vielen Gegenstimmen werden ausgeblendet, und gemeldete können wir ausblenden. Der Schlüssel bleibt in Ihrem Browser, bis Sie sich abmelden. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; wir behalten nur die letzten drei Sicherungskopien, sodass Ihre Daten daraus verschwinden, sobald neue erstellt werden. Wenn Sie den Schlüssel verlieren, können wir nicht feststellen, welches Konto Ihres war. Die Android-App verwendet keine Konten. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
+    "account": "Wenn Sie im Web oder in der App ein Konto anlegen, verlangen wir weder E-Mail-Adresse noch Passwort: Sie erhalten einen Schlüssel, von dem wir nur den Hash speichern; daraus lässt er sich nicht wiederherstellen. Dazu speichern wir das Erstellungsdatum, Ihren öffentlichen Namen und Ihr Symbol, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare und Stimmen, wann Sie die <a href=\"../rules/\">Community-Regeln</a> akzeptiert haben, wen Sie blockieren und wie oft Sie gemeldet wurden. Wir verwenden sie nur, um Ihre Bücher auf anderen Geräten fortzuführen, zu moderieren und Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Kommentare sind unter Ihrem Namen öffentlich; solche mit vielen Gegenstimmen werden ausgeblendet, und gemeldete können wir ausblenden. Der Schlüssel bleibt in Ihrem Browser oder in der App, bis Sie sich abmelden. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; wir behalten nur die letzten drei Sicherungskopien, sodass Ihre Daten daraus verschwinden, sobald neue erstellt werden. Wenn Sie den Schlüssel verlieren, können wir nicht feststellen, welches Konto Ihres war. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
     "donationsTitle": "Spenden",
     "donations": "Die Unterstützungsseite erzeugt QR-Codes in deinem Browser und verbindet nie dein Wallet. Zahlungsdienste öffnen sich als externe Seiten und verarbeiten deine Angaben nach ihren eigenen Richtlinien. Wir erhalten keine Kartendaten. Krypto-Adressen sind öffentlich und ihre Transaktionen können auf der Blockchain sichtbar und verknüpfbar sein; sie sind nicht unbedingt anonym.",
     "countryTitle": "Land und Katalog",
@@ -448,5 +458,27 @@
     "artCaption": "<cite>Lesende Frau</cite> · Camille Corot, 1869–1870",
     "chooseNetwork": "Netzwerk",
     "addressFor": "{asset}-Adresse · Netzwerk {network}"
+  },
+  "rules": {
+    "docTitle": "Community-Regeln — Scrollia",
+    "description": "Was in den Kommentaren von Scrollia erlaubt ist und wie sie moderiert werden.",
+    "caption": "Community",
+    "heading": "Community-Regeln",
+    "meta": "Kommentare in Scrollia und Scrollia für Android · Gültig ab 28. Dezember 2026",
+    "intro": "Die Kommentare sind dazu da, über die Bücher zu sprechen. Zum Veröffentlichen musst du diese Regeln akzeptieren und mindestens 16 Jahre alt sein.",
+    "notTitle": "Nicht erlaubt",
+    "n1": "Andere beleidigen, belästigen oder bedrohen oder zu Hass gegen Menschen oder Gruppen aufrufen.",
+    "n2": "Sexuelle Inhalte. Alles, was Minderjährige sexualisiert, wird entfernt und den Behörden gemeldet.",
+    "n3": "Gewalt, Suizid, Terrorismus oder illegale Handlungen fördern.",
+    "n4": "Persönliche Daten veröffentlichen, eigene oder fremde.",
+    "n5": "Werbung, irreführende Links oder wiederholte Nachrichten.",
+    "n6": "Sich als eine andere Person oder als Scrollia ausgeben.",
+    "spoilers": "Wenn du das Ende eines Buches verrätst, warne am Anfang davor.",
+    "actTitle": "Was wir tun",
+    "act": "Wir blenden Kommentare mit vielen Gegenstimmen aus. Ein Mensch prüft die Meldungen und kann Kommentare entfernen oder das Konto von Personen löschen, die gegen diese Regeln verstoßen.",
+    "reportTitle": "Melden und blockieren",
+    "report": "In den Optionen jedes Kommentars kannst du den Kommentar melden, die Person melden oder sie blockieren, um ihre Beiträge nicht mehr zu sehen. In <a href=\"../account.html\">deinem Konto</a> kannst du die Blockierung aufheben.",
+    "contactTitle": "Kontakt",
+    "contact": "Bei dringenden Hinweisen oder Einspruch gegen eine Entscheidung schreibe an <a href=\"mailto:contact@scrollia.org\">contact@scrollia.org</a>."
   }
 }

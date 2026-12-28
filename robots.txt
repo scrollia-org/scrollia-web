@@ -3,6 +3,7 @@ Allow: /
 Allow: /llms.txt
 Allow: /faq/
 Allow: /privacy/
+Allow: /rules/
 Disallow: /read.html
 Disallow: /tools/
 
