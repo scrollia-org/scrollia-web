@@ -1143,10 +1143,12 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .signature .icon { flex: none; }
 .signature strong { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
 
+.account .form[name="profile"] { gap: var(--space-lg); max-width: 36rem; }
 .avatars { width: 100%; border: 0; padding: 0; }
-.avatars legend { margin-bottom: var(--space-xs); padding: 0; font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
-.avatars__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: var(--space-sm); }
-.avatars__option { position: relative; display: grid; place-items: center; block-size: 2.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--ink-soft); cursor: pointer; }
+.avatars legend { margin-bottom: var(--space-md); padding: 0; font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
+.avatars__options { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+@media (min-width: 40rem) { .avatars__options { grid-template-columns: repeat(8, 1fr); } }
+.avatars__option { position: relative; display: grid; place-items: center; block-size: 3.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--ink-soft); cursor: pointer; }
 .avatars__option .icon { width: 24px; height: 24px; }
 .avatars__option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .avatars__option:hover { color: var(--ink); border-color: var(--ink-soft); }
@@ -1167,10 +1169,16 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 }
 .link-button:hover { color: var(--ink); }
 
-.account h1 { font-size: var(--text-h1); margin-bottom: var(--space-md); }
-.account h2 { font-size: var(--text-h3); }
-.account h3 { margin-block: var(--space-md) var(--space-sm); font-size: var(--text-body); }
-.account .account__comment-title { margin-block-start: 0; }
+/* One rhythm: xl between sections, lg from a heading to its content and between
+   groups, md between the items of a group. */
+.account h1 { font-size: var(--text-h1); margin-bottom: var(--space-lg); }
+.account h2 { font-size: var(--text-h3); margin-bottom: var(--space-lg); }
+.account h3 { margin-bottom: var(--space-md); font-size: var(--text-body-lg); }
+.account__finished { margin-top: var(--space-lg); }
+.account .account__comment-title { margin-bottom: var(--space-sm); font-size: var(--text-body); }
+.account .comments__list li:first-child { padding-block-start: 0; }
+.account .comments__list li:last-child { padding-block-end: 0; }
+.account .comments__by { margin-top: var(--space-sm); }
 .account .comments__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .account__intro { max-width: 65ch; margin-bottom: var(--space-lg); }
 .account section section { margin-top: var(--space-xl); }
@@ -1181,14 +1189,17 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
   gap: var(--space-lg);
 }
 .account__data { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); max-width: 65ch; }
+.account .account__data h2 { margin-bottom: var(--space-sm); } /* plus the gap and the padding of the first action */
 .account summary { cursor: pointer; }
 .account__confirm p { margin-block: var(--space-md); }
 /* The account's own signature, larger than beside a comment. */
-.account__who { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); margin-bottom: var(--space-sm); font-family: var(--font-ui); }
-.account__signature .icon { width: 28px; height: 28px; }
+.account__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-bottom: var(--space-md); font-family: var(--font-ui); }
+.account__signature .signature { gap: var(--space-sm); font-size: var(--text-body-lg); }
+.account__signature .icon { width: 32px; height: 32px; }
+.account__back { margin-bottom: var(--space-md); }
 .account__roll:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space-xs); min-block-size: 44px; }
 .account__key { max-width: 65ch; }
-.account__key-body { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-md); }
+.account__key-body { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); }
 .account__key-body > :last-child { flex: 1 1 18rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
 /* White in both themes: a camera needs the contrast. */
 .account__qr { align-self: flex-start; padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--radius-sm); background: #FFFFFF; }
@@ -1196,16 +1207,18 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .account__key-text { font-family: var(--font-ui); font-size: var(--text-h3); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; overflow-wrap: anywhere; user-select: all; }
 
 .comments { max-width: 65ch; margin-top: var(--space-xl); }
-.comments h2 { margin-bottom: var(--space-md); }
+.comments h2 { margin-bottom: var(--space-lg); }
 .comments__form { max-width: none; }
 .comments__list { list-style: none; }
-.comments__list li { padding-block: var(--space-md); border-block-end: 1px solid var(--border); }
+.comments__form:not([hidden]) ~ .comments__list { margin-top: var(--space-md); }
+.comments__list li { padding-block: var(--space-lg); border-block-end: 1px solid var(--border); }
+.comments__list li:last-child { border-block-end: 0; }
 .comments__by { font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
-.comments__text { margin-block-start: var(--space-xs); white-space: pre-line; overflow-wrap: anywhere; }
+.comments__text { margin-block-start: var(--space-sm); white-space: pre-line; overflow-wrap: anywhere; }
 /* Highlighted by votes: the gold rule of the quotes, and the word that says why. */
 .comments__list .is-top { padding-inline-start: var(--space-md); border-inline-start: 2px solid var(--gold); }
 .comments__top { font-weight: 500; color: var(--ink); }
-.comments__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); }
+.comments__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-sm); }
 .comments__votes { display: inline-flex; align-items: center; margin-inline-start: calc(-1 * var(--space-sm)); }
 .comments__vote {
   display: grid;
@@ -1223,7 +1236,7 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .comments__vote[aria-pressed="true"] .icon { stroke-width: 3; }
 .comments__vote:disabled { opacity: 0.4; cursor: default; }
 .comments__score { min-inline-size: 2ch; text-align: center; font-family: var(--font-ui); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
-.comments__more { margin-top: var(--space-md); }
+.comments__more { margin-top: var(--space-lg); }
 
 /* ---------- band ---------- */
 
