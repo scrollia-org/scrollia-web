@@ -243,7 +243,11 @@
       "coffee": "Café",
       "croissant": "Croissant",
       "rocket": "Fusée"
-    }
+    },
+    "library": "Ma bibliothèque",
+    "comments": "Mes commentaires",
+    "noComments": "Vous n’avez encore commenté aucun livre.",
+    "commentHidden": "Masqué"
   },
   "reader": {
     "back": "Retour à la fiche",

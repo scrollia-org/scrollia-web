@@ -237,7 +237,11 @@
       "coffee": "咖啡",
       "croissant": "可颂",
       "rocket": "火箭"
-    }
+    },
+    "library": "我的书库",
+    "comments": "我的评论",
+    "noComments": "你还没有评论过任何书。",
+    "commentHidden": "已隐藏"
   },
   "reader": {
     "back": "返回作品页",

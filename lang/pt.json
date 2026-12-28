@@ -243,7 +243,11 @@
       "coffee": "Café",
       "croissant": "Croissant",
       "rocket": "Foguetão"
-    }
+    },
+    "library": "A minha biblioteca",
+    "comments": "Os meus comentários",
+    "noComments": "Ainda não comentaste nenhum livro.",
+    "commentHidden": "Oculto"
   },
   "reader": {
     "back": "Voltar à ficha",

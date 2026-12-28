@@ -22,7 +22,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
   <!-- /shared head -->
 </head>
 <body>
@@ -120,14 +120,20 @@
           </div>
         </div>
       </details>
-      <section aria-labelledby="leyendo">
-        <h2 id="leyendo" data-i18n="account.reading">Leyendo</h2>
+      <section aria-labelledby="biblioteca">
+        <h2 id="biblioteca" data-i18n="account.library">Mi biblioteca</h2>
+        <h3 data-i18n="account.reading">Leyendo</h3>
         <p class="account__empty" hidden><span data-i18n="account.empty">Aún no tienes libros empezados.</span> <a href="catalog.html" data-i18n="nav.catalog">Catálogo</a></p>
         <ul class="account__books"></ul>
+        <div class="account__finished" hidden>
+          <h3 data-i18n="account.finished">Terminados</h3>
+          <ul class="account__books"></ul>
+        </div>
       </section>
-      <section class="account__finished" aria-labelledby="terminados" hidden>
-        <h2 id="terminados" data-i18n="account.finished">Terminados</h2>
-        <ul class="account__books"></ul>
+      <section class="comments" aria-labelledby="mis-comentarios">
+        <h2 id="mis-comentarios" data-i18n="account.comments">Mis comentarios</h2>
+        <p class="account__no-comments" data-i18n="account.noComments" hidden>Aún no has comentado ningún libro.</p>
+        <ol class="comments__list"></ol>
       </section>
       <section aria-labelledby="perfil">
         <h2 id="perfil" data-i18n="account.profile">Tu perfil</h2>

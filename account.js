@@ -1,7 +1,7 @@
 /* Scrollia · account page: create an account or enter its key, books on every
    device, icon, and the reader's own data. */
 
-import { api, t, element, readingList, readingCard, FINISHED } from "./api.js";
+import { api, t, uiBase, element, mediumDate, scoreText, inLang, readingList, readingCard, FINISHED } from "./api.js";
 import { accountKey, signedIn, saveKey, forgetKey, accountApi, signature, syncBooks, signOut } from "./session.js";
 
 const main = document.querySelector(".account");
@@ -17,6 +17,7 @@ const returnTo = Number(new URLSearchParams(location.search).get("work"));
 const bookUrl = `book.html?id=${returnTo}#comentarios`;
 
 let account = null; // { name, avatar }
+let comments = null; // The reader's own; null until loaded
 let message = null; // [key, Spanish fallback] shown in the status line
 
 const ERRORS = {
@@ -53,6 +54,25 @@ function render() {
   finishedShelf.replaceChildren(...finished.map(readingCard));
   main.querySelector(".account__empty").hidden = reading.length > 0;
   main.querySelector(".account__finished").hidden = !finished.length;
+  main.querySelector(".comments__list").replaceChildren(...(comments ?? []).map(ownComment));
+  main.querySelector(".account__no-comments").hidden = comments?.length !== 0;
+}
+
+/* One of the reader's comments; its title leads to the conversation. */
+function ownComment(comment) {
+  const item = element("li");
+  const local = comment.titles[uiBase()];
+  const link = element("a", null, local ?? comment.title);
+  link.href = `book.html?id=${comment.work}#comentarios`;
+  const title = element("h3", "account__comment-title");
+  title.append(local ? inLang(link, uiBase()) : link);
+  const text = element("p", "comments__text", comment.text);
+  text.dir = "auto";
+  const about = element("p", "comments__by");
+  about.append(mediumDate(comment.created_at), " · ", scoreText(comment.score));
+  if (comment.hidden) about.append(" · ", t("account.commentHidden", "Oculto"));
+  item.append(title, text, about);
+  return item;
 }
 
 /* Run an action with its button disabled, and explain what failed. */
@@ -82,7 +102,7 @@ async function loadAccount() {
   account = await accountApi("/account");
   profileForm.elements.avatar.value = account.avatar;
   render();
-  await syncBooks();
+  [{ comments }] = await Promise.all([accountApi("/account/comments"), syncBooks()]);
 }
 
 onSubmit(createForm, async () => {
@@ -133,7 +153,7 @@ onClick(".account__copy", async () => {
 
 onClick(".account__sign-out .btn", async () => {
   await signOut();
-  account = null;
+  account = comments = null;
   main.querySelector(".account__sign-out").open = false;
   return ["account.signedOut", "Has cerrado la sesión."];
 });
@@ -150,7 +170,7 @@ onClick(".account__export", async () => {
 onClick(".account__delete .btn", async () => {
   await accountApi("/account", { method: "DELETE" });
   forgetKey();
-  account = null;
+  account = comments = null;
   main.querySelector(".account__delete").open = false;
   return ["account.deleted", "Tu cuenta se ha eliminado."];
 });

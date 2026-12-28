@@ -242,7 +242,11 @@
       "coffee": "Café",
       "croissant": "Cruasán",
       "rocket": "Cohete"
-    }
+    },
+    "library": "Mi biblioteca",
+    "comments": "Mis comentarios",
+    "noComments": "Aún no has comentado ningún libro.",
+    "commentHidden": "Oculto"
   },
   "reader": {
     "back": "Volver a la ficha",

@@ -1169,6 +1169,9 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 
 .account h1 { font-size: var(--text-h1); margin-bottom: var(--space-md); }
 .account h2 { font-size: var(--text-h3); }
+.account h3 { margin-block: var(--space-md) var(--space-sm); font-size: var(--text-body); }
+.account .account__comment-title { margin-block-start: 0; }
+.account .comments__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .account__intro { max-width: 65ch; margin-bottom: var(--space-lg); }
 .account section section { margin-top: var(--space-xl); }
 .account__books {

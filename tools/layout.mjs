@@ -34,7 +34,7 @@ const PAGES = [
   { file: "read.html", only: "versions" },
 ];
 
-const VERSIONS = { "styles.css": 24, "tokens.css": 2, "i18n.js": 3, "theme-boot.js": 1 };
+const VERSIONS = { "styles.css": 25, "tokens.css": 2, "i18n.js": 3, "theme-boot.js": 1 };
 const ASSET = new RegExp(
   `((?:href|src)="(?:\\.{0,2}/)?)(${Object.keys(VERSIONS).map((f) => f.replace(".", "\\.")).join("|")})(?:\\?v=\\d+)?"`,
   "g",

@@ -241,7 +241,11 @@
       "coffee": "Kaffee",
       "croissant": "Croissant",
       "rocket": "Rakete"
-    }
+    },
+    "library": "Meine Bibliothek",
+    "comments": "Meine Kommentare",
+    "noComments": "Du hast noch kein Buch kommentiert.",
+    "commentHidden": "Ausgeblendet"
   },
   "reader": {
     "back": "Zurück zur Werkseite",

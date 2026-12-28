@@ -241,7 +241,11 @@
       "coffee": "Coffee",
       "croissant": "Croissant",
       "rocket": "Rocket"
-    }
+    },
+    "library": "My library",
+    "comments": "My comments",
+    "noComments": "You have not commented on any book yet.",
+    "commentHidden": "Hidden"
   },
   "reader": {
     "back": "Back to the book page",
