@@ -164,26 +164,9 @@
   }
 
   function renderQr(container, payload, label) {
-    if (!window.qrcodegen) return false;
     try {
-      const qr = window.qrcodegen.QrCode.encodeText(payload, window.qrcodegen.QrCode.Ecc.MEDIUM);
-      const border = 4;
-      const scale = 4;
-      const canvas = element("canvas", "donation-qr__canvas");
-      canvas.width = (qr.size + border * 2) * scale;
-      canvas.height = canvas.width;
-      canvas.setAttribute("aria-hidden", "true");
-      const context = canvas.getContext("2d");
-      context.fillStyle = "#fff";
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = "#000";
-      for (let y = 0; y < qr.size; y++) {
-        for (let x = 0; x < qr.size; x++) {
-          if (qr.getModule(x, y)) {
-            context.fillRect((x + border) * scale, (y + border) * scale, scale, scale);
-          }
-        }
-      }
+      const canvas = window.drawQr(payload);
+      canvas.className = "donation-qr__canvas";
       container.setAttribute("role", "img");
       container.setAttribute("aria-label", label);
       container.append(canvas);
