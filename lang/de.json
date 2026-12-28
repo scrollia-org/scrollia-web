@@ -245,7 +245,9 @@
     "library": "Meine Bibliothek",
     "comments": "Meine Kommentare",
     "noComments": "Du hast noch kein Buch kommentiert.",
-    "commentHidden": "Ausgeblendet"
+    "commentHidden": "Ausgeblendet",
+    "roll": "Anderer Name",
+    "rolled": "Du kannst ihn am ersten Tag ändern."
   },
   "reader": {
     "back": "Zurück zur Werkseite",

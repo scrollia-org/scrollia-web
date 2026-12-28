@@ -247,7 +247,9 @@
     "library": "Ma bibliothèque",
     "comments": "Mes commentaires",
     "noComments": "Vous n’avez encore commenté aucun livre.",
-    "commentHidden": "Masqué"
+    "commentHidden": "Masqué",
+    "roll": "Un autre nom",
+    "rolled": "Vous pouvez le changer pendant le premier jour."
   },
   "reader": {
     "back": "Retour à la fiche",

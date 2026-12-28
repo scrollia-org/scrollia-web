@@ -16,7 +16,7 @@ const status = main.querySelector(".form__status");
 const returnTo = Number(new URLSearchParams(location.search).get("work"));
 const bookUrl = `book.html?id=${returnTo}#comentarios`;
 
-let account = null; // { name, avatar }
+let account = null; // { name, avatar, speaks_from }
 let comments = null; // The reader's own; null until loaded
 let message = null; // [key, Spanish fallback] shown in the status line
 
@@ -38,7 +38,9 @@ function render() {
   say(message);
   if (!inside) return;
 
-  main.querySelector(".account__who").replaceChildren(...(account ? [signature(account)] : []));
+  main.querySelector(".account__signature").replaceChildren(...(account ? [signature(account)] : []));
+  // The name can change until the account may comment; from then on it is fixed.
+  main.querySelector(".account__roll").hidden = !account?.speaks_from;
   const key = accountKey().match(/.{1,4}/g).join("-");
   main.querySelector(".account__key-text").textContent = key;
   // After "#" the key never reaches a server, and the page still asks before using it.
@@ -141,6 +143,11 @@ function onClick(selector, action) {
   const button = main.querySelector(selector);
   button.addEventListener("click", () => run(button, action));
 }
+
+onClick(".account__roll", async () => {
+  account = await accountApi("/account/name", { method: "POST" });
+  return ["account.rolled", "Puedes cambiarlo durante el primer día."];
+});
 
 onClick(".account__copy", async () => {
   try {

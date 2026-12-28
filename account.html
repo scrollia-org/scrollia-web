@@ -22,7 +22,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=25">
+  <link rel="stylesheet" href="./styles.css?v=26">
   <!-- /shared head -->
 </head>
 <body>
@@ -106,7 +106,13 @@
     </section>
 
     <section class="account__signed-in" hidden>
-      <p class="account__who"></p>
+      <div class="account__who">
+        <span class="account__signature"></span>
+        <button type="button" class="link-button account__roll" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/></svg>
+          <span data-i18n="account.roll">Otro nombre</span>
+        </button>
+      </div>
       <p class="account__back" hidden><a data-i18n="account.back">Volver al libro</a></p>
       <details class="account__key">
         <summary class="link-button" data-i18n="account.key">Tu clave</summary>

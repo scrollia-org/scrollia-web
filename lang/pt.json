@@ -247,7 +247,9 @@
     "library": "A minha biblioteca",
     "comments": "Os meus comentários",
     "noComments": "Ainda não comentaste nenhum livro.",
-    "commentHidden": "Oculto"
+    "commentHidden": "Oculto",
+    "roll": "Outro nome",
+    "rolled": "Podes mudá-lo durante o primeiro dia."
   },
   "reader": {
     "back": "Voltar à ficha",

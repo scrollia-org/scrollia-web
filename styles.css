@@ -1184,8 +1184,9 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .account summary { cursor: pointer; }
 .account__confirm p { margin-block: var(--space-md); }
 /* The account's own signature, larger than beside a comment. */
-.account__who { margin-bottom: var(--space-sm); font-family: var(--font-ui); }
-.account__who .icon { width: 28px; height: 28px; }
+.account__who { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); margin-bottom: var(--space-sm); font-family: var(--font-ui); }
+.account__signature .icon { width: 28px; height: 28px; }
+.account__roll:not([hidden]) { display: inline-flex; align-items: center; gap: var(--space-xs); min-block-size: 44px; }
 .account__key { max-width: 65ch; }
 .account__key-body { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-md); }
 .account__key-body > :last-child { flex: 1 1 18rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }

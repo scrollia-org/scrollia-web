@@ -245,7 +245,9 @@
     "library": "My library",
     "comments": "My comments",
     "noComments": "You have not commented on any book yet.",
-    "commentHidden": "Hidden"
+    "commentHidden": "Hidden",
+    "roll": "Another name",
+    "rolled": "You can change it during the first day."
   },
   "reader": {
     "back": "Back to the book page",

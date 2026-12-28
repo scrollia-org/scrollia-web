@@ -241,7 +241,9 @@
     "library": "我的书库",
     "comments": "我的评论",
     "noComments": "你还没有评论过任何书。",
-    "commentHidden": "已隐藏"
+    "commentHidden": "已隐藏",
+    "roll": "换个名称",
+    "rolled": "第一天内可以更改。"
   },
   "reader": {
     "back": "返回作品页",
