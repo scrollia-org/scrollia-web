@@ -1,30 +1,28 @@
 /* Scrollia · public comments of a work. Anyone reads and reports them; writing
    needs an account. Text always goes through textContent, never as HTML. */
 
-import { t, uiLang, element } from "./api.js";
-import { signedIn, accountApi } from "./session.js";
+import { t, uiLang, element, fill } from "./api.js";
+import { signedIn, accountApi, signature } from "./session.js";
 
 const section = document.querySelector(".comments");
 const signIn = section.querySelector(".comments__sign-in");
 const waiting = section.querySelector(".comments__wait");
 const form = section.querySelector(".comments__form");
-const nameField = section.querySelector(".comments__name");
+const as = section.querySelector(".comments__as");
 const status = section.querySelector(".form__status");
 const list = section.querySelector(".comments__list");
 const more = section.querySelector(".comments__more");
-const { name: nameInput, text: textInput } = form.elements;
+const textInput = form.elements.text;
 
 let workId = null;
 let top = []; // The best voted, shown first
 let comments = null; // The others, newest first; null until loaded
 let next = null;
-let account = null; // { name, speaks_from } once known
+let account = null; // { name, avatar, speaks_from } once known
 let message = null; // [key, Spanish fallback]
 
 const ERRORS = {
   key: ["account.gone", "Esta cuenta ya no existe."],
-  name: ["account.errorName", "El nombre debe tener entre 2 y 40 caracteres y no puede ser un correo."],
-  "name-taken": ["account.errorNameTaken", "Ese nombre no está disponible. Prueba con otro."],
   "too-many-comments": ["comments.tooMany", "Has comentado mucho en poco tiempo. Prueba dentro de una hora."],
 };
 /* A new account waits a day before commenting and voting. */
@@ -115,9 +113,7 @@ function commentItem(comment) {
   const date = element("time", null, new Intl.DateTimeFormat(uiLang(), { dateStyle: "medium" })
     .format(new Date(comment.created_at)));
   date.dateTime = comment.created_at;
-  const name = element("strong", null, comment.name);
-  name.dir = "auto";
-  by.append(name, " · ", date);
+  by.append(signature(comment), " · ", date);
   if (top.includes(comment)) by.append(" · ", element("span", "comments__top", t("comments.top", "Destacado")));
   const text = element("p", "comments__text", comment.text);
   text.dir = "auto";
@@ -148,8 +144,7 @@ function render() {
   waiting.hidden = !account?.speaks_from;
   if (!waiting.hidden) waiting.textContent = waitText();
   form.hidden = !account || !waiting.hidden;
-  nameField.hidden = Boolean(account?.name);
-  nameInput.required = !nameField.hidden;
+  if (account) as.replaceChildren(fill(t("comments.as", "Comentas como {name}."), { name: signature(account) }));
   const visible = [...top, ...(comments ?? [])].filter((comment) => !comment.hidden);
   list.replaceChildren(...visible.map(commentItem));
   more.hidden = !next;
@@ -191,7 +186,6 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   message = null;
   try {
-    if (!account.name) account = await accountApi("/account", { method: "PUT", body: { name: nameInput.value } });
     const page = await accountApi(`/works/${workId}/comments`, { method: "POST", body: { text: textInput.value } });
     ({ top, comments, next } = page);
     textInput.value = "";

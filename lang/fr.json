@@ -183,7 +183,9 @@
     "voteUp": "Voter pour",
     "voteDown": "Voter contre",
     "hidden": "Le commentaire a été masqué par les votes contre.",
-    "wait": "Les nouveaux comptes attendent un jour avant de commenter et de voter. Vous pourrez le faire à partir du {date}."
+    "wait": "Les nouveaux comptes attendent un jour avant de commenter et de voter. Vous pourrez le faire à partir du {date}.",
+    "as": "Vous commentez en tant que {name}.",
+    "change": "Modifier"
   },
   "account": {
     "docTitle": "Votre compte — Scrollia",
@@ -225,7 +227,28 @@
     "back": "Retour au livre",
     "created": "Compte créé. Enregistrez votre clé avant de continuer.",
     "gone": "Ce compte n’existe plus.",
-    "errorKey": "Cette clé n’existe pas. Vérifiez-la."
+    "errorKey": "Cette clé n’existe pas. Vérifiez-la.",
+    "profile": "Votre profil",
+    "avatar": "Icône",
+    "otherName": "Un autre nom au hasard",
+    "avatars": {
+      "cat": "Chat",
+      "dog": "Chien",
+      "panda": "Panda",
+      "rabbit": "Lapin",
+      "squirrel": "Écureuil",
+      "turtle": "Tortue",
+      "snail": "Escargot",
+      "bird": "Oiseau",
+      "fish": "Poisson",
+      "bug": "Insecte",
+      "ghost": "Fantôme",
+      "robot": "Robot",
+      "crown": "Couronne",
+      "coffee": "Café",
+      "croissant": "Croissant",
+      "rocket": "Fusée"
+    }
   },
   "reader": {
     "back": "Retour à la fiche",
@@ -282,7 +305,7 @@
     "ratingsTitle": "Notes publiques",
     "ratings": "Quand vous notez une œuvre, le navigateur crée un jeton aléatoire et le conserve localement. Le serveur stocke seulement son hash, l’œuvre, les étoiles et les dates de création et modification. Nous ne demandons ni compte, ni nom, ni courriel et n’associons pas la note à votre IP. Vous pouvez la modifier ou la retirer avec le même navigateur; effacer ses données fait perdre le contrôle du vote précédent. Tous voient la moyenne et le total, jamais la liste des votants.",
     "accountTitle": "Compte facultatif et commentaires",
-    "account": "Si vous créez un compte sur le site, nous ne demandons ni adresse e-mail ni mot de passe : nous vous donnons une clé et n’en conservons que l’empreinte, qui ne permet pas de la retrouver. Nous y associons la date de création, le nom public que vous choisissez, les livres que vous lisez avec votre position et la date de dernière lecture, vos commentaires et vos votes. Nous les utilisons uniquement pour suivre vos livres dans d’autres navigateurs et publier vos commentaires ; la base légale est votre consentement. Les commentaires sont publics sous votre nom ; ceux qui reçoivent beaucoup de votes contre sont masqués et nous pouvons masquer ceux qui sont signalés. La clé reste dans votre navigateur jusqu’à votre déconnexion. Dans <a href=\"../account.html\">votre compte</a>, vous pouvez télécharger vos données ou le supprimer avec tout son contenu ; les sauvegardes sont effacées sous 30 jours. Si vous perdez la clé, nous ne pouvons pas savoir quel compte était le vôtre. L’app Android n’utilise pas de compte. Vous devez avoir au moins 16 ans pour créer un compte.",
+    "account": "Si vous créez un compte sur le site, nous ne demandons ni adresse e-mail ni mot de passe : nous vous donnons une clé et n’en conservons que l’empreinte, qui ne permet pas de la retrouver. Nous y associons la date de création, votre nom public et votre icône, les livres que vous lisez avec votre position et la date de dernière lecture, vos commentaires et vos votes. Nous les utilisons uniquement pour suivre vos livres dans d’autres navigateurs et publier vos commentaires ; la base légale est votre consentement. Les commentaires sont publics sous votre nom ; ceux qui reçoivent beaucoup de votes contre sont masqués et nous pouvons masquer ceux qui sont signalés. La clé reste dans votre navigateur jusqu’à votre déconnexion. Dans <a href=\"../account.html\">votre compte</a>, vous pouvez télécharger vos données ou le supprimer avec tout son contenu ; les sauvegardes sont effacées sous 30 jours. Si vous perdez la clé, nous ne pouvons pas savoir quel compte était le vôtre. L’app Android n’utilise pas de compte. Vous devez avoir au moins 16 ans pour créer un compte.",
     "donationsTitle": "Dons",
     "donations": "La page de soutien génère les QR dans votre navigateur et ne connecte jamais votre portefeuille. Les services de paiement s’ouvrent comme sites externes et traitent les données que vous leur donnez selon leurs propres politiques. Nous ne recevons pas vos données de carte. Les adresses crypto sont publiques et leurs transactions peuvent être visibles et reliées sur la chaîne; elles ne sont pas nécessairement anonymes.",
     "countryTitle": "Pays et catalogue",

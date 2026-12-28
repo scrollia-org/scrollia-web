@@ -181,7 +181,9 @@
     "voteUp": "Vota a favore",
     "voteDown": "Vota contro",
     "hidden": "Il commento è stato nascosto dai voti contrari.",
-    "wait": "I nuovi account aspettano un giorno prima di commentare e votare. Potrai farlo dal {date}."
+    "wait": "I nuovi account aspettano un giorno prima di commentare e votare. Potrai farlo dal {date}.",
+    "as": "Commenti come {name}.",
+    "change": "Cambia"
   },
   "account": {
     "docTitle": "Il tuo account — Scrollia",
@@ -223,7 +225,28 @@
     "back": "Torna al libro",
     "created": "Account creato. Salva la tua chiave prima di continuare.",
     "gone": "Questo account non esiste più.",
-    "errorKey": "Questa chiave non esiste. Controllala."
+    "errorKey": "Questa chiave non esiste. Controllala.",
+    "profile": "Il tuo profilo",
+    "avatar": "Icona",
+    "otherName": "Un altro nome a caso",
+    "avatars": {
+      "cat": "Gatto",
+      "dog": "Cane",
+      "panda": "Panda",
+      "rabbit": "Coniglio",
+      "squirrel": "Scoiattolo",
+      "turtle": "Tartaruga",
+      "snail": "Chiocciola",
+      "bird": "Uccello",
+      "fish": "Pesce",
+      "bug": "Insetto",
+      "ghost": "Fantasma",
+      "robot": "Robot",
+      "crown": "Corona",
+      "coffee": "Caffè",
+      "croissant": "Croissant",
+      "rocket": "Razzo"
+    }
   },
   "reader": {
     "back": "Torna alla scheda",
@@ -280,7 +303,7 @@
     "ratingsTitle": "Valutazioni pubbliche",
     "ratings": "Quando valuti un’opera, il browser crea un token casuale e lo conserva localmente. Il server memorizza solo il suo hash, l’opera, le stelle e le date di creazione e aggiornamento. Non chiediamo account, nome o email e non associamo la valutazione al tuo IP. Puoi cambiarla o rimuoverla dallo stesso browser; cancellandone i dati perdi il controllo del voto precedente. Tutti vedono media e totale, mai l’elenco dei votanti.",
     "accountTitle": "Account facoltativo e commenti",
-    "account": "Se crei un account sul web, non chiediamo né e-mail né password: ti diamo una chiave e ne conserviamo solo l’hash, da cui non si può recuperare. Con essa conserviamo la data di creazione, il nome pubblico che scegli, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti e i tuoi voti. Li usiamo solo per seguire i tuoi libri in altri browser e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. I commenti sono pubblici con il tuo nome; quelli con molti voti contrari vengono nascosti e possiamo nascondere quelli segnalati. La chiave resta nel tuo browser finché non esci. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; le copie di sicurezza vengono cancellate entro 30 giorni. Se perdi la chiave, non possiamo sapere quale account fosse il tuo. L’app Android non usa account. Per creare un account devi avere almeno 16 anni.",
+    "account": "Se crei un account sul web, non chiediamo né e-mail né password: ti diamo una chiave e ne conserviamo solo l’hash, da cui non si può recuperare. Con essa conserviamo la data di creazione, il tuo nome pubblico e la tua icona, i libri che leggi con la posizione e la data dell’ultima lettura, i tuoi commenti e i tuoi voti. Li usiamo solo per seguire i tuoi libri in altri browser e per pubblicare i tuoi commenti; la base giuridica è il tuo consenso. I commenti sono pubblici con il tuo nome; quelli con molti voti contrari vengono nascosti e possiamo nascondere quelli segnalati. La chiave resta nel tuo browser finché non esci. Nel <a href=\"../account.html\">tuo account</a> puoi scaricare i tuoi dati o eliminarlo con tutto il contenuto; le copie di sicurezza vengono cancellate entro 30 giorni. Se perdi la chiave, non possiamo sapere quale account fosse il tuo. L’app Android non usa account. Per creare un account devi avere almeno 16 anni.",
     "donationsTitle": "Donazioni",
     "donations": "La pagina di sostegno genera i QR nel tuo browser e non collega mai il tuo portafoglio. I servizi di pagamento si aprono come siti esterni e trattano i dati che fornisci secondo le proprie informative. Non riceviamo i dati della tua carta. Gli indirizzi cripto sono pubblici e le loro transazioni possono essere visibili e collegabili sulla blockchain; non sono necessariamente anonime.",
     "countryTitle": "Paese e catalogo",

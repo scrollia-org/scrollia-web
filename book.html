@@ -24,7 +24,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=23">
+  <link rel="stylesheet" href="./styles.css?v=24">
   <!-- /shared head -->
 </head>
 <body>
@@ -140,10 +140,7 @@
       <p class="comments__sign-in" hidden><a href="account.html" data-i18n="comments.signIn">Entra o crea una cuenta para comentar</a></p>
       <p class="form__help comments__wait" hidden></p>
       <form class="form comments__form" hidden>
-        <label class="form__field comments__name" hidden>
-          <span data-i18n="account.name">Nombre público</span>
-          <input name="name" minlength="2" maxlength="40" autocomplete="nickname">
-        </label>
+        <p class="form__help"><span class="comments__as"></span> <a href="account.html" data-i18n="comments.change">Cambiar</a></p>
         <label class="form__field">
           <span data-i18n="comments.yours">Tu comentario</span>
           <textarea name="text" rows="4" maxlength="1000" required aria-describedby="comentario-ayuda"></textarea>

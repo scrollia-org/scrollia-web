@@ -2,12 +2,12 @@
    device, public name, and the reader's own data. */
 
 import { api, t, element, readingList, readingCard, FINISHED } from "./api.js";
-import { accountKey, signedIn, saveKey, forgetKey, accountApi, syncBooks, signOut } from "./session.js";
+import { accountKey, signedIn, saveKey, forgetKey, accountApi, signature, syncBooks, signOut } from "./session.js";
 
 const main = document.querySelector(".account");
 const signInSection = main.querySelector(".account__sign-in");
 const accountSection = main.querySelector(".account__signed-in");
-const { create: createForm, key: keyForm, name: nameForm } = document.forms;
+const { create: createForm, key: keyForm, profile: profileForm } = document.forms;
 const keyBox = main.querySelector(".account__key");
 const [readingShelf, finishedShelf] = main.querySelectorAll(".account__books");
 const status = main.querySelector(".form__status");
@@ -16,7 +16,7 @@ const status = main.querySelector(".form__status");
 const returnTo = Number(new URLSearchParams(location.search).get("work"));
 const bookUrl = `book.html?id=${returnTo}#comentarios`;
 
-let account = null; // { name }
+let account = null; // { name, avatar }
 let message = null; // [key, Spanish fallback] shown in the status line
 
 const ERRORS = {
@@ -39,6 +39,7 @@ function render() {
   say(message);
   if (!inside) return;
 
+  main.querySelector(".account__who").replaceChildren(...(account ? [signature(account)] : []));
   const key = accountKey().match(/.{1,4}/g).join("-");
   main.querySelector(".account__key-text").textContent = key;
   // After "#" the key never reaches a server, and the page still asks before using it.
@@ -79,9 +80,14 @@ function onSubmit(form, action) {
   });
 }
 
+function showProfile() {
+  profileForm.elements.name.value = account.name;
+  profileForm.elements.avatar.value = account.avatar;
+}
+
 async function loadAccount() {
   account = await accountApi("/account");
-  nameForm.elements.name.value = account.name ?? "";
+  showProfile();
   render();
   await syncBooks();
 }
@@ -113,9 +119,10 @@ onSubmit(keyForm, async () => {
   await loadAccount();
 });
 
-onSubmit(nameForm, async () => {
-  account = await accountApi("/account", { method: "PUT", body: { name: nameForm.elements.name.value } });
-  nameForm.elements.name.value = account.name;
+onSubmit(profileForm, async () => {
+  const { name, avatar } = profileForm.elements;
+  account = await accountApi("/account", { method: "PUT", body: { name: name.value, avatar: avatar.value } });
+  showProfile();
   return ["account.saved", "Guardado."];
 });
 
@@ -123,6 +130,10 @@ function onClick(selector, action) {
   const button = main.querySelector(selector);
   button.addEventListener("click", () => run(button, action));
 }
+
+onClick(".account__other-name", async () => {
+  profileForm.elements.name.value = (await accountApi("/account/name")).name;
+});
 
 onClick(".account__copy", async () => {
   try {

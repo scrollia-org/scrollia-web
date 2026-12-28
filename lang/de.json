@@ -181,7 +181,9 @@
     "voteUp": "Dafür stimmen",
     "voteDown": "Dagegen stimmen",
     "hidden": "Der Kommentar wurde durch Gegenstimmen ausgeblendet.",
-    "wait": "Neue Konten warten einen Tag, bevor sie kommentieren und abstimmen können. Du kannst es ab {date}."
+    "wait": "Neue Konten warten einen Tag, bevor sie kommentieren und abstimmen können. Du kannst es ab {date}.",
+    "as": "Du kommentierst als {name}.",
+    "change": "Ändern"
   },
   "account": {
     "docTitle": "Dein Konto — Scrollia",
@@ -223,7 +225,28 @@
     "back": "Zurück zum Buch",
     "created": "Konto erstellt. Speichere deinen Schlüssel, bevor du weitermachst.",
     "gone": "Dieses Konto gibt es nicht mehr.",
-    "errorKey": "Diesen Schlüssel gibt es nicht. Prüfe ihn."
+    "errorKey": "Diesen Schlüssel gibt es nicht. Prüfe ihn.",
+    "profile": "Dein Profil",
+    "avatar": "Symbol",
+    "otherName": "Anderer Zufallsname",
+    "avatars": {
+      "cat": "Katze",
+      "dog": "Hund",
+      "panda": "Panda",
+      "rabbit": "Hase",
+      "squirrel": "Eichhörnchen",
+      "turtle": "Schildkröte",
+      "snail": "Schnecke",
+      "bird": "Vogel",
+      "fish": "Fisch",
+      "bug": "Käfer",
+      "ghost": "Gespenst",
+      "robot": "Roboter",
+      "crown": "Krone",
+      "coffee": "Kaffee",
+      "croissant": "Croissant",
+      "rocket": "Rakete"
+    }
   },
   "reader": {
     "back": "Zurück zur Werkseite",
@@ -280,7 +303,7 @@
     "ratingsTitle": "Öffentliche Bewertungen",
     "ratings": "Beim Bewerten erzeugt der Browser ein zufälliges Token und speichert es lokal. Der Server speichert nur dessen Hash, das Werk, die Sterne und die Zeitpunkte von Erstellung und Änderung. Wir verlangen weder Konto, Name noch E-Mail und verknüpfen die Bewertung nicht mit deiner IP. Du kannst sie im selben Browser ändern oder entfernen; nach dem Löschen der Website-Daten verlierst du die Kontrolle über die frühere Stimme. Alle sehen Durchschnitt und Anzahl, nie eine Liste der Bewertenden.",
     "accountTitle": "Freiwilliges Konto und Kommentare",
-    "account": "Wenn Sie im Web ein Konto anlegen, verlangen wir weder E-Mail-Adresse noch Passwort: Sie erhalten einen Schlüssel, von dem wir nur den Hash speichern; daraus lässt er sich nicht wiederherstellen. Dazu speichern wir das Erstellungsdatum, den von Ihnen gewählten öffentlichen Namen, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare und Stimmen. Wir verwenden sie nur, um Ihre Bücher in anderen Browsern fortzuführen und Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Kommentare sind unter Ihrem Namen öffentlich; solche mit vielen Gegenstimmen werden ausgeblendet, und gemeldete können wir ausblenden. Der Schlüssel bleibt in Ihrem Browser, bis Sie sich abmelden. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; Sicherungskopien werden innerhalb von 30 Tagen gelöscht. Wenn Sie den Schlüssel verlieren, können wir nicht feststellen, welches Konto Ihres war. Die Android-App verwendet keine Konten. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
+    "account": "Wenn Sie im Web ein Konto anlegen, verlangen wir weder E-Mail-Adresse noch Passwort: Sie erhalten einen Schlüssel, von dem wir nur den Hash speichern; daraus lässt er sich nicht wiederherstellen. Dazu speichern wir das Erstellungsdatum, Ihren öffentlichen Namen und Ihr Symbol, die gelesenen Bücher mit Position und Datum der letzten Lektüre, Ihre Kommentare und Stimmen. Wir verwenden sie nur, um Ihre Bücher in anderen Browsern fortzuführen und Ihre Kommentare zu veröffentlichen; Rechtsgrundlage ist Ihre Einwilligung. Kommentare sind unter Ihrem Namen öffentlich; solche mit vielen Gegenstimmen werden ausgeblendet, und gemeldete können wir ausblenden. Der Schlüssel bleibt in Ihrem Browser, bis Sie sich abmelden. In <a href=\"../account.html\">Ihrem Konto</a> können Sie Ihre Daten herunterladen oder es mit allen Inhalten löschen; Sicherungskopien werden innerhalb von 30 Tagen gelöscht. Wenn Sie den Schlüssel verlieren, können wir nicht feststellen, welches Konto Ihres war. Die Android-App verwendet keine Konten. Für ein Konto müssen Sie mindestens 16 Jahre alt sein.",
     "donationsTitle": "Spenden",
     "donations": "Die Unterstützungsseite erzeugt QR-Codes in deinem Browser und verbindet nie dein Wallet. Zahlungsdienste öffnen sich als externe Seiten und verarbeiten deine Angaben nach ihren eigenen Richtlinien. Wir erhalten keine Kartendaten. Krypto-Adressen sind öffentlich und ihre Transaktionen können auf der Blockchain sichtbar und verknüpfbar sein; sie sind nicht unbedingt anonym.",
     "countryTitle": "Land und Katalog",

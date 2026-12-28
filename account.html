@@ -22,7 +22,7 @@
   <link rel="preload" href="./assets/fonts/literata-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./tokens.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=23">
+  <link rel="stylesheet" href="./styles.css?v=24">
   <!-- /shared head -->
 </head>
 <body>
@@ -106,6 +106,7 @@
     </section>
 
     <section class="account__signed-in" hidden>
+      <p class="account__who"></p>
       <p class="account__back" hidden><a data-i18n="account.back">Volver al libro</a></p>
       <details class="account__key">
         <summary class="link-button" data-i18n="account.key">Tu clave</summary>
@@ -128,12 +129,35 @@
         <h2 id="terminados" data-i18n="account.finished">Terminados</h2>
         <ul class="account__books"></ul>
       </section>
-      <section>
-        <form class="form" name="name">
+      <section aria-labelledby="perfil">
+        <h2 id="perfil" data-i18n="account.profile">Tu perfil</h2>
+        <form class="form" name="profile">
+          <fieldset class="avatars">
+            <legend data-i18n="account.avatar">Icono</legend>
+            <div class="avatars__options">
+              <label class="avatars__option"><input type="radio" name="avatar" value="cat" aria-label="Gato" data-i18n-aria="account.avatars.cat" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#cat"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="dog" aria-label="Perro" data-i18n-aria="account.avatars.dog" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#dog"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="panda" aria-label="Panda" data-i18n-aria="account.avatars.panda" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#panda"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="rabbit" aria-label="Conejo" data-i18n-aria="account.avatars.rabbit" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#rabbit"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="squirrel" aria-label="Ardilla" data-i18n-aria="account.avatars.squirrel" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#squirrel"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="turtle" aria-label="Tortuga" data-i18n-aria="account.avatars.turtle" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#turtle"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="snail" aria-label="Caracol" data-i18n-aria="account.avatars.snail" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#snail"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="bird" aria-label="Pájaro" data-i18n-aria="account.avatars.bird" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#bird"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="fish" aria-label="Pez" data-i18n-aria="account.avatars.fish" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#fish"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="bug" aria-label="Bicho" data-i18n-aria="account.avatars.bug" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#bug"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="ghost" aria-label="Fantasma" data-i18n-aria="account.avatars.ghost" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#ghost"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="robot" aria-label="Robot" data-i18n-aria="account.avatars.robot" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#robot"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="crown" aria-label="Corona" data-i18n-aria="account.avatars.crown" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#crown"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="coffee" aria-label="Café" data-i18n-aria="account.avatars.coffee" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#coffee"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="croissant" aria-label="Cruasán" data-i18n-aria="account.avatars.croissant" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#croissant"/></svg></label>
+              <label class="avatars__option"><input type="radio" name="avatar" value="rocket" aria-label="Cohete" data-i18n-aria="account.avatars.rocket" required><svg class="icon" aria-hidden="true"><use href="assets/icons/avatars.svg#rocket"/></svg></label>
+            </div>
+          </fieldset>
           <label class="form__field">
             <span data-i18n="account.name">Nombre público</span>
             <input name="name" minlength="2" maxlength="40" autocomplete="nickname" required aria-describedby="nombre-ayuda">
           </label>
+          <button type="button" class="link-button account__other-name" data-i18n="account.otherName">Otro nombre al azar</button>
           <p class="form__help" id="nombre-ayuda" data-i18n="account.nameHelp">Firma tus comentarios.</p>
           <button class="btn btn--secondary" data-i18n="account.save">Guardar</button>
         </form>

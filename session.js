@@ -1,7 +1,7 @@
 /* Scrollia · optional account: its key, kept in this browser, and the books it
    carries between devices. Without a key nothing here sends any request. */
 
-import { api, readingList, readingProgress, saveReadingProgress, forgetReadingProgress, shortTitle } from "./api.js";
+import { api, element, readingList, readingProgress, saveReadingProgress, forgetReadingProgress, shortTitle } from "./api.js";
 
 const STORED = "scrollia-key";
 const MAX_BOOKS = 1000; // Limit of PUT /account/books
@@ -39,6 +39,21 @@ export async function accountApi(path, { method = "GET", body, keepalive, key = 
     if (error.reason === "key" && key === accountKey()) forgetKey();
     throw error;
   }
+}
+
+/* A reader as others see it: icon and public name. */
+export function signature({ name, avatar }) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `assets/icons/avatars.svg#${avatar}`);
+  svg.append(use);
+  const label = element("strong", null, name);
+  label.dir = "auto";
+  const node = element("span", "signature");
+  node.append(svg, label);
+  return node;
 }
 
 const position = ({ edition, block, fraction, at }) => ({

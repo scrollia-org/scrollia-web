@@ -1138,6 +1138,21 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 }
 .form__status { min-block-size: 1.5em; }
 
+/* A reader's icon and name. */
+.signature { display: inline-flex; align-items: center; gap: var(--space-xs); vertical-align: bottom; max-width: 100%; }
+.signature .icon { flex: none; }
+.signature strong { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+
+.avatars { width: 100%; border: 0; padding: 0; }
+.avatars legend { margin-bottom: var(--space-xs); padding: 0; font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
+.avatars__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: var(--space-sm); }
+.avatars__option { position: relative; display: grid; place-items: center; block-size: 2.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--ink-soft); cursor: pointer; }
+.avatars__option .icon { width: 24px; height: 24px; }
+.avatars__option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.avatars__option:hover { color: var(--ink); border-color: var(--ink-soft); }
+.avatars__option:has(:checked) { color: var(--library); border-color: var(--library); outline: 1px solid var(--library); }
+.avatars__option:has(:focus-visible) { outline: 2px solid var(--library); outline-offset: 2px; }
+
 /* An action that reads as text, beside or below the main one. */
 .link-button {
   padding: var(--space-sm) 0;
@@ -1165,6 +1180,9 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .account__data { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); max-width: 65ch; }
 .account summary { cursor: pointer; }
 .account__confirm p { margin-block: var(--space-md); }
+/* The account's own signature, larger than beside a comment. */
+.account__who { margin-bottom: var(--space-sm); font-family: var(--font-ui); }
+.account__who .icon { width: 28px; height: 28px; }
 .account__key { max-width: 65ch; }
 .account__key-body { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-md); }
 .account__key-body > :last-child { flex: 1 1 18rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
@@ -1179,7 +1197,6 @@ a.pager__page:hover, a.pager__step:hover { border-color: var(--ink-soft); color:
 .comments__list { list-style: none; }
 .comments__list li { padding-block: var(--space-md); border-block-end: 1px solid var(--border); }
 .comments__by { font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
-.comments__by strong { font-weight: 500; color: var(--ink); }
 .comments__text { margin-block-start: var(--space-xs); white-space: pre-line; overflow-wrap: anywhere; }
 /* Highlighted by votes: the gold rule of the quotes, and the word that says why. */
 .comments__list .is-top { padding-inline-start: var(--space-md); border-inline-start: 2px solid var(--gold); }
