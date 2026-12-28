@@ -183,7 +183,7 @@
     "hidden": "Der Kommentar wurde durch Gegenstimmen ausgeblendet.",
     "wait": "Neue Konten warten einen Tag, bevor sie kommentieren und abstimmen können. Du kannst es ab {date}.",
     "as": "Du kommentierst als {name}.",
-    "change": "Ändern"
+    "change": "Symbol ändern"
   },
   "account": {
     "docTitle": "Dein Konto — Scrollia",
@@ -194,8 +194,7 @@
     "reading": "Angefangen",
     "empty": "Du hast noch kein Buch angefangen.",
     "finished": "Beendet",
-    "name": "Öffentlicher Name",
-    "nameHelp": "Er steht bei deinen Kommentaren.",
+    "nameHelp": "Es steht bei deinen Kommentaren neben deinem Namen, der nur dir gehört und sich nicht ändert.",
     "save": "Speichern",
     "saved": "Gespeichert.",
     "data": "Sitzung und Daten",
@@ -210,8 +209,6 @@
     "working": "Einen Moment …",
     "error": "Keine Verbindung. Versuche es noch einmal.",
     "errorTooMany": "In kurzer Zeit wurden viele Konten erstellt. Versuche es später noch einmal.",
-    "errorName": "Der Name muss 2 bis 40 Zeichen haben und darf keine E-Mail-Adresse sein.",
-    "errorNameTaken": "Dieser Name ist nicht verfügbar. Versuche einen anderen.",
     "errorSync": "Dein Konto ist nicht erreichbar. Das sind die Bücher in diesem Browser.",
     "create": "Konto erstellen",
     "haveKey": "Ich habe schon einen Schlüssel",
@@ -228,7 +225,6 @@
     "errorKey": "Diesen Schlüssel gibt es nicht. Prüfe ihn.",
     "profile": "Dein Profil",
     "avatar": "Symbol",
-    "otherName": "Anderer Zufallsname",
     "avatars": {
       "cat": "Katze",
       "dog": "Hund",

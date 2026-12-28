@@ -1,5 +1,5 @@
 /* Scrollia · account page: create an account or enter its key, books on every
-   device, public name, and the reader's own data. */
+   device, icon, and the reader's own data. */
 
 import { api, t, element, readingList, readingCard, FINISHED } from "./api.js";
 import { accountKey, signedIn, saveKey, forgetKey, accountApi, signature, syncBooks, signOut } from "./session.js";
@@ -21,8 +21,6 @@ let message = null; // [key, Spanish fallback] shown in the status line
 
 const ERRORS = {
   key: ["account.errorKey", "Esa clave no existe. Revísala."],
-  name: ["account.errorName", "El nombre debe tener entre 2 y 40 caracteres y no puede ser un correo."],
-  "name-taken": ["account.errorNameTaken", "Ese nombre no está disponible. Prueba con otro."],
 };
 
 const TOO_MANY = ["account.errorTooMany", "Se han creado muchas cuentas en poco tiempo. Prueba más tarde."];
@@ -80,14 +78,9 @@ function onSubmit(form, action) {
   });
 }
 
-function showProfile() {
-  profileForm.elements.name.value = account.name;
-  profileForm.elements.avatar.value = account.avatar;
-}
-
 async function loadAccount() {
   account = await accountApi("/account");
-  showProfile();
+  profileForm.elements.avatar.value = account.avatar;
   render();
   await syncBooks();
 }
@@ -120,9 +113,7 @@ onSubmit(keyForm, async () => {
 });
 
 onSubmit(profileForm, async () => {
-  const { name, avatar } = profileForm.elements;
-  account = await accountApi("/account", { method: "PUT", body: { name: name.value, avatar: avatar.value } });
-  showProfile();
+  account = await accountApi("/account", { method: "PUT", body: { avatar: profileForm.elements.avatar.value } });
   return ["account.saved", "Guardado."];
 });
 
@@ -130,10 +121,6 @@ function onClick(selector, action) {
   const button = main.querySelector(selector);
   button.addEventListener("click", () => run(button, action));
 }
-
-onClick(".account__other-name", async () => {
-  profileForm.elements.name.value = (await accountApi("/account/name")).name;
-});
 
 onClick(".account__copy", async () => {
   try {

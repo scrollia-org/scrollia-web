@@ -179,7 +179,7 @@
     "hidden": "该评论因反对票过多已被隐藏。",
     "wait": "新账户需等待一天才能评论和投票。你可以从 {date} 开始。",
     "as": "你将以 {name} 的名义评论。",
-    "change": "更改"
+    "change": "更改图标"
   },
   "account": {
     "docTitle": "你的账户 — Scrollia",
@@ -190,8 +190,7 @@
     "reading": "在读",
     "empty": "你还没有开始读任何书。",
     "finished": "已读完",
-    "name": "公开名称",
-    "nameHelp": "它会显示在你的评论旁。",
+    "nameHelp": "它会与你的名称一起显示在评论旁；名称为你独有，不会改变。",
     "save": "保存",
     "saved": "已保存。",
     "data": "会话与数据",
@@ -206,8 +205,6 @@
     "working": "请稍候…",
     "error": "无法连接，请重试。",
     "errorTooMany": "短时间内创建的账户过多，请稍后再试。",
-    "errorName": "名称须为 2 到 40 个字符，且不能是邮箱地址。",
-    "errorNameTaken": "该名称不可用，请换一个。",
     "errorSync": "无法连接到你的账户。以下是此浏览器中的图书。",
     "create": "创建账户",
     "haveKey": "我已有密钥",
@@ -224,7 +221,6 @@
     "errorKey": "该密钥不存在，请检查。",
     "profile": "你的资料",
     "avatar": "图标",
-    "otherName": "换一个随机名称",
     "avatars": {
       "cat": "猫",
       "dog": "狗",

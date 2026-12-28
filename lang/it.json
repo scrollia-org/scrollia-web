@@ -183,7 +183,7 @@
     "hidden": "Il commento è stato nascosto dai voti contrari.",
     "wait": "I nuovi account aspettano un giorno prima di commentare e votare. Potrai farlo dal {date}.",
     "as": "Commenti come {name}.",
-    "change": "Cambia"
+    "change": "Cambia l’icona"
   },
   "account": {
     "docTitle": "Il tuo account — Scrollia",
@@ -194,8 +194,7 @@
     "reading": "In lettura",
     "empty": "Non hai ancora iniziato nessun libro.",
     "finished": "Finiti",
-    "name": "Nome pubblico",
-    "nameHelp": "Firma i tuoi commenti.",
+    "nameHelp": "Firma i tuoi commenti accanto al tuo nome, che è solo tuo e non cambia.",
     "save": "Salva",
     "saved": "Salvato.",
     "data": "Sessione e dati",
@@ -210,8 +209,6 @@
     "working": "Un momento…",
     "error": "Impossibile connettersi. Riprova.",
     "errorTooMany": "Sono stati creati molti account in poco tempo. Riprova più tardi.",
-    "errorName": "Il nome deve avere tra 2 e 40 caratteri e non può essere un indirizzo e-mail.",
-    "errorNameTaken": "Questo nome non è disponibile. Provane un altro.",
     "errorSync": "Impossibile raggiungere il tuo account. Questi sono i libri di questo browser.",
     "create": "Crea un account",
     "haveKey": "Ho già una chiave",
@@ -228,7 +225,6 @@
     "errorKey": "Questa chiave non esiste. Controllala.",
     "profile": "Il tuo profilo",
     "avatar": "Icona",
-    "otherName": "Un altro nome a caso",
     "avatars": {
       "cat": "Gatto",
       "dog": "Cane",

@@ -48,7 +48,7 @@ Reading, downloading and rating never need an account. `account.html` creates on
 
 Positions stay in this browser as always, and with an account they are merged when a page opens and when leaving the reader: the latest reading wins. Signing out removes the key and the positions from the browser.
 
-Every account starts with a random name and an icon, and can change both: `assets/icons/avatars.svg` holds the drawings ([Lucide](https://lucide.dev), ISC), with the ids the API accepts.
+The API gives every account a random name, which never changes, and an icon to choose: `assets/icons/avatars.svg` holds the drawings ([Lucide](https://lucide.dev), ISC), with the ids the API accepts.
 
 New accounts wait a day before commenting. To try it at once, run the API with `SCROLLIA_ACCOUNT_WAIT_HOURS=0`.
 

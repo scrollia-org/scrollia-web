@@ -183,7 +183,7 @@
     "hidden": "The comment has been hidden by the votes against it.",
     "wait": "New accounts wait a day before commenting and voting. You can from {date}.",
     "as": "You comment as {name}.",
-    "change": "Change"
+    "change": "Change the icon"
   },
   "account": {
     "docTitle": "Your account — Scrollia",
@@ -194,8 +194,7 @@
     "reading": "Reading",
     "empty": "You have not started any books yet.",
     "finished": "Finished",
-    "name": "Public name",
-    "nameHelp": "It signs your comments.",
+    "nameHelp": "It signs your comments next to your name, which is yours alone and does not change.",
     "save": "Save",
     "saved": "Saved.",
     "data": "Session and data",
@@ -210,8 +209,6 @@
     "working": "One moment…",
     "error": "We could not connect. Try again.",
     "errorTooMany": "Many accounts have been created in a short time. Try again later.",
-    "errorName": "The name must have between 2 and 40 characters and cannot be an e-mail address.",
-    "errorNameTaken": "That name is not available. Try another.",
     "errorSync": "We could not reach your account. These are the books in this browser.",
     "create": "Create an account",
     "haveKey": "I already have a key",
@@ -228,7 +225,6 @@
     "errorKey": "That key does not exist. Check it.",
     "profile": "Your profile",
     "avatar": "Icon",
-    "otherName": "Another random name",
     "avatars": {
       "cat": "Cat",
       "dog": "Dog",

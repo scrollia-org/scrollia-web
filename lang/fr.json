@@ -185,7 +185,7 @@
     "hidden": "Le commentaire a été masqué par les votes contre.",
     "wait": "Les nouveaux comptes attendent un jour avant de commenter et de voter. Vous pourrez le faire à partir du {date}.",
     "as": "Vous commentez en tant que {name}.",
-    "change": "Modifier"
+    "change": "Changer l’icône"
   },
   "account": {
     "docTitle": "Votre compte — Scrollia",
@@ -196,8 +196,7 @@
     "reading": "En cours",
     "empty": "Vous n’avez pas encore commencé de livre.",
     "finished": "Terminés",
-    "name": "Nom public",
-    "nameHelp": "Il signe vos commentaires.",
+    "nameHelp": "Elle signe vos commentaires à côté de votre nom, qui n’appartient qu’à vous et ne change pas.",
     "save": "Enregistrer",
     "saved": "Enregistré.",
     "data": "Session et données",
@@ -212,8 +211,6 @@
     "working": "Un instant…",
     "error": "Connexion impossible. Réessayez.",
     "errorTooMany": "Beaucoup de comptes ont été créés en peu de temps. Réessayez plus tard.",
-    "errorName": "Le nom doit compter entre 2 et 40 caractères et ne peut pas être une adresse e-mail.",
-    "errorNameTaken": "Ce nom n’est pas disponible. Essayez-en un autre.",
     "errorSync": "Impossible de joindre votre compte. Voici les livres de ce navigateur.",
     "create": "Créer un compte",
     "haveKey": "J’ai déjà une clé",
@@ -230,7 +227,6 @@
     "errorKey": "Cette clé n’existe pas. Vérifiez-la.",
     "profile": "Votre profil",
     "avatar": "Icône",
-    "otherName": "Un autre nom au hasard",
     "avatars": {
       "cat": "Chat",
       "dog": "Chien",
